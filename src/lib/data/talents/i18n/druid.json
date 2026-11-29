@@ -11,10 +11,17 @@
       "Aumenta la durata dello stordimento delle tue abilità Bash e Pounce di 0.5 s e riduce il tempo di ricarica di Bash di 15 s.",
       "Aumenta la durata dello stordimento delle tue abilità Bash e Pounce di 1 s e riduce il tempo di ricarica di Bash di 30 s."
     ],
+    "dreamstate": [
+      "Quando lanci Innervate su un bersaglio diverso da te, ne ricevi anche tu il 20% dell'effetto.",
+      "Quando lanci Innervate su un bersaglio diverso da te, ne ricevi anche tu il 40% dell'effetto.",
+      "Quando lanci Innervate su un bersaglio diverso da te, ne ricevi anche tu il 60% dell'effetto.",
+      "Quando lanci Innervate su un bersaglio diverso da te, ne ricevi anche tu l'80% dell'effetto.",
+      "Quando lanci Innervate su un bersaglio diverso da te, ne ricevi anche tu il 100% dell'effetto."
+    ],
     "eclipse": [
-      "Il tuo incantesimo Wrath riduce il tempo di lancio dei tuoi prossimi 2 incantesimi Starfire di 0.17 s. Accumula fino a 4 cariche. Dura 15 s.",
-      "Il tuo incantesimo Wrath riduce il tempo di lancio dei tuoi prossimi 2 incantesimi Starfire di 0.33 s. Accumula fino a 4 cariche. Dura 15 s.",
-      "Il tuo incantesimo Wrath riduce il tempo di lancio dei tuoi prossimi 2 incantesimi Starfire di 0.50 s. Accumula fino a 4 cariche. Dura 15 s."
+      "Aumenta la probabilità di colpo critico del tuo incantesimo Wrath del 7%, e il tuo incantesimo Wrath riduce il tempo di lancio dei tuoi prossimi 2 incantesimi Starfire di 0.17 s. Accumula fino a 4 cariche. Dura 15 s.",
+      "Aumenta la probabilità di colpo critico del tuo incantesimo Wrath del 13%, e il tuo incantesimo Wrath riduce il tempo di lancio dei tuoi prossimi 2 incantesimi Starfire di 0.33 s. Accumula fino a 4 cariche. Dura 15 s.",
+      "Aumenta la probabilità di colpo critico del tuo incantesimo Wrath del 20%, e il tuo incantesimo Wrath riduce il tempo di lancio dei tuoi prossimi 2 incantesimi Starfire di 0.50 s. Accumula fino a 4 cariche. Dura 15 s."
     ],
     "feral-charge": [
       "Ti lanci alla carica contro un nemico, immobilizzandolo e interrompendo qualsiasi incantesimo stia lanciando per 4 s.\n\nFeral Charge (Cat): gittata 8-25 metri, istantanea, 30 s di tempo di ricarica, richiede Cat Form. Balzi alle spalle di un nemico."
@@ -68,10 +75,6 @@
       "Aumenta i danni inflitti dal tuo incantesimo Entangling Roots del 50% e le sue vittime possono subire fino al 50% di danni in più senza che l'effetto venga interrotto.",
       "Aumenta i danni inflitti dal tuo incantesimo Entangling Roots del 75% e le sue vittime possono subire fino al 75% di danni in più senza che l'effetto venga interrotto."
     ],
-    "improved-moonfire": [
-      "Aumenta i danni e la probabilità di colpo critico del tuo incantesimo Moonfire del 5%.",
-      "Aumenta i danni e la probabilità di colpo critico del tuo incantesimo Moonfire del 10%."
-    ],
     "improved-regrowth": [
       "Aumenta la probabilità di effetto critico del tuo incantesimo Regrowth del 10%.",
       "Aumenta la probabilità di effetto critico del tuo incantesimo Regrowth del 20%.",
@@ -85,22 +88,12 @@
       "Aumenta l'effetto del tuo incantesimo Rejuvenation del 15%."
     ],
     "improved-starfire": [
-      "Riduce il tempo di lancio di Starfire di 0.1 s e Starfire ha il 3% di probabilità di stordire il suo bersaglio per 3 s.",
-      "Riduce il tempo di lancio di Starfire di 0.2 s e Starfire ha il 6% di probabilità di stordire il suo bersaglio per 3 s.",
-      "Riduce il tempo di lancio di Starfire di 0.3 s e Starfire ha il 9% di probabilità di stordire il suo bersaglio per 3 s.",
-      "Riduce il tempo di lancio di Starfire di 0.4 s e Starfire ha il 12% di probabilità di stordire il suo bersaglio per 3 s.",
-      "Riduce il tempo di lancio di Starfire di 0.5 s e Starfire ha il 15% di probabilità di stordire il suo bersaglio per 3 s."
+      "Il tuo incantesimo Starfire ha l'8% di probabilità di stordire il suo bersaglio per 3 s.",
+      "Il tuo incantesimo Starfire ha il 15% di probabilità di stordire il suo bersaglio per 3 s."
     ],
     "improved-tranquility": [
       "Riduce la minaccia generata da Tranquility del 50% e il suo tempo di ricarica del 30%.",
       "Riduce la minaccia generata da Tranquility del 100% e il suo tempo di ricarica del 60%."
-    ],
-    "improved-wrath": [
-      "Riduce il tempo di lancio del tuo incantesimo Wrath di 0.1 s e il suo costo in Mana del 10%.",
-      "Riduce il tempo di lancio del tuo incantesimo Wrath di 0.2 s e il suo costo in Mana del 20%.",
-      "Riduce il tempo di lancio del tuo incantesimo Wrath di 0.3 s e il suo costo in Mana del 30%.",
-      "Riduce il tempo di lancio del tuo incantesimo Wrath di 0.4 s e il suo costo in Mana del 40%.",
-      "Riduce il tempo di lancio del tuo incantesimo Wrath di 0.5 s e il suo costo in Mana del 50%."
     ],
     "insect-swarm": [
       "Il bersaglio nemico viene assalito da uno sciame di insetti, che riduce del 2% la sua probabilità di colpire con gli attacchi e infligge 48 danni da Natura in 12 s."
@@ -116,12 +109,9 @@
       "Aumenta il tuo Spirito del 10%.",
       "Aumenta il tuo Spirito del 15%."
     ],
-    "moonfury": [
-      "Aumenta i danni inflitti dai tuoi incantesimi di Arcano e di Natura del 2%.",
-      "Aumenta i danni inflitti dai tuoi incantesimi di Arcano e di Natura del 4%.",
-      "Aumenta i danni inflitti dai tuoi incantesimi di Arcano e di Natura del 6%.",
-      "Aumenta i danni inflitti dai tuoi incantesimi di Arcano e di Natura dell'8%.",
-      "Aumenta i danni inflitti dai tuoi incantesimi di Arcano e di Natura del 10%."
+    "moon-and-stars": [
+      "Aumenta i danni e la probabilità di colpo critico del tuo incantesimo Moonfire del 5% e dà al tuo incantesimo Starfire il 50% di probabilità di non perdere tempo di lancio quando subisci danni.",
+      "Aumenta i danni e la probabilità di colpo critico del tuo incantesimo Moonfire del 10% e dà al tuo incantesimo Starfire il 100% di probabilità di non perdere tempo di lancio quando subisci danni."
     ],
     "moonglow": [
       "Riduce il costo in Mana dei tuoi incantesimi che infliggono danni dell'8%.",
@@ -129,7 +119,7 @@
       "Riduce il costo in Mana dei tuoi incantesimi che infliggono danni del 25%."
     ],
     "moonkin-form": [
-      "Ti trasformi in Moonkin Form: la probabilità che Omen of Clarity si attivi aumenta del 100%, il contributo all'armatura degli oggetti del 360% e la probabilità di colpo critico di tutti i membri del gruppo o dell'incursione entro 45 metri del 3%. Protegge inoltre chi la usa dagli effetti di Polymorph e impedisce l'uso degli incantesimi di cura.\n\nL'atto di trasformarsi libera chi lo compie dagli effetti di Polymorph e da quelli che riducono il movimento."
+      "Ti trasformi in Moonkin Form: i danni da Arcano e da Natura che infliggi aumentano del 10%, la probabilità che Omen of Clarity si attivi del 100%, il contributo all'armatura degli oggetti del 360% e la probabilità di colpo critico di tutti i membri del gruppo o dell'incursione entro 45 metri del 3%. Protegge inoltre chi la usa dagli effetti di Polymorph e impedisce l'uso degli incantesimi di cura.\n\nL'atto di trasformarsi libera chi lo compie dagli effetti di Polymorph e da quelli che riducono il movimento."
     ],
     "natural-instinct": [
       "Aumenta il bonus ai danni dei colpi critici delle tue abilità in mischia del 10% e aumenta le tue cure da incantesimo del 12% del tuo Intelletto.",
@@ -221,6 +211,13 @@
       "Riduce il costo in Energia della tua abilità Shred di 12 e riduce il costo in Ira della tua abilità Lacerate di 2.",
       "Riduce il costo in Energia della tua abilità Shred di 18 e riduce il costo in Ira della tua abilità Lacerate di 3."
     ],
+    "starlight-wrath": [
+      "Riduce il tempo di lancio dei tuoi incantesimi Wrath e Starfire di 0.1 s e il costo in Mana del tuo incantesimo Wrath del 10%.",
+      "Riduce il tempo di lancio dei tuoi incantesimi Wrath e Starfire di 0.2 s e il costo in Mana del tuo incantesimo Wrath del 20%.",
+      "Riduce il tempo di lancio dei tuoi incantesimi Wrath e Starfire di 0.3 s e il costo in Mana del tuo incantesimo Wrath del 30%.",
+      "Riduce il tempo di lancio dei tuoi incantesimi Wrath e Starfire di 0.4 s e il costo in Mana del tuo incantesimo Wrath del 40%.",
+      "Riduce il tempo di lancio dei tuoi incantesimi Wrath e Starfire di 0.5 s e il costo in Mana del tuo incantesimo Wrath del 50%."
+    ],
     "subtlety": [
       "Riduce la minaccia generata dai tuoi incantesimi di Natura e di Arcano del 10%.",
       "Riduce la minaccia generata dai tuoi incantesimi di Natura e di Arcano del 20%.",
@@ -264,10 +261,17 @@
       "Aumenta la duración del aturdimiento de tus habilidades Bash y Pounce en 0.5 s y reduce el tiempo de reutilización de Bash en 15 s.",
       "Aumenta la duración del aturdimiento de tus habilidades Bash y Pounce en 1 s y reduce el tiempo de reutilización de Bash en 30 s."
     ],
+    "dreamstate": [
+      "Cuando lanzas Innervate sobre un objetivo que no eres tú, también recibes el 20% del efecto.",
+      "Cuando lanzas Innervate sobre un objetivo que no eres tú, también recibes el 40% del efecto.",
+      "Cuando lanzas Innervate sobre un objetivo que no eres tú, también recibes el 60% del efecto.",
+      "Cuando lanzas Innervate sobre un objetivo que no eres tú, también recibes el 80% del efecto.",
+      "Cuando lanzas Innervate sobre un objetivo que no eres tú, también recibes el 100% del efecto."
+    ],
     "eclipse": [
-      "Tu hechizo Wrath reduce el tiempo de lanzamiento de tus próximos 2 hechizos Starfire en 0.17 s. Acumula hasta 4 cargas. Dura 15 s.",
-      "Tu hechizo Wrath reduce el tiempo de lanzamiento de tus próximos 2 hechizos Starfire en 0.33 s. Acumula hasta 4 cargas. Dura 15 s.",
-      "Tu hechizo Wrath reduce el tiempo de lanzamiento de tus próximos 2 hechizos Starfire en 0.50 s. Acumula hasta 4 cargas. Dura 15 s."
+      "Aumenta la probabilidad de golpe crítico de tu hechizo Wrath en un 7%, y tu hechizo Wrath reduce el tiempo de lanzamiento de tus próximos 2 hechizos Starfire en 0.17 s. Acumula hasta 4 cargas. Dura 15 s.",
+      "Aumenta la probabilidad de golpe crítico de tu hechizo Wrath en un 13%, y tu hechizo Wrath reduce el tiempo de lanzamiento de tus próximos 2 hechizos Starfire en 0.33 s. Acumula hasta 4 cargas. Dura 15 s.",
+      "Aumenta la probabilidad de golpe crítico de tu hechizo Wrath en un 20%, y tu hechizo Wrath reduce el tiempo de lanzamiento de tus próximos 2 hechizos Starfire en 0.50 s. Acumula hasta 4 cargas. Dura 15 s."
     ],
     "feral-charge": [
       "Cargas contra un enemigo, inmovilizándolo e interrumpiendo cualquier hechizo que esté lanzando durante 4 s.\n\nFeral Charge (Cat): alcance de 8-25 metros, instantánea, 30 s de tiempo de reutilización, requiere Cat Form. Saltas detrás de un enemigo."
@@ -321,10 +325,6 @@
       "Aumenta el daño de tu hechizo Entangling Roots en un 50% y sus víctimas pueden recibir hasta un 50% más de daño sin que el efecto se interrumpa.",
       "Aumenta el daño de tu hechizo Entangling Roots en un 75% y sus víctimas pueden recibir hasta un 75% más de daño sin que el efecto se interrumpa."
     ],
-    "improved-moonfire": [
-      "Aumenta el daño y la probabilidad de golpe crítico de tu hechizo Moonfire en un 5%.",
-      "Aumenta el daño y la probabilidad de golpe crítico de tu hechizo Moonfire en un 10%."
-    ],
     "improved-regrowth": [
       "Aumenta la probabilidad de efecto crítico de tu hechizo Regrowth en un 10%.",
       "Aumenta la probabilidad de efecto crítico de tu hechizo Regrowth en un 20%.",
@@ -338,22 +338,12 @@
       "Aumenta el efecto de tu hechizo Rejuvenation en un 15%."
     ],
     "improved-starfire": [
-      "Reduce el tiempo de lanzamiento de Starfire en 0.1 s y Starfire tiene un 3% de probabilidad de aturdir a su objetivo durante 3 s.",
-      "Reduce el tiempo de lanzamiento de Starfire en 0.2 s y Starfire tiene un 6% de probabilidad de aturdir a su objetivo durante 3 s.",
-      "Reduce el tiempo de lanzamiento de Starfire en 0.3 s y Starfire tiene un 9% de probabilidad de aturdir a su objetivo durante 3 s.",
-      "Reduce el tiempo de lanzamiento de Starfire en 0.4 s y Starfire tiene un 12% de probabilidad de aturdir a su objetivo durante 3 s.",
-      "Reduce el tiempo de lanzamiento de Starfire en 0.5 s y Starfire tiene un 15% de probabilidad de aturdir a su objetivo durante 3 s."
+      "Tu hechizo Starfire tiene un 8% de probabilidad de aturdir a su objetivo durante 3 s.",
+      "Tu hechizo Starfire tiene un 15% de probabilidad de aturdir a su objetivo durante 3 s."
     ],
     "improved-tranquility": [
       "Reduce la amenaza generada por Tranquility en un 50% y su tiempo de reutilización en un 30%.",
       "Reduce la amenaza generada por Tranquility en un 100% y su tiempo de reutilización en un 60%."
-    ],
-    "improved-wrath": [
-      "Reduce el tiempo de lanzamiento de tu hechizo Wrath en 0.1 s y su coste de Maná en un 10%.",
-      "Reduce el tiempo de lanzamiento de tu hechizo Wrath en 0.2 s y su coste de Maná en un 20%.",
-      "Reduce el tiempo de lanzamiento de tu hechizo Wrath en 0.3 s y su coste de Maná en un 30%.",
-      "Reduce el tiempo de lanzamiento de tu hechizo Wrath en 0.4 s y su coste de Maná en un 40%.",
-      "Reduce el tiempo de lanzamiento de tu hechizo Wrath en 0.5 s y su coste de Maná en un 50%."
     ],
     "insect-swarm": [
       "El objetivo enemigo es asediado por un enjambre de insectos, lo que reduce un 2% su probabilidad de golpear con sus ataques e inflige 48 de daño de Naturaleza durante 12 s."
@@ -369,12 +359,9 @@
       "Aumenta tu Espíritu un 10%.",
       "Aumenta tu Espíritu un 15%."
     ],
-    "moonfury": [
-      "Aumenta el daño de tus hechizos de Arcano y Naturaleza en un 2%.",
-      "Aumenta el daño de tus hechizos de Arcano y Naturaleza en un 4%.",
-      "Aumenta el daño de tus hechizos de Arcano y Naturaleza en un 6%.",
-      "Aumenta el daño de tus hechizos de Arcano y Naturaleza en un 8%.",
-      "Aumenta el daño de tus hechizos de Arcano y Naturaleza en un 10%."
+    "moon-and-stars": [
+      "Aumenta el daño y la probabilidad de golpe crítico de tu hechizo Moonfire en un 5% y da a tu hechizo Starfire un 50% de probabilidad de no perder tiempo de lanzamiento al recibir daño.",
+      "Aumenta el daño y la probabilidad de golpe crítico de tu hechizo Moonfire en un 10% y da a tu hechizo Starfire un 100% de probabilidad de no perder tiempo de lanzamiento al recibir daño."
     ],
     "moonglow": [
       "Reduce el coste de Maná de tus hechizos de daño en un 8%.",
@@ -382,7 +369,7 @@
       "Reduce el coste de Maná de tus hechizos de daño en un 25%."
     ],
     "moonkin-form": [
-      "Te transformas en Moonkin Form: la probabilidad de que se active Omen of Clarity aumenta un 100%, la contribución de armadura de los objetos un 360% y la probabilidad de golpe crítico de todos los miembros del grupo o de la banda a menos de 45 metros un 3%. Además, protege al lanzador de los efectos de Polymorph e impide el uso de hechizos de sanación.\n\nEl acto de cambiar de forma libera al lanzador de los efectos de Polymorph y de los efectos que reducen el movimiento."
+      "Te transformas en Moonkin Form: el daño de Arcano y Naturaleza que infliges aumenta un 10%, la probabilidad de que se active Omen of Clarity un 100%, la contribución de armadura de los objetos un 360% y la probabilidad de golpe crítico de todos los miembros del grupo o de la banda a menos de 45 metros un 3%. Además, protege al lanzador de los efectos de Polymorph e impide el uso de hechizos de sanación.\n\nEl acto de cambiar de forma libera al lanzador de los efectos de Polymorph y de los efectos que reducen el movimiento."
     ],
     "natural-instinct": [
       "Aumenta la bonificación de daño de golpe crítico de tus habilidades cuerpo a cuerpo en un 10% y aumenta tu sanación de hechizos en un 12% de tu Intelecto.",
@@ -473,6 +460,13 @@
       "Reduce el coste de Energía de tu habilidad Shred en 6 y reduce el coste de Ira de tu habilidad Lacerate en 1.",
       "Reduce el coste de Energía de tu habilidad Shred en 12 y reduce el coste de Ira de tu habilidad Lacerate en 2.",
       "Reduce el coste de Energía de tu habilidad Shred en 18 y reduce el coste de Ira de tu habilidad Lacerate en 3."
+    ],
+    "starlight-wrath": [
+      "Reduce el tiempo de lanzamiento de tus hechizos Wrath y Starfire en 0.1 s y el coste de Maná de tu hechizo Wrath en un 10%.",
+      "Reduce el tiempo de lanzamiento de tus hechizos Wrath y Starfire en 0.2 s y el coste de Maná de tu hechizo Wrath en un 20%.",
+      "Reduce el tiempo de lanzamiento de tus hechizos Wrath y Starfire en 0.3 s y el coste de Maná de tu hechizo Wrath en un 30%.",
+      "Reduce el tiempo de lanzamiento de tus hechizos Wrath y Starfire en 0.4 s y el coste de Maná de tu hechizo Wrath en un 40%.",
+      "Reduce el tiempo de lanzamiento de tus hechizos Wrath y Starfire en 0.5 s y el coste de Maná de tu hechizo Wrath en un 50%."
     ],
     "subtlety": [
       "Reduce la amenaza generada por tus hechizos de Naturaleza y Arcano en un 10%.",

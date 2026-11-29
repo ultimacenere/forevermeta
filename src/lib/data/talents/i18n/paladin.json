@@ -133,7 +133,7 @@
       "Applica Light's Vigil a un bersaglio alleato per 30 secondi. Il prossimo Holy Shock dell'incantatore su quel bersaglio non attiva alcun tempo di ricarica e cura il bersaglio e il suo gruppo di un valore compreso tra 325 e 343. In ogni gruppo può essere attivo un solo Vigil per Paladino."
     ],
     "oath-of-light": [
-      "Presti giuramento di proteggere l'alleato bersaglio per 5 minuti, aumentando fino a 400 le cure del tuo Holy Light su di lui, fino a 115 quelle del tuo Flash of Light e fino a 230 quelle del tuo Holy Shock. Il Paladino può avere un solo Oath of Light attivo alla volta."
+      "Presti giuramento di proteggere l'alleato bersaglio per 1 ora, aumentando fino a 400 le cure del tuo Holy Light su di lui, fino a 115 quelle del tuo Flash of Light e fino a 230 quelle del tuo Holy Shock. Il Paladino può avere un solo Oath of Light attivo alla volta."
     ],
     "precision": [
       "Aumenta dell'1% la tua probabilità di colpire.",
@@ -376,7 +376,7 @@
       "Aplica Light's Vigil a un objetivo aliado durante 30 segundos. El siguiente Holy Shock del lanzador sobre el objetivo no activa ningún tiempo de reutilización y sana al objetivo y a su grupo de 325 a 343. Cada Paladín solo puede tener un Vigil activo en cada grupo."
     ],
     "oath-of-light": [
-      "Juras proteger al aliado objetivo durante 5 minutos, lo que aumenta hasta 400 la sanación de tu Holy Light sobre él, hasta 115 la de tu Flash of Light y hasta 230 la de tu Holy Shock. El Paladín solo puede tener un Oath of Light jurado a la vez."
+      "Juras proteger al aliado objetivo durante 1 hora, lo que aumenta hasta 400 la sanación de tu Holy Light sobre él, hasta 115 la de tu Flash of Light y hasta 230 la de tu Holy Shock. El Paladín solo puede tener un Oath of Light jurado a la vez."
     ],
     "precision": [
       "Aumenta un 1% tu probabilidad de golpear.",
