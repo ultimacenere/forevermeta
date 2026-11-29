@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, Manrope, JetBrains_Mono, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../globals.css";
@@ -16,11 +16,13 @@ import { newsFeedLabels, newsFeedPath } from "@/lib/newsFeedMeta";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 
 // Identità di ForeverMeta (10/10/2026): Cinzel per titoli e logo, Manrope per il testo, JetBrains Mono per i numeri.
-const display = Cinzel({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-display-face", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-manrope", display: "swap" });
+// Font serviti dal repository (src/app/fonts, OFL, file variabili latini di Fontsource) dal 29/11/2026: con
+// next/font/google la build di Turbopack su Vercel falliva a volte senza trovare i file (5, 20 e 25/11).
+const display = localFont({ src: "../fonts/cinzel-latin-wght-normal.woff2", weight: "400 900", variable: "--font-display-face", display: "swap" });
+const manrope = localFont({ src: "../fonts/manrope-latin-wght-normal.woff2", weight: "200 800", variable: "--font-manrope", display: "swap" });
 // Solo per i post-it delle news in home (scritti a penna, come su OriginsMeta): Caveat, non precaricato.
-const hand = Caveat({ subsets: ["latin"], weight: ["700"], variable: "--font-hand", display: "swap", preload: false });
-const jet = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jet", display: "swap" });
+const hand = localFont({ src: "../fonts/caveat-latin-wght-normal.woff2", weight: "400 700", variable: "--font-hand", display: "swap", preload: false });
+const jet = localFont({ src: "../fonts/jetbrains-mono-latin-wght-normal.woff2", weight: "100 800", variable: "--font-jet", display: "swap", adjustFontFallback: false });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
