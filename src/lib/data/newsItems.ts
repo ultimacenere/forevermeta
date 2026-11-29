@@ -43,6 +43,7 @@ import hotfixesNov23 from "./newsTexts/hotfixes-november-23-world-buffs-mortal-s
 import alAkethComic from "./newsTexts/al-aketh-rising-comic-skyborne-constable-aonda";
 import classUtilityVideo from "./newsTexts/class-utility-groups-video-battle-shout-banes";
 import hotfixesNov25 from "./newsTexts/hotfixes-november-25-balance-druid-alterac-valley-riding";
+import direMaulTribute from "./newsTexts/dire-maul-tribute-chest-loot-reduced-boss-resets-kromcrush";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -265,4 +266,5 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   alAkethComic,
   classUtilityVideo,
   hotfixesNov25,
+  direMaulTribute,
 ];

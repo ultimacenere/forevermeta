@@ -412,6 +412,15 @@ export const media = {
       "Captura de World of Warcraft: Forever de Darkshore: una playa entre la niebla al atardecer con un sol rosado sobre el mar, árboles retorcidos y una pequeña hoguera en la arena",
     ),
   ),
+  /** Shendralas 024: news sulla cassa del Tribute di Dire Maul (prove di Wowhead del 28/11) */
+  newsDireMaulTribute: cover(
+    "/media/news-dire-maul-tribute.webp",
+    n(
+      "World of Warcraft: Forever screenshot of the Shendralas zone: a misty forest pond at dusk, with fish drying on spears and a torch planted in the grass",
+      "Screenshot di World of Warcraft: Forever della zona di Shendralas: uno stagno nella foresta avvolto dalla nebbia al crepuscolo, con pesci infilzati su lance e una torcia piantata nell'erba",
+      "Captura de World of Warcraft: Forever de la zona de Shendralas: un estanque del bosque entre la niebla al anochecer, con peces ensartados en lanzas y una antorcha clavada en la hierba",
+    ),
+  ),
   /** City of Dalaran 074: news sul video "Class Utility For Groups" (23/11) */
   newsClassUtilityVideo: cover(
     "/media/news-class-utility-video.webp",
