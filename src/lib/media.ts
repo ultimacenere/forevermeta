@@ -412,6 +412,24 @@ export const media = {
       "Captura de World of Warcraft: Forever de Darkshore: una playa entre la niebla al atardecer con un sol rosado sobre el mar, árboles retorcidos y una pequeña hoguera en la arena",
     ),
   ),
+  /** Tirisfal Glades 050: news sul PTR di WoW Forever comparso nel launcher (30/11) */
+  newsPtrLauncher: cover(
+    "/media/news-ptr-launcher.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Tirisfal Glades: a village with a clock tower among dark pines, under a hazy green sky",
+      "Screenshot di World of Warcraft: Forever di Tirisfal Glades: un villaggio con una torre dell'orologio fra pini scuri, sotto un cielo verde e velato",
+      "Captura de World of Warcraft: Forever de Tirisfal Glades: una aldea con una torre del reloj entre pinos oscuros, bajo un cielo verde y brumoso",
+    ),
+  ),
+  /** New Water 007: news sul nuovo executive producer di WoW (nota di Blizzard del 30/11) */
+  newsExecutiveProducer: cover(
+    "/media/news-executive-producer.webp",
+    n(
+      "World of Warcraft: Forever screenshot of the new water: a green sea at sunrise, with a stone tower on the cliffs and a lighthouse in the mist",
+      "Screenshot di World of Warcraft: Forever della nuova acqua: un mare verde all'alba, con una torre di pietra sulle scogliere e un faro nella foschia",
+      "Captura de World of Warcraft: Forever del agua nueva: un mar verde al amanecer, con una torre de piedra en los acantilados y un faro entre la bruma",
+    ),
+  ),
   /** Shendralas 024: news sulla cassa del Tribute di Dire Maul (prove di Wowhead del 28/11) */
   newsDireMaulTribute: cover(
     "/media/news-dire-maul-tribute.webp",
