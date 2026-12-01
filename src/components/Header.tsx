@@ -34,7 +34,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <header className="sticky top-0 z-40 border-b border-felt-line/70 bg-felt/85 backdrop-blur supports-[backdrop-filter]:bg-felt/70">
       <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 max-[359px]:gap-1 max-[359px]:px-3 sm:gap-3 sm:px-6">
         <Link href={href(locale)} className="flex shrink-0 items-center gap-2" aria-label={dict.meta.siteName}>
-          <Wordmark height={28} className="max-[359px]:!h-6" />
+          {/* 32 px: il logo a graffiti è più corto di quello di prima e l'header resta alto uguale (1/12/2026) */}
+          <Wordmark height={32} className="max-[359px]:!h-6" />
         </Link>
         <nav className="ml-2 hidden shrink-0 items-center gap-0.5 xl:flex" aria-label={dict.nav.mainNav}>
           {items.map((it) => (
