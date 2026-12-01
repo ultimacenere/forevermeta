@@ -11,8 +11,8 @@ import logoFile from "@/brand/logo.svg";
  * non importa più. L'indirizzo ha l'impronta del file nel nome: il browser lo tiene in memoria e un logo nuovo arriva
  * comunque subito.
  * Si ragiona per altezza, come il logo di OriginsMeta: `height` decide la misura, la larghezza viene dalle proporzioni
- * del file. Il nome del sito c'è sempre per chi non vede l'immagine: nell'header il link ha già il suo `aria-label`,
- * quindi lì l'immagine è muta (`alt` vuoto), altrove l'`alt` porta il nome del sito.
+ * del file. Il nome del sito c'è sempre per chi non vede l'immagine: nell'header il tasto della tendina dei siti
+ * (SiteSwitcher, 1/12/2026) ha già il suo `aria-label`, quindi lì l'immagine è muta (`alt` vuoto), altrove l'`alt` porta il nome del sito.
  */
 const logo: { src: string; width: number; height: number } = logoFile;
 

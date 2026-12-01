@@ -120,12 +120,14 @@
  *   ★ build_published     build pubblicata sul sito, solo la prima volta (non le   class, purpose
  *                         modifiche; 23/10/2026, BuildForm)
  *   ★ build_vote          voto 1–5 a una build pubblicata (BuildStars)            stars, vote_type (new | update)
+ *     site_switch         clic verso un altro sito del network dalla tendina del  site (originsmeta | guildrunmeta |
+ *                         logo (1/12/2026, SiteSwitcher; attributi sul link)      d5meta | omnimeta-shop)
  *
  * Per vedere i parametri nei rapporti di GA4 vanno registrati in Amministrazione → Definizioni personalizzate, tutti
  * con ambito "evento" (method e search_term GA4 li ha già):
  *   - dimensioni personalizzate: lang, locale, placement, target, server, cta, legendary, source, kind, stars, score,
  *     vote_type, search_area, destination, section, tier_source, card, visibility, deck_mode, guide_lang, comic_lang, provider,
- *     host, tool, format, category;
+ *     host, tool, format, category, site;
  *   - metriche personalizzate (numeri da sommare, unità "standard"): results, size, sources, cards.
  * `lang` va a GA4 con ogni evento (dal percorso); `locale` è il parametro dei tre eventi nati con a9400e8 e resta per
  * non rompere i rapporti già impostati: hanno lo stesso valore.
@@ -256,6 +258,8 @@ export type EventParams = {
   interface_published: { input: string; addons: "yes" | "no" };
   interface_copy: { kind: "layout" | "cooldowns" };
   interface_vote: { stars: number; vote_type: "new" | "update" };
+  /* tendina dei siti nel logo (1/12/2026): clic verso un altro sito del network */
+  site_switch: { site: string };
 };
 export type EventName = keyof EventParams;
 
@@ -317,6 +321,7 @@ export const VERCEL_PROPS = {
   interface_published: ["input", "addons"],
   interface_copy: ["kind"],
   interface_vote: ["stars", "vote_type"],
+  site_switch: ["site"],
 } as const satisfies { [N in EventName]: readonly (keyof EventParams[N] & string)[] };
 
 export const isEventName = (name: unknown): name is EventName => typeof name === "string" && Object.hasOwn(VERCEL_PROPS, name);
