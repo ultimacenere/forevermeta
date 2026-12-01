@@ -1,15 +1,16 @@
 /**
- * Test della tendina dei siti nel logo (01/12/2026, portata da OriginsMeta): `node --test src/lib/siteSwitcher.test.ts`.
- * Un solo elenco di siti (`SITES`), uguale e nello stesso ordine su ogni sito del network; il sito attuale è ForeverMeta
- * e c'è una volta; ogni voce ha indirizzo https e il logo nel repository con le sue proporzioni (nella tendina solo i
- * loghi, niente descrizioni); le etichette della tendina sono nelle tre lingue del sito; l'header usa la tendina al posto
- * del link del logo e il clic verso un altro sito conta `site_switch`.
+ * Test della tendina dei siti nel logo (01/12/2026, versione 2, portata da OriginsMeta): `node --test src/lib/siteSwitcher.test.ts`.
+ * Un solo elenco di siti fan (`SITES`), uguale e nello stesso ordine su ogni sito del network, senza lo shop; il sito
+ * attuale è ForeverMeta, c'è una volta nell'elenco ma non nella tendina (`otherSites`), alla sua home porta la casetta;
+ * ogni voce ha indirizzo https e il logo nel repository con le sue proporzioni (nella tendina solo i loghi, niente
+ * descrizioni); le etichette sono nelle tre lingue del sito; l'header usa la tendina al posto del link del logo e il clic
+ * verso un altro sito conta `site_switch`.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 // @ts-expect-error TS5097: Node richiede l'estensione .ts nell'import
-import { CURRENT_SITE, SITES, logoSrc, siteHref, siteSwitcherLabels } from "./siteSwitcher.ts";
+import { CURRENT_SITE, SITES, logoSrc, otherSites, siteHref, siteSwitcherLabels } from "./siteSwitcher.ts";
 
 // le lingue del sito (i18n.ts non si importa: carica i dizionari)
 const locales = ["en", "it", "es"] as const;
@@ -17,12 +18,20 @@ const locales = ["en", "it", "es"] as const;
 const networkLocales = ["en", "it", "es", "fr", "pt", "de", "ru", "zh-cn"];
 const filled = (v: unknown) => typeof v === "string" && v.trim().length > 0;
 
-test("il sito attuale è ForeverMeta e c'è una volta", () => {
+test("il sito attuale è ForeverMeta, c'è una volta nell'elenco e non nella tendina", () => {
   assert.equal(CURRENT_SITE, "forevermeta");
   assert.equal(SITES.filter((s) => s.id === CURRENT_SITE).length, 1);
+  assert.deepEqual(
+    otherSites().map((s) => s.id),
+    ["originsmeta", "guildrunmeta", "d5meta"],
+  );
+  assert.deepEqual(
+    otherSites("originsmeta").map((s) => s.id),
+    ["forevermeta", "guildrunmeta", "d5meta"],
+  );
 });
 
-test("tutti i siti online del network, nello stesso ordine su ogni sito", () => {
+test("tutti i siti fan online del network, nello stesso ordine su ogni sito (lo shop no: sta nel menu Market di OriginsMeta)", () => {
   assert.deepEqual(
     SITES.map((s) => [s.id, s.url]),
     [
@@ -30,7 +39,6 @@ test("tutti i siti online del network, nello stesso ordine su ogni sito", () => 
       ["forevermeta", "https://forevermeta.me"],
       ["guildrunmeta", "https://guildrunmeta.com"],
       ["d5meta", "https://d5meta.me"],
-      ["omnimeta-shop", "https://omnimeta.shop"],
     ],
   );
 });
@@ -40,7 +48,6 @@ test("il link porta alla stessa lingua quando l'altro sito ce l'ha, altrimenti a
   assert.equal(siteHref(by("originsmeta"), "it"), "https://originsmeta.com/it");
   assert.equal(siteHref(by("guildrunmeta"), "es"), "https://guildrunmeta.com/es");
   assert.equal(siteHref(by("d5meta"), "en"), "https://d5meta.me/en");
-  assert.equal(siteHref(by("omnimeta-shop"), "it"), "https://omnimeta.shop");
   assert.equal(siteHref(by("forevermeta"), "fr"), "https://forevermeta.me");
   for (const s of SITES) {
     assert.ok(!s.url.endsWith("/"), `${s.id}: niente barra finale`);
@@ -73,33 +80,34 @@ test("ogni logo esiste nel repository, con le misure del file; il nostro è quel
       assert.ok(Math.abs(Number(vb[1]) / Number(vb[2]) - s.logo.width / s.logo.height) < 0.02, `${s.id}: proporzioni diverse dal file`);
     }
   }
+  // in public/media/sites/ solo i loghi in uso: un logo cambiato si copia con un nome nuovo e il vecchio si toglie
+  const used = SITES.map((s) => s.logo.file).filter((f) => f.startsWith("public/media/sites/"));
+  assert.deepEqual(fs.readdirSync("public/media/sites").map((f) => `public/media/sites/${f}`).sort(), [...used].sort());
 });
 
-test("lo shop usa il logo a graffiti di fab0f55 (1/12/2026), «OMNI» con il gradiente in stile Instagram", () => {
-  const shop = SITES.find((s) => s.id === "omnimeta-shop");
-  assert.ok(shop);
-  assert.match(shop.logo.file, /-fab0f55\.svg$/, "un logo cambiato si copia con un nome nuovo (cache del browser)");
-  const svg = fs.readFileSync(shop.logo.file, "utf8");
-  assert.match(svg, /viewBox="0 0 752 205\.1"/);
-  assert.match(svg, /id="oro"/, "«SHOP» color oro");
-  assert.match(svg, /id="ig"/, "«OMNI» con il gradiente in stile Instagram");
+test("D5Meta usa il logo «metal» di 6349e0e, con il commit nel nome (cache del browser)", () => {
+  const d5 = SITES.find((s) => s.id === "d5meta")!;
+  assert.match(d5.logo.file, /-6349e0e\.svg$/);
+  assert.match(fs.readFileSync(d5.logo.file, "utf8"), /viewBox="0 0 500\.4 196\.2"/);
 });
 
-test("etichette della tendina nelle tre lingue", () => {
+test("etichette della tendina e della casetta nelle tre lingue", () => {
   assert.deepEqual(Object.keys(siteSwitcherLabels).sort(), [...locales].sort());
   for (const l of locales) {
     for (const [k, v] of Object.entries(siteSwitcherLabels[l])) assert.ok(filled(v), `${l}.${k}`);
   }
+  assert.equal(siteSwitcherLabels.es.home, "Inicio");
 });
 
-test("l'header usa la tendina al posto del link del logo; nella tendina solo i loghi", () => {
+test("l'header usa la tendina al posto del link del logo; nella tendina solo i loghi degli altri siti; la casetta", () => {
   const header = fs.readFileSync("src/components/Header.tsx", "utf8");
   assert.match(header, /<SiteSwitcher locale=\{locale\} siteName=\{dict\.meta\.siteName\} \/>/);
   assert.doesNotMatch(header, /<Wordmark\b/, "il logo sta dentro SiteSwitcher");
   const sw = fs.readFileSync("src/components/SiteSwitcher.tsx", "utf8");
+  assert.match(sw, /\{otherSites\(\)\.map\(/, "la tendina non mostra il sito attuale");
   assert.match(sw, /data-om-event="site_switch" data-om-site=\{site\.id\}/);
-  assert.match(sw, /aria-current="true"/);
   assert.match(sw, /alt=\{site\.name\}/, "il nome del sito sta nell'alt del logo");
+  assert.match(sw, /aria-label=\{t\.home\}\s+title=\{t\.home\}/, "la casetta ha «Home» tradotto in aria-label e title");
   assert.doesNotMatch(sw, /loading=/, "niente lazy: dentro il <details> chiuso l'immagine non partirebbe");
   assert.doesNotMatch(sw, /description/, "niente spiegazioni nella tendina");
   const analytics = fs.readFileSync("src/lib/analytics.ts", "utf8");

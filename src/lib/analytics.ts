@@ -121,7 +121,7 @@
  *                         modifiche; 23/10/2026, BuildForm)
  *   ★ build_vote          voto 1–5 a una build pubblicata (BuildStars)            stars, vote_type (new | update)
  *     site_switch         clic verso un altro sito del network dalla tendina del  site (originsmeta | guildrunmeta |
- *                         logo (1/12/2026, SiteSwitcher; attributi sul link)      d5meta | omnimeta-shop)
+ *                         logo (1/12/2026, SiteSwitcher; attributi sul link)      d5meta)
  *
  * Per vedere i parametri nei rapporti di GA4 vanno registrati in Amministrazione → Definizioni personalizzate, tutti
  * con ambito "evento" (method e search_term GA4 li ha già):
