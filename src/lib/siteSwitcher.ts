@@ -13,7 +13,9 @@ import type { Locale } from "@/lib/i18n";
  * Loghi: il nostro è `src/brand/logo.svg` (quello dell'header, via `Wordmark`, così resta sempre quello vero); gli
  * altri sono copie dei file dei loro repository in `public/media/sites/` (`src/brand/logo.svg` di GuildrunMeta e dello
  * shop, rifatti a graffiti l'1/12/2026; D5Meta dal suo `Wordmark.tsx`, con il colore del testo scritto nel file;
- * OriginsMeta da `public/media/logo-originsmeta.webp`). Quando un sito cambia logo si ricopia il file su tutti gli altri.
+ * OriginsMeta da `public/media/logo-originsmeta.webp`; lo shop dal suo commit `fab0f55`, «OMNI» con il gradiente in stile
+ * Instagram). Quando un sito cambia logo si ricopia il file su tutti gli altri **con un nome nuovo** (il commit nel
+ * nome): con lo stesso nome il browser terrebbe in memoria il logo vecchio.
  */
 export type SiteId = "originsmeta" | "forevermeta" | "guildrunmeta" | "d5meta" | "omnimeta-shop";
 
@@ -77,7 +79,7 @@ export const SITES: readonly Site[] = [
     url: "https://omnimeta.shop",
     // lo shop non ha lingue nell'indirizzo
     locales: [],
-    logo: { file: "public/media/sites/omnimeta-shop-logo.svg", width: 752, height: 205 },
+    logo: { file: "public/media/sites/omnimeta-shop-logo-fab0f55.svg", width: 752, height: 205 },
   },
 ];
 

@@ -75,12 +75,14 @@ test("ogni logo esiste nel repository, con le misure del file; il nostro è quel
   }
 });
 
-test("lo shop usa il logo nuovo a graffiti (1/12/2026), non il simbolo «In custodia»", () => {
+test("lo shop usa il logo a graffiti di fab0f55 (1/12/2026), «OMNI» con il gradiente in stile Instagram", () => {
   const shop = SITES.find((s) => s.id === "omnimeta-shop");
   assert.ok(shop);
+  assert.match(shop.logo.file, /-fab0f55\.svg$/, "un logo cambiato si copia con un nome nuovo (cache del browser)");
   const svg = fs.readFileSync(shop.logo.file, "utf8");
   assert.match(svg, /viewBox="0 0 752 205\.1"/);
   assert.match(svg, /id="oro"/, "«SHOP» color oro");
+  assert.match(svg, /id="ig"/, "«OMNI» con il gradiente in stile Instagram");
 });
 
 test("etichette della tendina nelle tre lingue", () => {
