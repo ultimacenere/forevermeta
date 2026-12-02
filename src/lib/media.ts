@@ -430,6 +430,24 @@ export const media = {
       "Captura de World of Warcraft: Forever del agua nueva: un mar verde al amanecer, con una torre de piedra en los acantilados y un faro entre la bruma",
     ),
   ),
+  /** Barrow Deeps 079: news sul video Blizzard delle prime incursioni (1/12) */
+  newsFirstRaidsVideo: cover(
+    "/media/news-first-raids-video.webp",
+    n(
+      "World of Warcraft: Forever screenshot of the Barrow Deeps raid: a dark cavern of giant mushrooms hung with glowing orange lanterns and cobwebs",
+      "Screenshot di World of Warcraft: Forever dell'incursione Barrow Deeps: una caverna buia di funghi giganti con lanterne arancioni accese e ragnatele",
+      "Captura de World of Warcraft: Forever de la banda Barrow Deeps: una caverna oscura de setas gigantes con farolillos naranjas encendidos y telarañas",
+    ),
+  ),
+  /** Drowned City 064: news sugli hotfix del 1/12 (più vita dalla Stamina, nemici più forti) */
+  newsHotfixesDec1: cover(
+    "/media/news-hotfixes-dec-1.webp",
+    n(
+      "World of Warcraft: Forever screenshot of the Drowned City dungeon: a giant crab on a sandy shore beside a huge ribcage, under a rock arch with the sun behind it",
+      "Screenshot di World of Warcraft: Forever del dungeon Drowned City: un granchio gigante su una riva sabbiosa accanto a una grande gabbia toracica, sotto un arco di roccia con il sole alle spalle",
+      "Captura de World of Warcraft: Forever de la mazmorra Drowned City: un cangrejo gigante en una orilla de arena junto a un gran costillar, bajo un arco de roca con el sol detrás",
+    ),
+  ),
   /** Shendralas 024: news sulla cassa del Tribute di Dire Maul (prove di Wowhead del 28/11) */
   newsDireMaulTribute: cover(
     "/media/news-dire-maul-tribute.webp",

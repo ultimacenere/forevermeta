@@ -90,6 +90,9 @@ const jobs = [
   // copertine delle news del 30/11: PTR nel launcher e nuovo executive producer di WoW (1/12/2026)
   [`${S}/WoW_Forever_SCENIC_Announce_NewLighting_TirisfalGlades_050.jpg`, "news-ptr-launcher.webp", 1600, 900, "centre"],
   [`${S}/WoW_Forever_Announce_Zones_NewWater_007.jpg`, "news-executive-producer.webp", 1600, 900, "centre"],
+  // copertine delle news del 1/12: video sulle prime incursioni e hotfix del 1/12 (2/12/2026)
+  [`${S}/WoW_Forever_Announce_Raid_BarrowDeeps_079.jpg`, "news-first-raids-video.webp", 1600, 900, "centre"],
+  [`${S}/WoW_Forever_Announce_Dungeon_DrownedCity_064.jpg`, "news-hotfixes-dec-1.webp", 1600, 900, "centre"],
   // altre immagini per la home e le pagine
   [`${S}/WoW_Camelot_Announce_Zones_Zephras_047.jpg`, "zephras.webp", 1600, 900, "centre"],
   [`${S}/WoW_Forever_Announce_Raid_Hyjal_085.jpg`, "hyjal.webp", 1600, 900, "centre"],
