@@ -8,6 +8,7 @@ import { guide as camping } from "./guideTexts/wow-forever-camping-professions";
 import { guide as editions } from "./guideTexts/wow-forever-editions-prices";
 import { guide as world } from "./guideTexts/wow-forever-zones-dungeons-raids";
 import { guide as addons } from "./guideTexts/wow-forever-addons-interface";
+import { guide as level60 } from "./guideTexts/wow-forever-level-60-endgame";
 
 /** Le guide di ForeverMeta, una per file in guideTexts/, in inglese, italiano e spagnolo, ognuna con le sue fonti ufficiali. */
 /** Le copertine dal pacco ufficiale Blizzard (src/lib/media.ts), una diversa per guida. */
@@ -21,4 +22,5 @@ export const guideEntries: GuideEntry[] = [
   { ...editions, media: "editions" },
   { ...world, media: "zones" },
   { ...addons, media: "addons" },
+  { ...level60, media: "level60" },
 ];

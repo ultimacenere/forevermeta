@@ -14,6 +14,8 @@ export type GuideCopy = {
   /** testo in Markdown a sezioni `##`; link interni sempre con il prefisso della lingua */
   body: string;
   faq?: { q: string; a: string }[];
+  /** "In breve" sopra la copertina, come nelle news: risposta in una riga per sezione, con l'ancora `{#…}` del testo */
+  highlights?: { label: string; text?: string; anchor: string }[];
   imageAlt: string;
 };
 

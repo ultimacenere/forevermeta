@@ -106,6 +106,24 @@ export default async function GuidePage({ params }: { params: Params }) {
         </p>
       </header>
 
+      {g.highlights?.length ? (
+        <nav className="card-night mt-8 p-6 sm:p-8" aria-labelledby="guide-highlights">
+          <h2 id="guide-highlights" className="kicker text-mint">
+            {d.common.inBrief}
+          </h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-pale marker:text-mint">
+            {g.highlights.map((h) => (
+              <li key={h.anchor}>
+                <a href={`#${h.anchor}`} className="font-bold text-sky underline-offset-2 hover:underline">
+                  {h.label}
+                </a>
+                {h.text ? `: ${h.text}` : null}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+
       <figure className="mt-8">
         <NewsCover src={g.image} alt={g.imageAlt} priority />
         {g.image.startsWith("/covers/") ? null : <figcaption className="mt-2 text-xs text-pale-muted">{d.common.imageCredit}</figcaption>}

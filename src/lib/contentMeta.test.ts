@@ -75,6 +75,8 @@ describe("guide", () => {
         assert.ok(e >= 120 && e <= 158, `excerpt di ${e} caratteri`);
         checkLinks(t.body, l, g.slug);
         assert.ok(g.sources.length > 0, "senza fonti");
+        const a = anchors(t.body);
+        for (const h of t.highlights ?? []) assert.ok(a.has(h.anchor), `ancora mancante: ${h.anchor}`);
       });
     }
   }

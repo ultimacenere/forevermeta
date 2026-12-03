@@ -502,6 +502,15 @@ export const media = {
       "Captura de World of Warcraft: Forever de la mazmorra Timbermaw Hold: un furbolg en un embarcadero de pesca de madera en un lago oscuro, entre árboles otoñales de hojas rojas y naranjas bajo un cielo azul de atardecer",
     ),
   ),
+  /** Raid Hyjal 086: guida "cosa fare al livello 60" (3/12/2026) */
+  level60: cover(
+    "/media/cover-level-60.webp",
+    n(
+      "World of Warcraft: Forever screenshot from the Hyjal Summit raid reveal: a flooded forest of dead pines in the mist, under a pink and violet sunset sky",
+      "Screenshot di World of Warcraft: Forever dalla presentazione dell'incursione Hyjal Summit: una foresta allagata di pini secchi nella nebbia, sotto un cielo rosa e viola al tramonto",
+      "Captura de World of Warcraft: Forever de la presentación de la banda Hyjal Summit: un bosque inundado de pinos secos entre la niebla, bajo un cielo rosa y violeta al atardecer",
+    ),
+  ),
   /** miniatura ufficiale del video "Your Leveling Journey Past 30" (canale YouTube World of Warcraft, 19/10/2026), scelta da Pierluigi */
   levelingPast30: {
     src: "/media/news-leveling-past-30.webp",
