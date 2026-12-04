@@ -439,6 +439,24 @@ export const media = {
       "Captura de World of Warcraft: Forever de la banda Barrow Deeps: una caverna oscura de setas gigantes con farolillos naranjas encendidos y telarañas",
     ),
   ),
+  /** Hyjal 025: news sull'articolo Blizzard delle incursioni dal 9/12 (3/12) */
+  newsRaidsGoLive: cover(
+    "/media/news-raids-go-live.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Mount Hyjal: a pagoda-roofed building beside a glowing pool under giant purple trees, with dragons in the sky",
+      "Screenshot di World of Warcraft: Forever del Mount Hyjal: un edificio con tetti a pagoda accanto a uno specchio d'acqua luminoso sotto alberi viola giganti, con draghi in cielo",
+      "Captura de World of Warcraft: Forever del Mount Hyjal: un edificio con tejados de pagoda junto a un estanque luminoso bajo árboles morados gigantes, con dragones en el cielo",
+    ),
+  ),
+  /** Lordaeron 047: news sugli hotfix del 3/12 (Dire Maul, Paladino, Stratholme) */
+  newsHotfixesDec3: cover(
+    "/media/news-hotfixes-dec-3.webp",
+    n(
+      "World of Warcraft: Forever screenshot of a Lordaeron dungeon: a stone statue in a ruined courtyard under a green, misty sky",
+      "Screenshot di World of Warcraft: Forever di un dungeon di Lordaeron: una statua di pietra in un cortile in rovina sotto un cielo verde e nebbioso",
+      "Captura de World of Warcraft: Forever de una mazmorra de Lordaeron: una estatua de piedra en un patio en ruinas bajo un cielo verde y brumoso",
+    ),
+  ),
   /** Drowned City 064: news sugli hotfix del 1/12 (più vita dalla Stamina, nemici più forti) */
   newsHotfixesDec1: cover(
     "/media/news-hotfixes-dec-1.webp",

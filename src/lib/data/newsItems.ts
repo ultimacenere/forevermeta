@@ -48,6 +48,8 @@ import ptrLauncher from "./newsTexts/wow-forever-ptr-battle-net-launcher-next-co
 import executiveProducer from "./newsTexts/ion-hazzikostas-executive-producer-wow-holly-longdale-new-role";
 import firstRaidsVideo from "./newsTexts/first-raids-video-barrow-deeps-brooch-wardens-onyxia-unchanged";
 import hotfixesDec1 from "./newsTexts/hotfixes-december-1-stamina-health-buff-enemy-damage-food-potions";
+import raidsGoLive from "./newsTexts/raids-go-live-december-9-time-weekly-reset-drakefire-amulet";
+import hotfixesDec3 from "./newsTexts/hotfixes-december-3-eye-for-an-eye-dire-maul-tribute-death";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -275,4 +277,6 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   executiveProducer,
   firstRaidsVideo,
   hotfixesDec1,
+  raidsGoLive,
+  hotfixesDec3,
 ];
