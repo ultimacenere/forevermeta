@@ -96,6 +96,9 @@ const jobs = [
   // copertine delle news del 3/12: incursioni dal 9/12 (articolo Blizzard) e hotfix del 3/12 (4/12/2026)
   [`${S}/WoW_Camelot_Announce_Zones_Hyjal_025.png`, "news-raids-go-live.webp", 1600, 900, "centre"],
   [`${S}/WoW_Forever_SCENIC_Announce_Dungeon_Lordaeron_047.png`, "news-hotfixes-dec-3.webp", 1600, 900, "centre"],
+  // copertine delle news del 3-4/12: bilanciamento delle classi del 4 e 7/12 e podcast 9 (5/12/2026)
+  [`${S}/WoW_Camelot_Announce_Zones_Zephras_045.jpg`, "news-class-tuning-dec-4.webp", 1600, 900, "centre"],
+  [`${S}/WoW_Forever_Announce_Raid_BarrowDeeps_104.jpg`, "news-podcast-9.webp", 1600, 900, "centre"],
   // copertina della guida al livello 60 (3/12/2026)
   [`${S}/WoW_Forever_Announce_Raid_Hyjal_086.jpg`, "cover-level-60.webp", 1600, 900, "centre"],
   // altre immagini per la home e le pagine

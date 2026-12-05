@@ -448,6 +448,24 @@ export const media = {
       "Captura de World of Warcraft: Forever del Mount Hyjal: un edificio con tejados de pagoda junto a un estanque luminoso bajo árboles morados gigantes, con dragones en el cielo",
     ),
   ),
+  /** Zephras 045: news sul bilanciamento delle classi del 4 e 7/12 */
+  newsClassTuningDec4: cover(
+    "/media/news-class-tuning-dec-4.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Zephras: a night elf building with a curved wooden roof beside a stone path, under pale blue trees",
+      "Screenshot di World of Warcraft: Forever di Zephras: un edificio elfico dal tetto di legno ricurvo accanto a un sentiero di pietra, sotto alberi azzurri",
+      "Captura de World of Warcraft: Forever de Zephras: un edificio élfico con tejado curvo de madera junto a un camino de piedra, bajo árboles azulados",
+    ),
+  ),
+  /** Barrow Deeps 104: news sul podcast 9 (incursioni, blocchi, Onyxia, bastone leggendario) */
+  newsPodcast9: cover(
+    "/media/news-podcast-9.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Barrow Deeps: a cave hung with giant spider webs, lit by torches and glowing mushrooms",
+      "Screenshot di World of Warcraft: Forever di Barrow Deeps: una grotta coperta di enormi ragnatele, illuminata da torce e funghi luminosi",
+      "Captura de World of Warcraft: Forever de Barrow Deeps: una cueva cubierta de enormes telarañas, iluminada por antorchas y setas brillantes",
+    ),
+  ),
   /** Lordaeron 047: news sugli hotfix del 3/12 (Dire Maul, Paladino, Stratholme) */
   newsHotfixesDec3: cover(
     "/media/news-hotfixes-dec-3.webp",
