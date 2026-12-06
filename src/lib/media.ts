@@ -466,6 +466,15 @@ export const media = {
       "Captura de World of Warcraft: Forever de Barrow Deeps: una cueva cubierta de enormes telarañas, iluminada por antorchas y setas brillantes",
     ),
   ),
+  /** New Water 008: news sul teaser dell'incursione pirata da 10 (podcast 9, 3/12) */
+  newsPirateRaidTeaser: cover(
+    "/media/news-pirate-raid-teaser.webp",
+    n(
+      "World of Warcraft: Forever screenshot of New Water: open sea glittering under a low sun, with rocky cliffs and distant towers in the mist",
+      "Screenshot di World of Warcraft: Forever di New Water: mare aperto che luccica sotto un sole basso, con scogliere e torri lontane nella nebbia",
+      "Captura de World of Warcraft: Forever de New Water: mar abierto que brilla bajo un sol bajo, con acantilados y torres lejanas entre la niebla",
+    ),
+  ),
   /** Lordaeron 047: news sugli hotfix del 3/12 (Dire Maul, Paladino, Stratholme) */
   newsHotfixesDec3: cover(
     "/media/news-hotfixes-dec-3.webp",

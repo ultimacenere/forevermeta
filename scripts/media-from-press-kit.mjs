@@ -99,6 +99,8 @@ const jobs = [
   // copertine delle news del 3-4/12: bilanciamento delle classi del 4 e 7/12 e podcast 9 (5/12/2026)
   [`${S}/WoW_Camelot_Announce_Zones_Zephras_045.jpg`, "news-class-tuning-dec-4.webp", 1600, 900, "centre"],
   [`${S}/WoW_Forever_Announce_Raid_BarrowDeeps_104.jpg`, "news-podcast-9.webp", 1600, 900, "centre"],
+  // copertina della news sul teaser dell'incursione pirata (6/12/2026)
+  [`${S}/WoW_Forever_Announce_Zones_NewWater_008.jpg`, "news-pirate-raid-teaser.webp", 1600, 900, "centre"],
   // copertina della guida al livello 60 (3/12/2026)
   [`${S}/WoW_Forever_Announce_Raid_Hyjal_086.jpg`, "cover-level-60.webp", 1600, 900, "centre"],
   // altre immagini per la home e le pagine

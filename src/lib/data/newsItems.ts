@@ -39,6 +39,7 @@ import podcasts78 from "./newsTexts/podcast-episodes-7-8-lore-classes";
 import pvpRanksVideo from "./newsTexts/pvp-ranks-honor-rank-points-seasons-journey-video";
 import classTuningDec4 from "./newsTexts/class-tuning-december-4-7-hunter-nerf-rogue-paladin-druid-buffs";
 import podcast9 from "./newsTexts/podcast-episode-9-raids-weekly-lockout-onyxia-40-legendary-healer-staff";
+import pirateRaidTeaser from "./newsTexts/pirate-raid-teaser-10-player-unannounced-podcast-9";
 import hotfixesNov20 from "./newsTexts/hotfixes-november-20-dungeon-resets-stormshroud";
 import worldBuffsBug from "./newsTexts/world-buffs-loading-screen-bug-aidan-moon";
 import hotfixesNov23 from "./newsTexts/hotfixes-november-23-world-buffs-mortal-strike-uldaman";
@@ -282,5 +283,6 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   raidsGoLive,
   hotfixesDec3,
   podcast9,
+  pirateRaidTeaser,
   classTuningDec4,
 ];

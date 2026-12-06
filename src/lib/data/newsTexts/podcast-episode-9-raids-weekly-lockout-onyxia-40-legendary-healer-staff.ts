@@ -110,7 +110,7 @@ Blizzard confirmed that the legendary staff it has teased is **a healer item**. 
 - **World bosses**: the team likes them and has plans, but **nothing to share and no date**.
 - **More content** before the next big update: the roadmap shown at BlizzCon remains the plan, with the next raids and dungeons in a future update.
 - **Tier sets and professions**: not covered.
-- The episode ends with a short teaser of a **10-player raid** that has not been announced yet.`,
+- The episode ends with a short teaser of a **10-player raid** that has not been announced yet: see our article on the [pirate raid teaser](/en/news/pirate-raid-teaser-10-player-unannounced-podcast-9).`,
     `Giovedì 3 dicembre 2026 Blizzard ha pubblicato l'[episodio 9 del WoW: Forever Podcast](${VIDEO}), "Get Ready for Raiding" ([topic nel forum](${TOPIC})). Il conduttore Countdown To Classic e il creator Joardee parlano con il Lead Encounter Designer Michael Nuthals e i Senior Game Designer Jay Hartman e Rowan Ryder, come li presenta il [WoW Weekly](${WEEKLY}) di Blizzard, delle incursioni che aprono il **9 dicembre**: Barrow Deeps per 10, Hyjal Summit per 20 e Onyxia's Lair per 40. Bottino e statistiche degli oggetti sono rimasti fuori apposta: non sono compito della squadra degli scontri. Questo riassunto viene dai sottotitoli automatici inglesi del video e tiene solo le cose dette chiaramente dagli sviluppatori; per orari di apertura e chiavi c'è il nostro articolo sulle [incursioni del 9 dicembre](/it/news/raids-go-live-december-9-time-weekly-reset-drakefire-amulet).
 
 ## Blocco di una settimana per tutte e tre {#blocchi}
@@ -151,7 +151,7 @@ Blizzard ha confermato che il bastone leggendario che aveva anticipato è **un o
 - **World boss**: alla squadra piacciono e ci sono piani, ma **niente da annunciare e nessuna data**.
 - **Altri contenuti** prima del prossimo grande aggiornamento: resta il piano mostrato alla BlizzCon, con le prossime incursioni e i prossimi dungeon in un aggiornamento futuro.
 - **Set dei tier e professioni**: non trattati.
-- L'episodio si chiude con un breve assaggio di un'**incursione da 10** non ancora annunciata.`,
+- L'episodio si chiude con un breve assaggio di un'**incursione da 10** non ancora annunciata: c'è il nostro articolo sul [teaser dell'incursione pirata](/it/news/pirate-raid-teaser-10-player-unannounced-podcast-9).`,
     `El jueves 3 de diciembre de 2026 Blizzard publicó el [episodio 9 del WoW: Forever Podcast](${VIDEO}), "Get Ready for Raiding" ([tema en el foro](${TOPIC})). El presentador Countdown To Classic y el creador Joardee hablan con el Lead Encounter Designer Michael Nuthals y los Senior Game Designer Jay Hartman y Rowan Ryder, como los presenta el [WoW Weekly](${WEEKLY}) de Blizzard, de las bandas que abren el **9 de diciembre**: Barrow Deeps para 10, Hyjal Summit para 20 y Onyxia's Lair para 40. El botín y las estadísticas de los objetos quedaron fuera a propósito: no son trabajo del equipo de encuentros. Este resumen sale de los subtítulos automáticos en inglés del vídeo y solo recoge lo que los desarrolladores dijeron con claridad; para horarios de apertura y llaves está nuestro artículo sobre las [bandas del 9 de diciembre](/es/news/raids-go-live-december-9-time-weekly-reset-drakefire-amulet).
 
 ## Bloqueo de una semana en las tres bandas {#bloqueos}
@@ -192,7 +192,7 @@ Blizzard confirmó que el bastón legendario que había adelantado es **un objet
 - **Jefes del mundo**: al equipo le gustan y hay planes, pero **nada que anunciar y ninguna fecha**.
 - **Más contenido** antes de la próxima gran actualización: sigue el plan mostrado en la BlizzCon, con las próximas bandas y mazmorras en una actualización futura.
 - **Conjuntos de tier y profesiones**: no se trataron.
-- El episodio termina con un breve avance de una **banda de 10** que aún no se ha anunciado.`,
+- El episodio termina con un breve avance de una **banda de 10** que aún no se ha anunciado: está nuestro artículo sobre el [avance de la banda pirata](/es/news/pirate-raid-teaser-10-player-unannounced-podcast-9).`,
   ),
   faq: {
     en: [
