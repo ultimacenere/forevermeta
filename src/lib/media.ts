@@ -466,6 +466,33 @@ export const media = {
       "Captura de World of Warcraft: Forever de Barrow Deeps: una cueva cubierta de enormes telarañas, iluminada por antorchas y setas brillantes",
     ),
   ),
+  /** Lordaeron 048: news sugli hotfix del 7/12 */
+  newsHotfixesDec7: cover(
+    "/media/news-hotfixes-dec-7.webp",
+    n(
+      "World of Warcraft: Forever screenshot of a Lordaeron dungeon: a dry stone fountain and a lit street lamp in a courtyard under a green night sky",
+      "Screenshot di World of Warcraft: Forever di un dungeon di Lordaeron: una fontana di pietra e un lampione acceso in un cortile sotto un cielo notturno verde",
+      "Captura de World of Warcraft: Forever de una mazmorra de Lordaeron: una fuente de piedra y una farola encendida en un patio bajo un cielo nocturno verde",
+    ),
+  ),
+  /** Hyjal 032: news sul racconto The Road to Eternity */
+  newsRoadToEternity: cover(
+    "/media/news-road-to-eternity.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Mount Hyjal at night: a purple moon over dead trees and a glowing green pool",
+      "Screenshot di World of Warcraft: Forever del Mount Hyjal di notte: una luna viola sopra alberi spogli e una pozza verde luminosa",
+      "Captura de World of Warcraft: Forever del monte Hyjal de noche: una luna morada sobre árboles secos y una charca verde brillante",
+    ),
+  ),
+  /** Zephras 046: news sui numeri 2026 di Blizzard e il BlizzCon 2028 */
+  newsNumbers2026: cover(
+    "/media/news-numbers-2026.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Zephras Isle: a tall stone tower with teal decorations beside a cobbled road and houses with teal roofs",
+      "Screenshot di World of Warcraft: Forever di Zephras Isle: un'alta torre di pietra con decorazioni verde acqua accanto a una strada lastricata e a case dai tetti verde acqua",
+      "Captura de World of Warcraft: Forever de Zephras Isle: una alta torre de piedra con adornos turquesa junto a un camino empedrado y casas de tejados turquesa",
+    ),
+  ),
   /** New Water 008: news sul teaser dell'incursione pirata da 10 (podcast 9, 3/12) */
   newsPirateRaidTeaser: cover(
     "/media/news-pirate-raid-teaser.webp",

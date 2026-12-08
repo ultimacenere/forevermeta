@@ -10,7 +10,7 @@ const n = (en: string, it: string, es: string) => ({ en, it, es });
  * - Voce "December 4, 2026" del thread degli hotfix (topic 2403040, post 19 di Kaivax, 5/12 02:13 UTC): conferma online
  *   solo le modifiche al Cacciatore, più Blackmaw Hold e "The Great Masquerade".
  * - "Subscription Purchase Issue - December 4" (topic 2439601, Kaivax, 5/12 02:01 UTC).
- * Lettura nostra, scritta come tale: le voci non confermate il 4/12 sono quelle attese per lunedì 7/12.
+ * Aggiornata l'8/12: il post 20 del thread degli hotfix (Kaivax, 8/12 01:19 UTC) conferma online tutto il resto.
  */
 const TUNING = "https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-december-4-7/2438971";
 const HOTFIX = "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-4-2026/2403040";
@@ -19,6 +19,7 @@ const PURCHASE = "https://us.forums.blizzard.com/en/wow/t/subscription-purchase-
 const item: NewsItem = {
   slug: "class-tuning-december-4-7-hunter-nerf-rogue-paladin-druid-buffs",
   date: "2026-12-04",
+  updated: "2026-12-08",
   source: "blizzard",
   topic: "news",
   url: TUNING,
@@ -36,9 +37,9 @@ const item: NewsItem = {
     "Ajuste de clases WoW Forever 4-7 de diciembre",
   ),
   summary: n(
-    "On 4 December 2026 Blizzard announced the first round of class tuning for level 60 in WoW Forever, in two hotfixes: 4 December and Monday 7 December. Hunters lose damage in every spec (Arcane Shot about -30%, Hunter's Mark 143 → 90 Ranged Attack Power, Volley gets a 30-second cooldown). Rogues, Paladin tanks and healers, Feral Druid tanks, Shadow Priests and Elemental and Enhancement Shamans get stronger. The Hunter changes were confirmed live on 4 December.",
-    "Il 4 dicembre 2026 Blizzard ha annunciato il primo giro di bilanciamento delle classi al livello 60 di WoW Forever, in due hotfix: 4 dicembre e lunedì 7 dicembre. Il Cacciatore perde danni in tutte le specializzazioni (Arcane Shot circa -30%, Hunter's Mark da 143 a 90 di Ranged Attack Power, Volley con 30 secondi di ricarica). Diventano più forti Ladro, Paladino tank e guaritore, Druido tank, Sacerdote Shadow e Sciamano Elemental ed Enhancement. Le modifiche al Cacciatore sono confermate online dal 4 dicembre.",
-    "El 4 de diciembre de 2026 Blizzard anunció la primera ronda de ajustes de clases a nivel 60 en WoW Forever, en dos correcciones: el 4 de diciembre y el lunes 7 de diciembre. El Cazador pierde daño en todas las especializaciones (Arcane Shot cerca de -30%, Hunter's Mark de 143 a 90 de Ranged Attack Power, Volley con 30 segundos de reutilización). Se refuerzan el Pícaro, el Paladín tanque y sanador, el Druida tanque, el Sacerdote Shadow y el Chamán Elemental y Enhancement. Los cambios del Cazador están confirmados desde el 4 de diciembre.",
+    "On 4 December 2026 Blizzard announced the first round of class tuning for level 60 in WoW Forever, in two hotfixes: 4 December and Monday 7 December. Hunters lose damage in every spec (Arcane Shot about -30%, Hunter's Mark 143 → 90 Ranged Attack Power, Volley gets a 30-second cooldown). Rogues, Paladin tanks and healers, Feral Druid tanks, Shadow Priests and Elemental and Enhancement Shamans get stronger. The Hunter changes went live on 4 December, all the others were confirmed live on 7 December.",
+    "Il 4 dicembre 2026 Blizzard ha annunciato il primo giro di bilanciamento delle classi al livello 60 di WoW Forever, in due hotfix: 4 dicembre e lunedì 7 dicembre. Il Cacciatore perde danni in tutte le specializzazioni (Arcane Shot circa -30%, Hunter's Mark da 143 a 90 di Ranged Attack Power, Volley con 30 secondi di ricarica). Diventano più forti Ladro, Paladino tank e guaritore, Druido tank, Sacerdote Shadow e Sciamano Elemental ed Enhancement. Le modifiche al Cacciatore sono online dal 4 dicembre, tutte le altre sono confermate dalla nota del 7 dicembre.",
+    "El 4 de diciembre de 2026 Blizzard anunció la primera ronda de ajustes de clases a nivel 60 en WoW Forever, en dos correcciones: el 4 de diciembre y el lunes 7 de diciembre. El Cazador pierde daño en todas las especializaciones (Arcane Shot cerca de -30%, Hunter's Mark de 143 a 90 de Ranged Attack Power, Volley con 30 segundos de reutilización). Se refuerzan el Pícaro, el Paladín tanque y sanador, el Druida tanque, el Sacerdote Shadow y el Chamán Elemental y Enhancement. Los cambios del Cazador están activos desde el 4 de diciembre y todos los demás, confirmados por la nota del 7 de diciembre.",
   ),
   description: n(
     "WoW Forever class tuning of 4 and 7 December 2026: Hunter damage nerfed, buffs to Rogue, Paladin, Druid tank, Shadow Priest and Shaman. All the numbers.",
@@ -47,21 +48,21 @@ const item: NewsItem = {
   ),
   highlights: {
     en: [
-      { label: "When", text: "two hotfixes, 4 December (Hunter, confirmed) and Monday 7 December", anchor: "when" },
+      { label: "When", text: "all live: Hunter since 4 December, the rest confirmed on 7 December", anchor: "when" },
       { label: "Hunter", text: "Arcane Shot about -30%, Hunter's Mark and Trueshot Aura down to 90 RAP, Volley 30 s", anchor: "hunter" },
       { label: "Rogue", text: "Eviscerate +11%, Deadly Poison +35%, Hemorrhage 145% weapon damage", anchor: "rogue" },
       { label: "Tanks", text: "Righteous Fury threat 33% → 80%, Druid Natural Reaction and Thick Hide doubled", anchor: "paladin" },
       { label: "Casters", text: "Shadow Weaving 3% per stack, Call of Thunder halves Lightning Bolt mana cost", anchor: "priest-shaman" },
     ],
     it: [
-      { label: "Quando", text: "due hotfix, 4 dicembre (Cacciatore, confermato) e lunedì 7 dicembre", anchor: "quando" },
+      { label: "Quando", text: "tutto online: Cacciatore dal 4 dicembre, il resto confermato il 7", anchor: "quando" },
       { label: "Cacciatore", text: "Arcane Shot circa -30%, Hunter's Mark e Trueshot Aura a 90 RAP, Volley 30 s", anchor: "cacciatore" },
       { label: "Ladro", text: "Eviscerate +11%, Deadly Poison +35%, Hemorrhage al 145% dei danni dell'arma", anchor: "ladro" },
       { label: "Tank", text: "minaccia di Righteous Fury da 33% a 80%, Natural Reaction e Thick Hide del Druido raddoppiati", anchor: "paladino" },
       { label: "Incantatori", text: "Shadow Weaving al 3% per carica, Call of Thunder dimezza il mana di Lightning Bolt", anchor: "sacerdote-sciamano" },
     ],
     es: [
-      { label: "Cuándo", text: "dos correcciones, 4 de diciembre (Cazador, confirmado) y lunes 7 de diciembre", anchor: "cuando" },
+      { label: "Cuándo", text: "todo activo: Cazador desde el 4 de diciembre, el resto confirmado el 7", anchor: "cuando" },
       { label: "Cazador", text: "Arcane Shot cerca de -30%, Hunter's Mark y Trueshot Aura a 90 RAP, Volley 30 s", anchor: "cazador" },
       { label: "Pícaro", text: "Eviscerate +11%, Deadly Poison +35%, Hemorrhage al 145% del daño del arma", anchor: "picaro" },
       { label: "Tanques", text: "amenaza de Righteous Fury de 33% a 80%, Natural Reaction y Thick Hide del Druida duplicados", anchor: "paladin" },
@@ -69,11 +70,13 @@ const item: NewsItem = {
     ],
   },
   body: n(
-    `On Friday 4 December 2026 at 19:36 UTC Kaivax published [Class Tuning Incoming – December 4, 7](${TUNING}) on the official forums: the first round of class balance since WoW Forever players started reaching level 60 in numbers. Blizzard says it is acting on its own data and on player feedback that matches it, and that the aim is to bring the classes that do too much and too little closer together, starting with the biggest outliers. Spell and talent names stay in English, as in the game.
+    `**Update of 8 December 2026.** All the changes in this article are live: Blizzard confirmed the second half in its [hotfix note of 7 December](/en/news/hotfixes-december-7-class-tuning-live-boss-loot-hidden-talents), with the same figures.
+
+On Friday 4 December 2026 at 19:36 UTC Kaivax published [Class Tuning Incoming – December 4, 7](${TUNING}) on the official forums: the first round of class balance since WoW Forever players started reaching level 60 in numbers. Blizzard says it is acting on its own data and on player feedback that matches it, and that the aim is to bring the classes that do too much and too little closer together, starting with the biggest outliers. Spell and talent names stay in English, as in the game.
 
 ## When the changes go live {#when}
 
-The changes are split into **two hotfixes**: one on **4 December** and one on **Monday 7 December**, in all regions. Blizzard did not say which change goes in which hotfix. The [hotfix note of 4 December](${HOTFIX}/19) (02:13 UTC on 5 December) confirms **only the Hunter changes**. Our reading: everything else in this article is due on 7 December, and Blizzard will confirm it in the same hotfix thread. We will update this page when it does.
+The changes were split into **two hotfixes**: one on **4 December** and one on **Monday 7 December**, in all regions. The [hotfix note of 4 December](${HOTFIX}/19) (02:13 UTC on 5 December) confirmed **only the Hunter changes**; the [note of 7 December](${HOTFIX}/20) (01:19 UTC on 8 December) confirms **all the others**.
 
 ## Hunter: less damage in every spec {#hunter}
 
@@ -130,11 +133,13 @@ Mages, Warlocks and Warriors are not in the list. Blizzard expects **more tuning
 - **Game time**: for a few hours some players waited a long time between buying game time and seeing it on their account. Blizzard [says it is fixed](${PURCHASE}).
 
 The talent texts in our [talent builder](/en/builder) do not yet show these numbers. For what to do once you hit the cap, see our [level 60 guide](/en/guides/wow-forever-level-60-endgame); the previous round of class changes is in our article on the [tuning of 10 November](/en/news/class-tuning-november-10).`,
-    `Venerdì 4 dicembre 2026 alle 19:36 UTC Kaivax ha pubblicato nel forum ufficiale [Class Tuning Incoming – December 4, 7](${TUNING}): il primo giro di bilanciamento delle classi da quando i giocatori di WoW Forever arrivano in tanti al livello 60. Blizzard dice di muoversi sui suoi dati e sui commenti dei giocatori, che vanno nella stessa direzione, e di voler avvicinare le classi che fanno troppo e troppo poco, partendo da quelle più fuori scala. I nomi di abilità e talenti restano in inglese, come nel gioco.
+    `**Aggiornamento dell'8 dicembre 2026.** Tutte le modifiche di questo articolo sono online: Blizzard ha confermato la seconda metà nella [nota degli hotfix del 7 dicembre](/it/news/hotfixes-december-7-class-tuning-live-boss-loot-hidden-talents), con le stesse cifre.
+
+Venerdì 4 dicembre 2026 alle 19:36 UTC Kaivax ha pubblicato nel forum ufficiale [Class Tuning Incoming – December 4, 7](${TUNING}): il primo giro di bilanciamento delle classi da quando i giocatori di WoW Forever arrivano in tanti al livello 60. Blizzard dice di muoversi sui suoi dati e sui commenti dei giocatori, che vanno nella stessa direzione, e di voler avvicinare le classi che fanno troppo e troppo poco, partendo da quelle più fuori scala. I nomi di abilità e talenti restano in inglese, come nel gioco.
 
 ## Quando arrivano le modifiche {#quando}
 
-Le modifiche sono divise in **due hotfix**: uno il **4 dicembre** e uno **lunedì 7 dicembre**, in tutte le regioni. Blizzard non ha detto quale modifica va in quale hotfix. La [nota degli hotfix del 4 dicembre](${HOTFIX}/19) (02:13 UTC del 5 dicembre) conferma **solo le modifiche al Cacciatore**. La lettura è nostra: tutto il resto di questo articolo arriva il 7 dicembre, e Blizzard lo confermerà nello stesso thread degli hotfix. Aggiorneremo la pagina quando succede.
+Le modifiche sono state divise in **due hotfix**: uno il **4 dicembre** e uno **lunedì 7 dicembre**, in tutte le regioni. La [nota degli hotfix del 4 dicembre](${HOTFIX}/19) (02:13 UTC del 5 dicembre) confermava **solo le modifiche al Cacciatore**; la [nota del 7 dicembre](${HOTFIX}/20) (01:19 UTC dell'8 dicembre) conferma **tutte le altre**.
 
 ## Cacciatore: meno danni in tutte le specializzazioni {#cacciatore}
 
@@ -191,11 +196,13 @@ Mago, Stregone e Guerriero non sono nella lista. Blizzard prevede **altri bilanc
 - **Tempo di gioco**: per qualche ora alcuni giocatori hanno aspettato a lungo fra l'acquisto del tempo di gioco e il suo arrivo sull'account. Blizzard [dice che è risolto](${PURCHASE}).
 
 I testi dei talenti nel nostro [builder](/it/builder) non mostrano ancora queste cifre. Per cosa fare una volta al massimo livello c'è la nostra [guida al livello 60](/it/guides/wow-forever-level-60-endgame); il giro precedente di modifiche alle classi è nell'articolo sul [bilanciamento del 10 novembre](/it/news/class-tuning-november-10).`,
-    `El viernes 4 de diciembre de 2026 a las 19:36 UTC Kaivax publicó en los foros oficiales [Class Tuning Incoming – December 4, 7](${TUNING}): la primera ronda de equilibrio de clases desde que los jugadores de WoW Forever llegan en masa al nivel 60. Blizzard dice que actúa sobre sus datos y sobre los comentarios de los jugadores, que van en la misma dirección, y que quiere acercar las clases que hacen demasiado y demasiado poco, empezando por las más desfasadas. Los nombres de habilidades y talentos se quedan en inglés, como en el juego.
+    `**Actualización del 8 de diciembre de 2026.** Todos los cambios de este artículo están activos: Blizzard confirmó la segunda mitad en la [nota de correcciones del 7 de diciembre](/es/news/hotfixes-december-7-class-tuning-live-boss-loot-hidden-talents), con las mismas cifras.
+
+El viernes 4 de diciembre de 2026 a las 19:36 UTC Kaivax publicó en los foros oficiales [Class Tuning Incoming – December 4, 7](${TUNING}): la primera ronda de equilibrio de clases desde que los jugadores de WoW Forever llegan en masa al nivel 60. Blizzard dice que actúa sobre sus datos y sobre los comentarios de los jugadores, que van en la misma dirección, y que quiere acercar las clases que hacen demasiado y demasiado poco, empezando por las más desfasadas. Los nombres de habilidades y talentos se quedan en inglés, como en el juego.
 
 ## Cuándo llegan los cambios {#cuando}
 
-Los cambios se dividen en **dos correcciones**: una el **4 de diciembre** y otra el **lunes 7 de diciembre**, en todas las regiones. Blizzard no ha dicho qué cambio va en cada una. La [nota de correcciones del 4 de diciembre](${HOTFIX}/19) (02:13 UTC del 5 de diciembre) confirma **solo los cambios del Cazador**. La lectura es nuestra: todo lo demás de este artículo llega el 7 de diciembre, y Blizzard lo confirmará en el mismo hilo de correcciones. Actualizaremos la página cuando ocurra.
+Los cambios se dividieron en **dos correcciones**: una el **4 de diciembre** y otra el **lunes 7 de diciembre**, en todas las regiones. La [nota de correcciones del 4 de diciembre](${HOTFIX}/19) (02:13 UTC del 5 de diciembre) confirmaba **solo los cambios del Cazador**; la [nota del 7 de diciembre](${HOTFIX}/20) (01:19 UTC del 8 de diciembre) confirma **todos los demás**.
 
 ## Cazador: menos daño en todas las especializaciones {#cazador}
 
@@ -260,8 +267,8 @@ Los textos de los talentos de nuestro [constructor](/es/builder) todavía no mue
         a: "Yes. A hotfix of 4 December 2026 lowered the damage of all Hunter specs: Arcane Shot about -30%, Hunter's Mark from 143 to 90 Ranged Attack Power, Trueshot Aura from 100 to 90, Lone Wolf from 20% to 15%, Volley with a 30-second cooldown and Summon Hawk about -25%.",
       },
       {
-        q: "When does the WoW Forever class tuning of December go live?",
-        a: "In two hotfixes, on 4 December and on Monday 7 December 2026, in all regions. The note of 4 December confirmed only the Hunter changes; Blizzard confirms each change in its hotfix thread.",
+        q: "When did the WoW Forever class tuning of December go live?",
+        a: "In two hotfixes, on 4 December and on Monday 7 December 2026, in all regions. The Hunter changes went live first; Blizzard's note of 7 December confirms that all the others are live too.",
       },
       {
         q: "Which classes got stronger in the December tuning?",
@@ -278,8 +285,8 @@ Los textos de los talentos de nuestro [constructor](/es/builder) todavía no mue
         a: "Sì. Un hotfix del 4 dicembre 2026 ha abbassato i danni di tutte le specializzazioni del Cacciatore: Arcane Shot circa -30%, Hunter's Mark da 143 a 90 di Ranged Attack Power, Trueshot Aura da 100 a 90, Lone Wolf dal 20% al 15%, Volley con 30 secondi di ricarica e Summon Hawk circa -25%.",
       },
       {
-        q: "Quando arriva il bilanciamento delle classi di dicembre in WoW Forever?",
-        a: "In due hotfix, il 4 dicembre e lunedì 7 dicembre 2026, in tutte le regioni. La nota del 4 dicembre ha confermato solo le modifiche al Cacciatore; Blizzard conferma ogni modifica nel suo thread degli hotfix.",
+        q: "Quando è arrivato il bilanciamento delle classi di dicembre in WoW Forever?",
+        a: "In due hotfix, il 4 dicembre e lunedì 7 dicembre 2026, in tutte le regioni. Prima è toccato al Cacciatore; la nota di Blizzard del 7 dicembre conferma che anche tutte le altre modifiche sono online.",
       },
       {
         q: "Quali classi diventano più forti con il bilanciamento di dicembre?",
@@ -296,8 +303,8 @@ Los textos de los talentos de nuestro [constructor](/es/builder) todavía no mue
         a: "Sí. Una corrección del 4 de diciembre de 2026 bajó el daño de todas las especializaciones del Cazador: Arcane Shot cerca de -30%, Hunter's Mark de 143 a 90 de Ranged Attack Power, Trueshot Aura de 100 a 90, Lone Wolf del 20% al 15%, Volley con 30 segundos de reutilización y Summon Hawk cerca de -25%.",
       },
       {
-        q: "¿Cuándo llega el ajuste de clases de diciembre a WoW Forever?",
-        a: "En dos correcciones, el 4 de diciembre y el lunes 7 de diciembre de 2026, en todas las regiones. La nota del 4 de diciembre confirmó solo los cambios del Cazador; Blizzard confirma cada cambio en su hilo de correcciones.",
+        q: "¿Cuándo llegó el ajuste de clases de diciembre a WoW Forever?",
+        a: "En dos correcciones, el 4 de diciembre y el lunes 7 de diciembre de 2026, en todas las regiones. Primero llegaron los cambios del Cazador; la nota de Blizzard del 7 de diciembre confirma que todos los demás también están activos.",
       },
       {
         q: "¿Qué clases se refuerzan con el ajuste de diciembre?",

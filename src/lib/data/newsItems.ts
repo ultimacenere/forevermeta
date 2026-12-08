@@ -40,6 +40,9 @@ import pvpRanksVideo from "./newsTexts/pvp-ranks-honor-rank-points-seasons-journ
 import classTuningDec4 from "./newsTexts/class-tuning-december-4-7-hunter-nerf-rogue-paladin-druid-buffs";
 import podcast9 from "./newsTexts/podcast-episode-9-raids-weekly-lockout-onyxia-40-legendary-healer-staff";
 import pirateRaidTeaser from "./newsTexts/pirate-raid-teaser-10-player-unannounced-podcast-9";
+import hotfixesDec7 from "./newsTexts/hotfixes-december-7-class-tuning-live-boss-loot-hidden-talents";
+import roadToEternity from "./newsTexts/road-to-eternity-short-story-blackthorne-wild-king-hyjal";
+import numbers2026 from "./newsTexts/blizzard-2026-numbers-sharp-arrow-flight-path-blizzcon-2028";
 import hotfixesNov20 from "./newsTexts/hotfixes-november-20-dungeon-resets-stormshroud";
 import worldBuffsBug from "./newsTexts/world-buffs-loading-screen-bug-aidan-moon";
 import hotfixesNov23 from "./newsTexts/hotfixes-november-23-world-buffs-mortal-strike-uldaman";
@@ -285,4 +288,7 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   podcast9,
   pirateRaidTeaser,
   classTuningDec4,
+  hotfixesDec7,
+  roadToEternity,
+  numbers2026,
 ];
