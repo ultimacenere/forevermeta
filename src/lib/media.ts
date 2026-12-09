@@ -493,6 +493,24 @@ export const media = {
       "Captura de World of Warcraft: Forever de Zephras Isle: una alta torre de piedra con adornos turquesa junto a un camino empedrado y casas de tejados turquesa",
     ),
   ),
+  /** Zephras 048: news sugli hotfix dell'8/12 */
+  newsHotfixesDec8: cover(
+    "/media/news-hotfixes-dec-8.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Zephras Isle: green terraced hills with a pagoda and standing stones, misty towers in the distance and purple birds in the grass",
+      "Screenshot di World of Warcraft: Forever di Zephras Isle: colline verdi a terrazze con una pagoda e pietre erette, torri nella nebbia sullo sfondo e uccelli viola nell'erba",
+      "Captura de World of Warcraft: Forever de Zephras Isle: colinas verdes en terrazas con una pagoda y piedras erguidas, torres entre la niebla al fondo y aves moradas en la hierba",
+    ),
+  ),
+  /** Barrow Deeps 082: news sul video Dungeon Dynamics */
+  newsDungeonDynamics: cover(
+    "/media/news-dungeon-dynamics.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Barrow Deeps: two furbolgs guard a round wooden door carved into a dark cavern lit by a small campfire",
+      "Screenshot di World of Warcraft: Forever di Barrow Deeps: due furbolg fanno la guardia a una porta di legno rotonda scavata in una caverna buia, illuminata da un piccolo fuoco",
+      "Captura de World of Warcraft: Forever de Barrow Deeps: dos furbolgs custodian una puerta redonda de madera en una caverna oscura iluminada por una pequeña hoguera",
+    ),
+  ),
   /** New Water 008: news sul teaser dell'incursione pirata da 10 (podcast 9, 3/12) */
   newsPirateRaidTeaser: cover(
     "/media/news-pirate-raid-teaser.webp",
