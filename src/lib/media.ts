@@ -502,6 +502,24 @@ export const media = {
       "Captura de World of Warcraft: Forever de Zephras Isle: colinas verdes en terrazas con una pagoda y piedras erguidas, torres entre la niebla al fondo y aves moradas en la hierba",
     ),
   ),
+  /** Hyjal 030: news sull'apertura delle incursioni e il world first di Hyjal Summit */
+  newsRaidsLive: cover(
+    "/media/news-raids-live.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Mount Hyjal at night: a ruined stone tower among dead pines under a green sky with a green moon and a flying dragon",
+      "Screenshot di World of Warcraft: Forever del Mount Hyjal di notte: una torre di pietra in rovina tra pini secchi sotto un cielo verde con una luna verde e un drago in volo",
+      "Captura de World of Warcraft: Forever del Mount Hyjal de noche: una torre de piedra en ruinas entre pinos secos bajo un cielo verde con una luna verde y un dragón en vuelo",
+    ),
+  ),
+  /** Zephras 050: news sugli hotfix del 9/12 */
+  newsHotfixesDec9: cover(
+    "/media/news-hotfixes-dec-9.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Zephras Isle: tall mossy cliffs above a calm lake, long-legged birds on the grass and a white tower in the mist",
+      "Screenshot di World of Warcraft: Forever di Zephras Isle: alte scogliere coperte di muschio sopra un lago calmo, uccelli dalle zampe lunghe sull'erba e una torre bianca nella nebbia",
+      "Captura de World of Warcraft: Forever de Zephras Isle: altos acantilados con musgo sobre un lago tranquilo, aves de patas largas en la hierba y una torre blanca entre la niebla",
+    ),
+  ),
   /** Barrow Deeps 082: news sul video Dungeon Dynamics */
   newsDungeonDynamics: cover(
     "/media/news-dungeon-dynamics.webp",

@@ -108,6 +108,9 @@ const jobs = [
   // copertine delle news dell'8/12: hotfix e video Dungeon Dynamics (9/12/2026)
   [`${S}/WoW_Camelot_Announce_Zones_Zephras_048.jpg`, "news-hotfixes-dec-8.webp", 1600, 900, "centre"],
   [`${S}/WoW_Forever_Announce_Raid_BarrowDeeps_082.jpg`, "news-dungeon-dynamics.webp", 1600, 900, "centre"],
+  // copertine delle news del 9/12: incursioni aperte con world first e hotfix (10/12/2026)
+  [`${S}/WoW_Camelot_Announce_Zones_Hyjal_030.jpg`, "news-raids-live.webp", 1600, 900, "centre"],
+  [`${S}/WoW_Camelot_Announce_Zones_Zephras_050.jpg`, "news-hotfixes-dec-9.webp", 1600, 900, "centre"],
   // copertina della guida al livello 60 (3/12/2026)
   [`${S}/WoW_Forever_Announce_Raid_Hyjal_086.jpg`, "cover-level-60.webp", 1600, 900, "centre"],
   // altre immagini per la home e le pagine

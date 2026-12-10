@@ -45,6 +45,8 @@ import roadToEternity from "./newsTexts/road-to-eternity-short-story-blackthorne
 import numbers2026 from "./newsTexts/blizzard-2026-numbers-sharp-arrow-flight-path-blizzcon-2028";
 import hotfixesDec8 from "./newsTexts/hotfixes-december-8-pet-health-craftsman-writs-crafting-costs";
 import dungeonDynamics from "./newsTexts/dungeon-dynamics-video-group-finder-need-greed-honor-system";
+import raidsLive from "./newsTexts/raids-live-hyjal-summit-world-first-vexillum-watchers-reputation";
+import hotfixesDec9 from "./newsTexts/hotfixes-december-9-world-buffs-all-capital-cities-darkmoon-decks";
 import hotfixesNov20 from "./newsTexts/hotfixes-november-20-dungeon-resets-stormshroud";
 import worldBuffsBug from "./newsTexts/world-buffs-loading-screen-bug-aidan-moon";
 import hotfixesNov23 from "./newsTexts/hotfixes-november-23-world-buffs-mortal-strike-uldaman";
@@ -295,4 +297,6 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   numbers2026,
   hotfixesDec8,
   dungeonDynamics,
+  raidsLive,
+  hotfixesDec9,
 ];
