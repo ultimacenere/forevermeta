@@ -47,6 +47,8 @@ import hotfixesDec8 from "./newsTexts/hotfixes-december-8-pet-health-craftsman-w
 import dungeonDynamics from "./newsTexts/dungeon-dynamics-video-group-finder-need-greed-honor-system";
 import raidsLive from "./newsTexts/raids-live-hyjal-summit-world-first-vexillum-watchers-reputation";
 import hotfixesDec9 from "./newsTexts/hotfixes-december-9-world-buffs-all-capital-cities-darkmoon-decks";
+import raidNerfsDec10 from "./newsTexts/raid-nerfs-barrow-deeps-hyjal-summit-hotfixes-december-10";
+import podcast10 from "./newsTexts/podcast-episode-10-new-level-60-zone-druid-shaman-talents-2027";
 import hotfixesNov20 from "./newsTexts/hotfixes-november-20-dungeon-resets-stormshroud";
 import worldBuffsBug from "./newsTexts/world-buffs-loading-screen-bug-aidan-moon";
 import hotfixesNov23 from "./newsTexts/hotfixes-november-23-world-buffs-mortal-strike-uldaman";
@@ -299,4 +301,6 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   dungeonDynamics,
   raidsLive,
   hotfixesDec9,
+  podcast10,
+  raidNerfsDec10,
 ];

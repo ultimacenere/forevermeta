@@ -520,6 +520,24 @@ export const media = {
       "Captura de World of Warcraft: Forever de Zephras Isle: altos acantilados con musgo sobre un lago tranquilo, aves de patas largas en la hierba y una torre blanca entre la niebla",
     ),
   ),
+  /** Barrow Deeps 083: news sulle incursioni rese più facili il 10/12 */
+  newsRaidNerfs: cover(
+    "/media/news-raid-nerfs-dec-10.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Barrow Deeps: a dark cave with glowing purple crystals, furry creatures and a hut among giant roots",
+      "Screenshot di World of Warcraft: Forever di Barrow Deeps: una grotta buia con cristalli viola luminosi, creature pelose e una capanna tra radici giganti",
+      "Captura de World of Warcraft: Forever de Barrow Deeps: una cueva oscura con cristales morados brillantes, criaturas peludas y una cabaña entre raíces gigantes",
+    ),
+  ),
+  /** Riverglades 037 (ritaglio sul relitto): news sul podcast 10 */
+  newsPodcast10: cover(
+    "/media/news-podcast-10.webp",
+    n(
+      "World of Warcraft: Forever screenshot of the Riverglades: the wreck of a sailing ship on the shore at sunset, below rounded hills",
+      "Screenshot di World of Warcraft: Forever delle Riverglades: il relitto di un veliero sulla riva al tramonto, sotto colline arrotondate",
+      "Captura de World of Warcraft: Forever de las Riverglades: los restos de un velero en la orilla al atardecer, bajo colinas redondeadas",
+    ),
+  ),
   /** Barrow Deeps 082: news sul video Dungeon Dynamics */
   newsDungeonDynamics: cover(
     "/media/news-dungeon-dynamics.webp",

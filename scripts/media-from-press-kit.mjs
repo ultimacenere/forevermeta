@@ -16,7 +16,7 @@ const S = "World of Warcraft Forever Reveal Screenshots";
 const C = "World of Warcraft Forever Launch Cinematic Stills";
 const K = "World of Warcraft Forever Reveal Faction Key Art";
 
-/** [file del pacco, nome nel sito, larghezza, altezza, posizione del ritaglio] */
+/** [file del pacco, nome nel sito, larghezza, altezza, posizione del ritaglio oppure rettangolo { left, top, width, height } nell'originale] */
 const jobs = [
   // testata della home e immagine social di riserva
   [`${C}/WoW_Forever_Cinematic_Still_4.jpeg`, "hero-sky-isles.webp", 2400, 1000, "centre"],
@@ -111,6 +111,10 @@ const jobs = [
   // copertine delle news del 9/12: incursioni aperte con world first e hotfix (10/12/2026)
   [`${S}/WoW_Camelot_Announce_Zones_Hyjal_030.jpg`, "news-raids-live.webp", 1600, 900, "centre"],
   [`${S}/WoW_Camelot_Announce_Zones_Zephras_050.jpg`, "news-hotfixes-dec-9.webp", 1600, 900, "centre"],
+  // copertine delle news del 10/12: incursioni più facili e podcast 10 (11/12/2026). Riverglades 037 è già la copertina
+  // della guida alle zone: qui è un ritaglio stretto sul relitto, perché nel pacco non restano immagini mai usate
+  [`${S}/WoW_Forever_Announce_Raid_BarrowDeeps_083.jpg`, "news-raid-nerfs-dec-10.webp", 1600, 900, { left: 560, top: 420, width: 2720, height: 1530 }],
+  [`${S}/WoW_Camelot_Announce_Zones_Riverglades_037.jpg`, "news-podcast-10.webp", 1600, 900, { left: 1440, top: 250, width: 2400, height: 1350 }],
   // copertina della guida al livello 60 (3/12/2026)
   [`${S}/WoW_Forever_Announce_Raid_Hyjal_086.jpg`, "cover-level-60.webp", 1600, 900, "centre"],
   // altre immagini per la home e le pagine
@@ -125,7 +129,7 @@ for (const [src, name, width, height, position] of jobs) {
     console.log(`manca: ${src}`);
     continue;
   }
-  const img = sharp(path).resize({ width, height, fit: "cover", position });
+  const img = typeof position === "string" ? sharp(path).resize({ width, height, fit: "cover", position }) : sharp(path).extract(position).resize({ width, height });
   const file = join(out, name);
   if (name.endsWith(".jpg")) await img.jpeg({ quality: 82, mozjpeg: true }).toFile(file);
   else await img.webp({ quality: 78 }).toFile(file);
