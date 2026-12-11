@@ -628,6 +628,78 @@ export const media = {
       "Captura de World of Warcraft: Forever de la mazmorra Timbermaw Hold: un furbolg en un embarcadero de pesca de madera en un lago oscuro, entre árboles otoñales de hojas rojas y naranjas bajo un cielo azul de atardecer",
     ),
   ),
+  /** guida a Barrow Deeps: immagine ufficiale di Blizzard News (11/12/2026) */
+  guideBarrowDeeps: cover(
+    "/media/cover-barrow-deeps.webp",
+    n(
+      "World of Warcraft: Forever screenshot of the Barrow Deeps raid: a dark blue cave with snow, stalactites and a glowing pool of water",
+      "Screenshot di World of Warcraft: Forever dell'incursione Barrow Deeps: una grotta blu scuro con neve, stalattiti e una pozza d'acqua luminosa",
+      "Captura de World of Warcraft: Forever de la banda Barrow Deeps: una cueva azul oscura con nieve, estalactitas y un estanque de agua luminosa",
+    ),
+  ),
+  /** guida a Hyjal Summit: immagine ufficiale di Blizzard News (11/12/2026) */
+  guideHyjalSummit: cover(
+    "/media/cover-hyjal-summit.webp",
+    n(
+      "World of Warcraft: Forever screenshot of the Hyjal Summit raid: a ruined elven tower and a stone arch among pines, against a pink sunset",
+      "Screenshot di World of Warcraft: Forever dell'incursione Hyjal Summit: una torre elfica in rovina e un arco di pietra tra i pini, contro un tramonto rosa",
+      "Captura de World of Warcraft: Forever de la banda Hyjal Summit: una torre élfica en ruinas y un arco de piedra entre pinos, contra un atardecer rosa",
+    ),
+  ),
+  /** guida a Onyxia's Lair: immagine ufficiale di Blizzard News (11/12/2026) */
+  guideOnyxia: cover(
+    "/media/cover-onyxias-lair.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Onyxia's Lair: the black dragon asleep at the centre of a cave crossed by cracks of lava",
+      "Screenshot di World of Warcraft: Forever di Onyxia's Lair: il drago nero addormentato al centro di una caverna attraversata da crepe di lava",
+      "Captura de World of Warcraft: Forever de Onyxia's Lair: la dragona negra dormida en el centro de una caverna cruzada por grietas de lava",
+    ),
+  ),
+  /** news sulle statistiche di Taldramir: immagine ufficiale di Blizzard News (11/12/2026) */
+  newsTaldramirStats: cover(
+    "/media/news-taldramir-stats.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Barrow Deeps: a cave of giant mushrooms with small orange lights in the dark",
+      "Screenshot di World of Warcraft: Forever di Barrow Deeps: una grotta di funghi giganti con piccole luci arancioni nel buio",
+      "Captura de World of Warcraft: Forever de Barrow Deeps: una cueva de setas gigantes con pequeñas luces naranjas en la oscuridad",
+    ),
+  ),
+  /** news sul segreto The Dawn Waker: immagine ufficiale di Blizzard News (11/12/2026) */
+  newsDawnWaker: cover(
+    "/media/news-dawn-waker.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Duskwood: a dark wood under a green sky, with the houses and the clock tower of Darkshire",
+      "Screenshot di World of Warcraft: Forever di Duskwood: un bosco cupo sotto un cielo verde, con le case e la torre dell'orologio di Darkshire",
+      "Captura de World of Warcraft: Forever de Duskwood: un bosque sombrío bajo un cielo verde, con las casas y la torre del reloj de Darkshire",
+    ),
+  ),
+  /** news sui personaggi spariti: immagine ufficiale di Blizzard News (11/12/2026) */
+  newsMissingCharacters: cover(
+    "/media/news-missing-characters.webp",
+    n(
+      "World of Warcraft: Forever screenshot of an empty Skyborne village in Zephras: stone houses with blue roofs and a tower in the mist",
+      "Screenshot di World of Warcraft: Forever di un villaggio deserto degli Skyborne a Zephras: case di pietra con tetti azzurri e una torre nella nebbia",
+      "Captura de World of Warcraft: Forever de una aldea vacía de los Skyborne en Zephras: casas de piedra con tejados azules y una torre entre la niebla",
+    ),
+  ),
+  /** news sul video The Flow of Combat: immagine ufficiale di Blizzard News (11/12/2026) */
+  newsFlowOfCombat: cover(
+    "/media/news-flow-of-combat.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Barrow Deeps: two guards in front of a round wooden door, in a cave of roots",
+      "Screenshot di World of Warcraft: Forever di Barrow Deeps: due guardie davanti a una porta rotonda di legno, in una grotta di radici",
+      "Captura de World of Warcraft: Forever de Barrow Deeps: dos guardias ante una puerta redonda de madera, en una cueva de raíces",
+    ),
+  ),
+  /** news sul bottino che cambia con il giorno e la notte: immagine ufficiale di Blizzard News (11/12/2026) */
+  newsRaidLootEffects: cover(
+    "/media/news-raid-loot-effects.webp",
+    n(
+      "World of Warcraft: Forever screenshot of a beach at dusk: the low sun reflected on the sea, in the mist",
+      "Screenshot di World of Warcraft: Forever di una spiaggia al crepuscolo: il sole basso riflesso sul mare, nella nebbia",
+      "Captura de World of Warcraft: Forever de una playa al anochecer: el sol bajo reflejado en el mar, entre la niebla",
+    ),
+  ),
   /** Raid Hyjal 086: guida "cosa fare al livello 60" (3/12/2026) */
   level60: cover(
     "/media/cover-level-60.webp",

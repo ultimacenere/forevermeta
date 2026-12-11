@@ -115,6 +115,16 @@ const jobs = [
   // della guida alle zone: qui è un ritaglio stretto sul relitto, perché nel pacco non restano immagini mai usate
   [`${S}/WoW_Forever_Announce_Raid_BarrowDeeps_083.jpg`, "news-raid-nerfs-dec-10.webp", 1600, 900, { left: 560, top: 420, width: 2720, height: 1530 }],
   [`${S}/WoW_Camelot_Announce_Zones_Riverglades_037.jpg`, "news-podcast-10.webp", 1600, 900, { left: 1440, top: 250, width: 2400, height: 1350 }],
+  // 11/12/2026, pacco stampa esaurito: copertine dalle immagini ufficiali degli articoli di Blizzard News (24303009,
+  // 24320506 e 24315820), non presenti nel pacco; ridotte a 1600x900, webp qualità 78:
+  //   cover-barrow-deeps.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/GDL98CW02PR11792099110823.png
+  //   cover-hyjal-summit.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/3NTG3SPS5EZS1792099110937.png
+  //   cover-onyxias-lair.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/yx/YXLZY2IB88LB1792099381075.png
+  //   news-taldramir-stats.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/PFN0E6RTAMJ51792099112380.png
+  //   news-dawn-waker.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/t2/T2J3BJNES7241793235431765.png
+  //   news-missing-characters.webp <- https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/dd/DDKT72QJD7Z31790054782460.png
+  //   news-flow-of-combat.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/BANVIO5CEK0X1792099112431.png
+  //   news-raid-loot-effects.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/8u/8U6EJ8RI8SG21793236601260.png
   // copertina della guida al livello 60 (3/12/2026)
   [`${S}/WoW_Forever_Announce_Raid_Hyjal_086.jpg`, "cover-level-60.webp", 1600, 900, "centre"],
   // altre immagini per la home e le pagine

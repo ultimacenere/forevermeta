@@ -26,7 +26,7 @@ const item: NewsItem = {
   url: POST,
   image: media.newsRaidNerfs.src,
   imageAlt: media.newsRaidNerfs.alt,
-  guides: ["wow-forever-zones-dungeons-raids", "wow-forever-level-60-endgame"],
+  guides: ["wow-forever-barrow-deeps-raid-guide", "wow-forever-hyjal-summit-raid-guide", "wow-forever-level-60-endgame"],
   title: n(
     "WoW Forever raid nerfs: 25% less melee damage in Barrow Deeps and Hyjal Summit, bosses with less health",
     "Incursioni di WoW Forever più facili: 25% di danni in meno a Barrow Deeps e Hyjal Summit, boss con meno vita",
@@ -119,7 +119,7 @@ The quest for completing Hyjal Summit, **"The Wild King Must Die"**, currently g
 - **Enemies**: the Ashen Acolyte of Felblood Scar no longer casts Shadow Bolt non-stop from range; in the Riverglades the Murloc Tideskimmer's potion heals less and takes 1.5 seconds to drink.
 - **Items and quests**: the Draconic Infused Emblem is unique-equipped; fixes to "Suntara Stones" in Searing Gorge.
 
-The previous changes are in our article on the [hotfixes of 9 December](/en/news/${DEC9_SLUG}); for the road to the raids, see the [level 60 guide](/en/guides/wow-forever-level-60-endgame).`,
+The previous changes are in our article on the [hotfixes of 9 December](/en/news/${DEC9_SLUG}); for the road to the raids, see the [level 60 guide](/en/guides/wow-forever-level-60-endgame). Boss tactics: [Barrow Deeps](/en/guides/wow-forever-barrow-deeps-raid-guide), [Hyjal Summit](/en/guides/wow-forever-hyjal-summit-raid-guide) and [Onyxia's Lair](/en/guides/wow-forever-onyxia-lair-guide).`,
     `Le incursioni [hanno aperto il 9 dicembre](/it/news/${RAIDS_LIVE_SLUG}); circa 24 ore dopo Blizzard ha annunciato [una serie di ritocchi](${POST}), già attivi. Le cifre qui sotto vengono da quel post e dalla [lista degli hotfix del 10 dicembre](${ARTICLE}). I nomi di boss, abilità e missioni restano in inglese, come nel gioco.
 
 ## Perché Blizzard ha reso più facili le incursioni {#perche}
@@ -168,7 +168,7 @@ La missione per chi completa Hyjal Summit, **"The Wild King Must Die"**, per ora
 - **Nemici**: l'Ashen Acolyte di Felblood Scar non lancia più Shadow Bolt all'infinito da lontano; nelle Riverglades la pozione del Murloc Tideskimmer cura meno e richiede 1,5 secondi.
 - **Oggetti e missioni**: la Draconic Infused Emblem si può indossare una volta sola; correzioni a "Suntara Stones" a Searing Gorge.
 
-Le modifiche precedenti sono nella news sugli [hotfix del 9 dicembre](/it/news/${DEC9_SLUG}); per arrivare pronti alle incursioni c'è la [guida al livello 60](/it/guides/wow-forever-level-60-endgame).`,
+Le modifiche precedenti sono nella news sugli [hotfix del 9 dicembre](/it/news/${DEC9_SLUG}); per arrivare pronti alle incursioni c'è la [guida al livello 60](/it/guides/wow-forever-level-60-endgame). Le tattiche dei boss: [Barrow Deeps](/it/guides/wow-forever-barrow-deeps-raid-guide), [Hyjal Summit](/it/guides/wow-forever-hyjal-summit-raid-guide) e [Onyxia's Lair](/it/guides/wow-forever-onyxia-lair-guide).`,
     `Las bandas [abrieron el 9 de diciembre](/es/news/${RAIDS_LIVE_SLUG}); unas 24 horas después Blizzard anunció [una serie de ajustes](${POST}), ya activos. Las cifras vienen de ese mensaje y de la [lista de correcciones del 10 de diciembre](${ARTICLE}). Los nombres de jefes, hechizos y misiones se quedan en inglés.
 
 ## Por qué Blizzard hizo más fáciles las bandas {#por-que}
@@ -217,7 +217,7 @@ La misión por completar Hyjal Summit, **"The Wild King Must Die"**, por ahora *
 - **Enemigos**: el Ashen Acolyte de Felblood Scar ya no lanza Shadow Bolt sin parar desde lejos; en las Riverglades la poción del Murloc Tideskimmer cura menos y tarda 1,5 segundos.
 - **Objetos y misiones**: el Draconic Infused Emblem es único al equiparlo; arreglos en "Suntara Stones", en Searing Gorge.
 
-Los cambios anteriores están en la noticia sobre las [correcciones del 9 de diciembre](/es/news/${DEC9_SLUG}); para llegar listo a las bandas tienes la [guía del nivel 60](/es/guides/wow-forever-level-60-endgame).`,
+Los cambios anteriores están en la noticia sobre las [correcciones del 9 de diciembre](/es/news/${DEC9_SLUG}); para llegar listo a las bandas tienes la [guía del nivel 60](/es/guides/wow-forever-level-60-endgame). Las tácticas de los jefes: [Barrow Deeps](/es/guides/wow-forever-barrow-deeps-raid-guide), [Hyjal Summit](/es/guides/wow-forever-hyjal-summit-raid-guide) y [Onyxia's Lair](/es/guides/wow-forever-onyxia-lair-guide).`,
   ),
   faq: {
     en: [

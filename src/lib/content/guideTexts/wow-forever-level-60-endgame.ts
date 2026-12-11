@@ -13,7 +13,7 @@ export const guide: GuideEntry = {
   slug: "wow-forever-level-60-endgame",
   category: "world",
   published: "2026-12-03",
-  updated: "2026-12-03",
+  updated: "2026-12-11",
   cover: { word: "Level 60", tone: "gold" },
   sources: [
     {
@@ -101,11 +101,11 @@ export const guide: GuideEntry = {
         { label: "Dungeons", text: "twelve level 60 dungeons, two of them new, capped at 5 entries per hour", anchor: "dungeons" },
         { label: "Undermine Reals", text: "the dungeon currency for pre-raid belts, cloaks, rings and trinkets", anchor: "undermine-reals" },
         { label: "Onyxia attunement", text: "the only raid attunement at launch: start it before 9 December", anchor: "onyxia-attunement" },
-        { label: "Raids", text: "Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40) open on 9 December", anchor: "raids" },
+        { label: "Raids", text: "Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40), open since 9 December", anchor: "raids" },
         { label: "PvP", text: "Honor buys gear, Rank Points set your rank, rank 14 around week 8 or 9", anchor: "pvp" },
         { label: "By player type", text: "what to do first if you raid, play PvP or have little time", anchor: "priorities" },
       ],
-      body: `At level 60 in World of Warcraft: Forever there is no more experience to earn, but there is plenty to do. Until the first raids open on **Wednesday 9 December 2026**, the endgame is about getting ready: run the level 60 dungeons, including the new Blackmaw Hold and Shaper's Terrace, for pre-raid gear and **Tarnished Undermine Reals**; do Pix Xizzix's weekly quest; finish the **Onyxia attunement**; climb the PvP ranks with Rank Points; start the reputations that matter; collect Legacy Points; and save gold for the epic mount. This guide puts everything in order. Last checked on 3 December 2026.
+      body: `At level 60 in World of Warcraft: Forever there is no more experience to earn, but there is plenty to do. The first raids opened on **Wednesday 9 December 2026**; before and between raid nights, run the level 60 dungeons, including the new Blackmaw Hold and Shaper's Terrace, for pre-raid gear and **Tarnished Undermine Reals**; do Pix Xizzix's weekly quest; finish the **Onyxia attunement**; climb the PvP ranks with Rank Points; start the reputations that matter; collect Legacy Points; and save gold for the epic mount. This guide puts everything in order. Written on 3 December 2026, raids updated on 11 December.
 
 A note on how to read it. **Official** means a Blizzard article, video, forum post or hotfix note. Anything else (third-party guides such as Method, ConquestCapped and Mobalytics, press interviews, players' tests) is labelled as such, because many endgame numbers in Forever have not been published by Blizzard and item data stays hidden until someone loots it. Names stay in English, as in the game.
 
@@ -210,7 +210,7 @@ Both chains end in Upper Blackrock Spire, so get the **Seal of Ascension** on th
 
 ## The raids of 9 December {#raids}
 
-Three level 60 raids open on Wednesday 9 December 2026. Blizzard says all three are "currently planned" to reset weekly. The unlock time has not been published yet.
+Three level 60 raids opened on 9 December 2026; all three reset weekly (Wednesday 05:00 CET in Europe, Tuesday 07:00 PST in North America). Boss tactics are in our guides to the [Barrow Deeps](/en/guides/wow-forever-barrow-deeps-raid-guide), [Hyjal Summit](/en/guides/wow-forever-hyjal-summit-raid-guide) and [Onyxia's Lair](/en/guides/wow-forever-onyxia-lair-guide). The rest of this section is what was known before they opened.
 
 | Raid | Players | Bosses | Where | Access |
 |---|---|---|---|---|
@@ -373,11 +373,11 @@ Terms such as Legacy Point and Rank Points are in the [glossary](/en/glossary), 
         { label: "Dungeon", text: "dodici dungeon di livello 60, due nuovi, al massimo 5 ingressi all'ora", anchor: "dungeon" },
         { label: "Undermine Reals", text: "la valuta dei dungeon per cinture, mantelli, anelli e monili pre-raid", anchor: "undermine-reals" },
         { label: "Accesso a Onyxia", text: "l'unico accesso da sbloccare per i raid del lancio: cominciarlo prima del 9 dicembre", anchor: "accesso-onyxia" },
-        { label: "Raid", text: "Barrow Deeps (10), Hyjal Summit (20) e Onyxia's Lair (40) aprono il 9 dicembre", anchor: "raid" },
+        { label: "Raid", text: "Barrow Deeps (10), Hyjal Summit (20) e Onyxia's Lair (40), aperti dal 9 dicembre", anchor: "raid" },
         { label: "PvP", text: "l'onore compra l'equipaggiamento, i Rank Points danno il grado, grado 14 verso la settimana 8 o 9", anchor: "pvp" },
         { label: "Per tipo di giocatore", text: "da dove partire se fai raid, PvP o hai poco tempo", anchor: "priorita" },
       ],
-      body: `Al livello 60 di World of Warcraft: Forever non c'è più esperienza da guadagnare, ma c'è parecchio da fare. Fino all'apertura delle prime incursioni (raid), **mercoledì 9 dicembre 2026**, l'endgame serve a prepararsi: giri nei dungeon di livello 60, compresi i nuovi Blackmaw Hold e Shaper's Terrace, per l'equipaggiamento pre-raid e le **Tarnished Undermine Reals**; la missione settimanale di Pix Xizzix; l'**accesso a Onyxia** (attunement); i gradi PvP con i Rank Points; le reputazioni che contano; i Legacy Points; e l'oro per la cavalcatura epica. Questa guida mette tutto in ordine. Ultimo controllo il 3 dicembre 2026.
+      body: `Al livello 60 di World of Warcraft: Forever non c'è più esperienza da guadagnare, ma c'è parecchio da fare. Le prime incursioni (raid) hanno aperto **mercoledì 9 dicembre 2026**; per prepararsi e fra una serata e l'altra ci sono: giri nei dungeon di livello 60, compresi i nuovi Blackmaw Hold e Shaper's Terrace, per l'equipaggiamento pre-raid e le **Tarnished Undermine Reals**; la missione settimanale di Pix Xizzix; l'**accesso a Onyxia** (attunement); i gradi PvP con i Rank Points; le reputazioni che contano; i Legacy Points; e l'oro per la cavalcatura epica. Questa guida mette tutto in ordine. Scritta il 3 dicembre 2026, incursioni aggiornate l'11 dicembre.
 
 Come leggerla. **Ufficiale** vuol dire un articolo, un video, un post sul forum o una nota degli hotfix di Blizzard. Tutto il resto (guide di altri siti come Method, ConquestCapped e Mobalytics, interviste alla stampa, prove dei giocatori) è indicato come tale, perché molte cifre dell'endgame di Forever Blizzard non le ha pubblicate e i dati degli oggetti restano nascosti finché qualcuno non li raccoglie. Il client non ha l'italiano: i nomi restano in inglese, come nel gioco.
 
@@ -482,7 +482,7 @@ Le due catene finiscono in Upper Blackrock Spire: prendi il **Seal of Ascension*
 
 ## I raid del 9 dicembre {#raid}
 
-Mercoledì 9 dicembre 2026 aprono tre incursioni di livello 60. Blizzard dice che per tutte e tre è "attualmente previsto" l'azzeramento settimanale. L'ora di apertura non è ancora stata pubblicata.
+Il 9 dicembre 2026 hanno aperto tre incursioni di livello 60; tutte e tre si azzerano ogni settimana (mercoledì alle 05:00 in Europa, martedì alle 07:00 PST in Nord America). Le tattiche dei boss sono nelle guide a [Barrow Deeps](/it/guides/wow-forever-barrow-deeps-raid-guide), [Hyjal Summit](/it/guides/wow-forever-hyjal-summit-raid-guide) e [Onyxia's Lair](/it/guides/wow-forever-onyxia-lair-guide). Il resto della sezione è quello che si sapeva prima dell'apertura.
 
 | Incursione | Giocatori | Boss | Dove | Accesso |
 |---|---|---|---|---|
@@ -645,11 +645,11 @@ Termini come Legacy Point e Rank Points sono nel [glossario](/it/glossary), altr
         { label: "Mazmorras", text: "doce mazmorras de nivel 60, dos nuevas, con un máximo de 5 entradas por hora", anchor: "mazmorras" },
         { label: "Undermine Reals", text: "la moneda de las mazmorras para cinturones, capas, anillos y abalorios previos a la banda", anchor: "undermine-reals" },
         { label: "Llave de Onyxia", text: "la única sintonización de las bandas del lanzamiento: empiézala antes del 9 de diciembre", anchor: "llave-onyxia" },
-        { label: "Bandas", text: "Cavernas del Túmulo (10), Cima Hyjal (20) y Guarida de Onyxia (40) abren el 9 de diciembre", anchor: "bandas" },
+        { label: "Bandas", text: "Cavernas del Túmulo (10), Cima Hyjal (20) y Guarida de Onyxia (40), abiertas desde el 9 de diciembre", anchor: "bandas" },
         { label: "JcJ", text: "el honor compra equipo, los Rank Points dan el rango, rango 14 hacia la semana 8 o 9", anchor: "jcj" },
         { label: "Según tu forma de jugar", text: "por dónde empezar si haces bandas, JcJ o tienes poco tiempo", anchor: "prioridades" },
       ],
-      body: `A nivel 60 en World of Warcraft: Forever ya no hay experiencia que ganar, pero queda mucho por hacer. Hasta que abran las primeras bandas, el **miércoles 9 de diciembre de 2026**, el endgame consiste en prepararse: mazmorras de nivel 60, incluidas las nuevas Bastión Faucenegra (Blackmaw Hold) y Bancal del Creador (Shaper's Terrace), para conseguir equipo previo a la banda y **Tarnished Undermine Reals**; la misión semanal de Pix Xizzix; la **sintonización de Onyxia**; los rangos JcJ con los Rank Points; las reputaciones que importan; los Legacy Points; y el oro para la montura épica. Esta guía lo ordena todo. Última revisión: 3 de diciembre de 2026.
+      body: `A nivel 60 en World of Warcraft: Forever ya no hay experiencia que ganar, pero queda mucho por hacer. Las primeras bandas abrieron el **miércoles 9 de diciembre de 2026**; para prepararse y entre una banda y otra hay: mazmorras de nivel 60, incluidas las nuevas Bastión Faucenegra (Blackmaw Hold) y Bancal del Creador (Shaper's Terrace), para conseguir equipo previo a la banda y **Tarnished Undermine Reals**; la misión semanal de Pix Xizzix; la **sintonización de Onyxia**; los rangos JcJ con los Rank Points; las reputaciones que importan; los Legacy Points; y el oro para la montura épica. Esta guía lo ordena todo. Escrita el 3 de diciembre de 2026, bandas actualizadas el 11 de diciembre.
 
 Cómo leerla. **Oficial** significa un artículo, vídeo, mensaje del foro o nota de hotfix de Blizzard. Todo lo demás (guías de otras webs como Method, ConquestCapped y Mobalytics, entrevistas en prensa, pruebas de jugadores) se indica como tal, porque Blizzard no ha publicado muchas cifras del endgame de Forever y los datos de los objetos siguen ocultos hasta que alguien los consigue. Cuando no tenemos el nombre oficial en español, dejamos el inglés.
 
@@ -754,7 +754,7 @@ Las dos cadenas terminan en la Cumbre de Roca Negra Superior: consigue el **Seal
 
 ## Las bandas del 9 de diciembre {#bandas}
 
-El miércoles 9 de diciembre de 2026 abren tres bandas de nivel 60. Blizzard dice que para las tres está "previsto por ahora" el reinicio semanal. La hora de apertura todavía no se ha publicado.
+El 9 de diciembre de 2026 abrieron tres bandas de nivel 60; las tres se reinician cada semana (miércoles a las 05:00 CET en Europa, martes a las 07:00 PST en Norteamérica). Las tácticas de los jefes están en las guías de las [Cavernas del Túmulo](/es/guides/wow-forever-barrow-deeps-raid-guide), la [Cima Hyjal](/es/guides/wow-forever-hyjal-summit-raid-guide) y la [Guarida de Onyxia](/es/guides/wow-forever-onyxia-lair-guide). El resto de la sección es lo que se sabía antes de la apertura.
 
 | Banda | Jugadores | Jefes | Dónde | Acceso |
 |---|---|---|---|---|

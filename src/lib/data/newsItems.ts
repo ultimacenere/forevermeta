@@ -62,6 +62,11 @@ import firstRaidsVideo from "./newsTexts/first-raids-video-barrow-deeps-brooch-w
 import hotfixesDec1 from "./newsTexts/hotfixes-december-1-stamina-health-buff-enemy-damage-food-potions";
 import raidsGoLive from "./newsTexts/raids-go-live-december-9-time-weekly-reset-drakefire-amulet";
 import hotfixesDec3 from "./newsTexts/hotfixes-december-3-eye-for-an-eye-dire-maul-tribute-death";
+import flowOfCombat from "./newsTexts/flow-of-combat-video-pull-crowd-control-threat";
+import raidLootEffects from "./newsTexts/raid-loot-day-night-season-effects-moonwoven-bulwark";
+import missingCharacters from "./newsTexts/missing-characters-character-gone-wow-forever-fix";
+import dawnWaker from "./newsTexts/dawn-waker-secret-solved-eluvitor-shendorei-wisp";
+import taldramirStats from "./newsTexts/taldramir-stats-legendary-healer-staff-visible-in-game";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -303,4 +308,9 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   hotfixesDec9,
   podcast10,
   raidNerfsDec10,
+  flowOfCombat,
+  raidLootEffects,
+  missingCharacters,
+  dawnWaker,
+  taldramirStats,
 ];
