@@ -691,6 +691,33 @@ export const media = {
       "Captura de World of Warcraft: Forever de Barrow Deeps: dos guardias ante una puerta redonda de madera, en una cueva de raíces",
     ),
   ),
+  /** news sulle modifiche alle classi del 15/12: immagine ufficiale di Blizzard News (12/12/2026) */
+  newsClassTuningDec15: cover(
+    "/media/news-class-tuning-dec-15.webp",
+    n(
+      "World of Warcraft: Forever art: a group of adventurers of different classes around a campfire at night, with a giant tree in the background",
+      "Illustrazione di World of Warcraft: Forever: un gruppo di avventurieri di classi diverse attorno a un falò di notte, con un albero gigante sullo sfondo",
+      "Ilustración de World of Warcraft: Forever: un grupo de aventureros de distintas clases alrededor de una hoguera de noche, con un árbol gigante al fondo",
+    ),
+  ),
+  /** news sul bottino delle incursioni rivisto: immagine ufficiale di Blizzard News (12/12/2026) */
+  newsRaidLootUpdate: cover(
+    "/media/news-raid-loot-update.webp",
+    n(
+      "World of Warcraft: Forever screenshot of Barrow Deeps: purple crystals glowing beside a path in a dark cave",
+      "Screenshot di World of Warcraft: Forever di Barrow Deeps: cristalli viola luminosi accanto a un sentiero in una grotta buia",
+      "Captura de World of Warcraft: Forever de Barrow Deeps: cristales morados que brillan junto a un sendero en una cueva oscura",
+    ),
+  ),
+  /** news sugli hotfix dell'11/12: immagine ufficiale di Blizzard News (12/12/2026) */
+  newsHotfixesDec11: cover(
+    "/media/news-hotfixes-dec-11.webp",
+    n(
+      "World of Warcraft: Forever screenshot of a Horde camp: a wooden tower, a palisade and tents on a green meadow, with mountains behind",
+      "Screenshot di World of Warcraft: Forever di un accampamento dell'Orda: una torre di legno, una palizzata e tende su un prato verde, con le montagne dietro",
+      "Captura de World of Warcraft: Forever de un campamento de la Horda: una torre de madera, una empalizada y tiendas en un prado verde, con montañas detrás",
+    ),
+  ),
   /** news sul bottino che cambia con il giorno e la notte: immagine ufficiale di Blizzard News (11/12/2026) */
   newsRaidLootEffects: cover(
     "/media/news-raid-loot-effects.webp",

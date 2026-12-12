@@ -125,6 +125,10 @@ const jobs = [
   //   news-missing-characters.webp <- https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/dd/DDKT72QJD7Z31790054782460.png
   //   news-flow-of-combat.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/BANVIO5CEK0X1792099112431.png
   //   news-raid-loot-effects.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/8u/8U6EJ8RI8SG21793236601260.png
+  // 12/12/2026, dagli articoli di Blizzard News 24315820 e 24320506, stessa lavorazione:
+  //   news-class-tuning-dec-15.webp <- https://bnetcmsus-a.akamaihd.net/cms/blog_header/bx/BXPRPCQR5J551793833689036.png
+  //   news-raid-loot-update.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/0PFJOX8114RC1792099112557.png
+  //   news-hotfixes-dec-11.webp <- https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/jx/JXKSYQXQKTYS1793163958913.png
   // copertina della guida al livello 60 (3/12/2026)
   [`${S}/WoW_Forever_Announce_Raid_Hyjal_086.jpg`, "cover-level-60.webp", 1600, 900, "centre"],
   // altre immagini per la home e le pagine

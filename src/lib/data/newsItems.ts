@@ -67,6 +67,9 @@ import raidLootEffects from "./newsTexts/raid-loot-day-night-season-effects-moon
 import missingCharacters from "./newsTexts/missing-characters-character-gone-wow-forever-fix";
 import dawnWaker from "./newsTexts/dawn-waker-secret-solved-eluvitor-shendorei-wisp";
 import taldramirStats from "./newsTexts/taldramir-stats-legendary-healer-staff-visible-in-game";
+import hotfixesDec11 from "./newsTexts/hotfixes-december-11-flask-elixir-costs-anara-chillwind-undermine-crate";
+import raidLootUpdate from "./newsTexts/raid-loot-update-december-14-item-level-barrow-deeps-hyjal-summit";
+import classTuningDec15 from "./newsTexts/class-tuning-december-15-holy-paladin-shaman-priest-healing-warrior-buffs";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -313,4 +316,7 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   missingCharacters,
   dawnWaker,
   taldramirStats,
+  hotfixesDec11,
+  raidLootUpdate,
+  classTuningDec15,
 ];
