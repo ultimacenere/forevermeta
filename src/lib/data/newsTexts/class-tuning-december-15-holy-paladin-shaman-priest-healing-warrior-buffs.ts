@@ -68,7 +68,7 @@ const item: NewsItem = {
     ],
   },
   body: n(
-    `Kaivax published [the list for 15 December](${POST}) on the official forums on 12 December at 05:55 UTC, three days after the raids opened. It has two parts: healing for three classes, and [the Warrior](${POST_WARRIOR}). Spell and talent names stay in English, as in the game.
+    `Kaivax published [the list for 15 December](${POST}) on the official forums on 12 December at 05:55 UTC, just over two days after the raids opened. It has two parts: healing for three classes, and [the Warrior](${POST_WARRIOR}). Spell and talent names stay in English, as in the game.
 
 ## When the changes arrive {#when}
 
@@ -119,7 +119,7 @@ Riptide also heals once as soon as it is applied. **Purification** gains a secon
 ## What to do before 15 December {#before}
 
 Our reading: there is no hurry to change build, because the figures can still be corrected before the maintenance. Warriors who take Iron Will will have two points to move, and Holy Paladins can expect to rely more on Holy Shock. The previous round is in our article on the [class tuning of 4 and 7 December](/en/news/${DEC4_SLUG}); for classes and races, see the [class guide](/en/guides/wow-forever-races-classes).`,
-    `Kaivax ha pubblicato [la lista del 15 dicembre](${POST}) sul forum ufficiale il 12 dicembre alle 6:55 italiane, tre giorni dopo l'apertura delle incursioni. Le parti sono due: le cure di tre classi e [il Guerriero](${POST_WARRIOR}). I nomi di abilità e talenti restano in inglese, come nel gioco.
+    `Kaivax ha pubblicato [la lista del 15 dicembre](${POST}) sul forum ufficiale il 12 dicembre alle 6:55 italiane, poco più di due giorni dopo l'apertura delle incursioni. Le parti sono due: le cure di tre classi e [il Guerriero](${POST_WARRIOR}). I nomi di abilità e talenti restano in inglese, come nel gioco.
 
 ## Quando arrivano le modifiche {#quando}
 
@@ -170,7 +170,7 @@ Riptide inoltre cura una volta appena applicato. **Purification** ha un secondo 
 ## Cosa fare prima del 15 dicembre {#prima}
 
 Lettura nostra: non c'è fretta di cambiare build, perché le cifre possono ancora essere corrette prima della manutenzione. Chi gioca un Guerriero con Iron Will avrà due punti da spostare, e il Paladino guaritore userà probabilmente di più Holy Shock. Il giro precedente è nella news sul [bilanciamento del 4 e 7 dicembre](/it/news/${DEC4_SLUG}); per classi e razze c'è la [guida alle classi](/it/guides/wow-forever-races-classes).`,
-    `Kaivax publicó [la lista del 15 de diciembre](${POST}) en el foro oficial el 12 de diciembre a las 05:55 UTC, tres días después de abrir las bandas. Tiene dos partes: la sanación de tres clases y [el Guerrero](${POST_WARRIOR}). Los nombres de hechizos y talentos se quedan en inglés.
+    `Kaivax publicó [la lista del 15 de diciembre](${POST}) en el foro oficial el 12 de diciembre a las 05:55 UTC, poco más de dos días después de abrir las bandas. Tiene dos partes: la sanación de tres clases y [el Guerrero](${POST_WARRIOR}). Los nombres de hechizos y talentos se quedan en inglés.
 
 ## Cuándo llegan los cambios {#cuando}
 
