@@ -70,6 +70,7 @@ import taldramirStats from "./newsTexts/taldramir-stats-legendary-healer-staff-v
 import hotfixesDec11 from "./newsTexts/hotfixes-december-11-flask-elixir-costs-anara-chillwind-undermine-crate";
 import raidLootUpdate from "./newsTexts/raid-loot-update-december-14-item-level-barrow-deeps-hyjal-summit";
 import classTuningDec15 from "./newsTexts/class-tuning-december-15-holy-paladin-shaman-priest-healing-warrior-buffs";
+import freeTrial from "./newsTexts/wow-forever-free-trial-level-10-windows-limits";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -319,4 +320,5 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   hotfixesDec11,
   raidLootUpdate,
   classTuningDec15,
+  freeTrial,
 ];

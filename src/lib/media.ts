@@ -691,6 +691,15 @@ export const media = {
       "Captura de World of Warcraft: Forever de Barrow Deeps: dos guardias ante una puerta redonda de madera, en una cueva de raíces",
     ),
   ),
+  /** news sulla prova gratuita: immagine ufficiale di Blizzard News (13/12/2026) */
+  newsFreeTrial: cover(
+    "/media/news-free-trial.webp",
+    n(
+      "World of Warcraft: Forever screenshot: a red-bearded dwarf in simple starting clothes stands on a frozen lake among snowy pines",
+      "Screenshot di World of Warcraft: Forever: un nano dalla barba rossa, con i semplici abiti di partenza, su un lago ghiacciato tra i pini innevati",
+      "Captura de World of Warcraft: Forever: un enano de barba roja, con la ropa sencilla del principio, sobre un lago helado entre pinos nevados",
+    ),
+  ),
   /** news sulle modifiche alle classi del 15/12: immagine ufficiale di Blizzard News (12/12/2026) */
   newsClassTuningDec15: cover(
     "/media/news-class-tuning-dec-15.webp",
