@@ -71,6 +71,9 @@ import hotfixesDec11 from "./newsTexts/hotfixes-december-11-flask-elixir-costs-a
 import raidLootUpdate from "./newsTexts/raid-loot-update-december-14-item-level-barrow-deeps-hyjal-summit";
 import classTuningDec15 from "./newsTexts/class-tuning-december-15-holy-paladin-shaman-priest-healing-warrior-buffs";
 import freeTrial from "./newsTexts/wow-forever-free-trial-level-10-windows-limits";
+import hotfixesDec14 from "./newsTexts/hotfixes-december-14-winters-chill-underdusk-frenzy-raid-loot-live";
+import majorUpdate2027 from "./newsTexts/major-update-preview-2027-ion-hazzikostas-after-eclipse";
+import pvpGearBuff from "./newsTexts/pvp-gear-buff-item-level-68-70-rank-14-weapons-stamina";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -321,4 +324,7 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   raidLootUpdate,
   classTuningDec15,
   freeTrial,
+  hotfixesDec14,
+  majorUpdate2027,
+  pvpGearBuff,
 ];

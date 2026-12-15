@@ -718,6 +718,33 @@ export const media = {
       "Captura de World of Warcraft: Forever de Barrow Deeps: cristales morados que brillan junto a un sendero en una cueva oscura",
     ),
   ),
+  /** news sull'equipaggiamento PvP: Darkspear Islands, immagine ufficiale di Blizzard News (15/12/2026) */
+  newsPvpGearBuff: cover(
+    "/media/news-pvp-gear-buff.webp",
+    n(
+      "World of Warcraft: Forever screenshot of the Darkspear Islands battleground: a wooden pier leading to a wrecked sailing ship on a green shore",
+      "Screenshot di World of Warcraft: Forever del campo di battaglia Darkspear Islands: un pontile di legno che porta a un veliero naufragato su una riva verde",
+      "Captura de World of Warcraft: Forever del campo de batalla Darkspear Islands: un muelle de madera que lleva a un velero naufragado en una orilla verde",
+    ),
+  ),
+  /** news sugli hotfix del 14/12: immagine ufficiale di Blizzard News (15/12/2026) */
+  newsHotfixesDec14: cover(
+    "/media/news-hotfixes-dec-14.webp",
+    n(
+      "World of Warcraft: Forever screenshot of a snowy valley with tall pines, where several characters fight along a dirt road",
+      "Screenshot di World of Warcraft: Forever di una valle innevata con alti pini, dove diversi personaggi combattono lungo una strada sterrata",
+      "Captura de World of Warcraft: Forever de un valle nevado con pinos altos, donde varios personajes luchan a lo largo de un camino de tierra",
+    ),
+  ),
+  /** news sul prossimo grande aggiornamento: Darkspear Islands, immagine ufficiale di Blizzard News (15/12/2026) */
+  newsMajorUpdate2027: cover(
+    "/media/news-major-update-2027.webp",
+    n(
+      "World of Warcraft: Forever screenshot of a wooden bridge lined with large tusks, leading toward green hills under a bright sky",
+      "Screenshot di World of Warcraft: Forever di un ponte di legno fiancheggiato da grandi zanne, che porta verso colline verdi sotto un cielo luminoso",
+      "Captura de World of Warcraft: Forever de un puente de madera flanqueado por grandes colmillos, que lleva hacia colinas verdes bajo un cielo luminoso",
+    ),
+  ),
   /** news sugli hotfix dell'11/12: immagine ufficiale di Blizzard News (12/12/2026) */
   newsHotfixesDec11: cover(
     "/media/news-hotfixes-dec-11.webp",

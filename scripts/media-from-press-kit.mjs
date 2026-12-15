@@ -131,6 +131,10 @@ const jobs = [
   //   news-hotfixes-dec-11.webp <- https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/jx/JXKSYQXQKTYS1793163958913.png
   // 13/12/2026, dall'articolo di Blizzard News 24315820, stessa lavorazione:
   //   news-free-trial.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/CAZYRU21CWCS1789247718136.png
+  // 15/12/2026, dagli articoli di Blizzard News 24307308 (Darkspear Islands) e 24315820, stessa lavorazione:
+  //   news-pvp-gear-buff.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/OEQKQCABVSWQ1790890633800.png
+  //   news-major-update-2027.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/0PARX4556YQK1790890632974.png
+  //   news-hotfixes-dec-14.webp <- https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/ow/OWXLE8T6SV3O1790901629869.png
   // copertina della guida al livello 60 (3/12/2026)
   [`${S}/WoW_Forever_Announce_Raid_Hyjal_086.jpg`, "cover-level-60.webp", 1600, 900, "centre"],
   // altre immagini per la home e le pagine
