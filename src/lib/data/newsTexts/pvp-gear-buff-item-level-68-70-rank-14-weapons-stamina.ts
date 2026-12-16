@@ -7,11 +7,13 @@ const n = (en: string, it: string, es: string) => ({ en, it, es });
  * Equipaggiamento PvP Epic in aumento, annunciato il 15/12/2026. Fonti, lette il 15/12 mattina:
  * - risposta di Kaivax (post 2 del topic US 2450860, 15/12 03:21 UTC; sul forum EU risposta nel topic 650468, post 66);
  * - livelli oggetto del bottino delle incursioni dopo il 14/12: elenco di Wowhead 384226, attribuito.
- * Annunciato, non ancora online: quando esce l'hotfix, aggiornare con `updated`. I livelli attuali degli oggetti PvP
- * non sono nel post e i siti dei fan danno cifre diverse: non li scriviamo.
+ * Aggiornata il 16/12: Wowhead 384255 elenca gli oggetti PvP già cambiati (livello 65 -> 68 o 70) e le armi di grado 14.
+ * Le note di Blizzard del 15/12 (post 26 del thread 2403040) non li citano: la conferma è attribuita a Wowhead.
  */
 const POST = "https://us.forums.blizzard.com/en/wow/t/is-pvp-gear-going-to-be-updated-as-well/2450860/2";
 const WH_ITEMS = "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226";
+const WH_LIVE = "https://www.wowhead.com/forever/news/over-250-more-items-buffed-in-wow-forever-hotfixes-pvp-gear-tier-gear-and-barrow-384255";
+const HOTFIX_SLUG = "hotfixes-december-15-healer-warrior-buffs-live-raid-trash-health";
 const LOOT_SLUG = "raid-loot-update-december-14-item-level-barrow-deeps-hyjal-summit";
 const RANKS_SLUG = "pvp-ranks-honor-rank-points-seasons-journey-video";
 const PODCAST_SLUG = "podcast-episode-10-new-level-60-zone-druid-shaman-talents-2027";
@@ -19,6 +21,7 @@ const PODCAST_SLUG = "podcast-episode-10-new-level-60-zone-druid-shaman-talents-
 const item: NewsItem = {
   slug: "pvp-gear-buff-item-level-68-70-rank-14-weapons-stamina",
   date: "2026-12-15",
+  updated: "2026-12-16",
   source: "blizzard",
   topic: "pvp",
   url: POST,
@@ -36,9 +39,9 @@ const item: NewsItem = {
     "WoW Forever: el equipo JcJ sube a nivel 68 y 70",
   ),
   summary: n(
-    "On 15 December 2026 Blizzard confirmed that WoW Forever PvP gear will be improved after the raid loot. Epic PvP armor goes to item level 68, with chests and legs at 70; Rank 14 weapons (High Warlord and Grand Marshal) go to item level 68, with more of their stats in Stamina. The changes are not confirmed as live yet: Blizzard expected to finish them probably the next day and will list them in its hotfix notes.",
-    "Il 15 dicembre 2026 Blizzard ha confermato che dopo il bottino delle incursioni migliorerà anche l'equipaggiamento PvP di WoW Forever. Le armature PvP Epic passano a livello oggetto 68, con petto e gambe a 70; le armi di grado 14 (High Warlord e Grand Marshal) passano a 68, con più statistiche in Stamina. Le modifiche non risultano ancora attive: Blizzard contava di finirle probabilmente il giorno dopo e le confermerà nelle note degli hotfix.",
-    "El 15 de diciembre de 2026 Blizzard confirmó que, tras el botín de las bandas, también mejorará el equipo JcJ de WoW Forever. Las armaduras JcJ épicas suben a nivel de objeto 68, con pecho y piernas a 70; las armas de rango 14 (High Warlord y Grand Marshal) suben a 68, con más estadísticas en Stamina. Los cambios aún no constan como activos: Blizzard esperaba terminarlos probablemente al día siguiente y los confirmará en las notas de correcciones.",
+    "WoW Forever PvP gear has been improved, as Blizzard announced on 15 December 2026: Wowhead already sees the new values in the game. Epic PvP armor goes from item level 65 to item level 68, with chests and legs at 70; Rank 14 weapons (High Warlord and Grand Marshal) go to item level 68, with more of their stats in Stamina. Blizzard's own hotfix notes of 15 December do not list these items.",
+    "L'equipaggiamento PvP di WoW Forever è migliorato, come Blizzard aveva annunciato il 15 dicembre 2026: Wowhead vede già i nuovi valori nel gioco. Le armature PvP Epic passano da livello oggetto 65 a 68, con petto e gambe a 70; le armi di grado 14 (High Warlord e Grand Marshal) passano a 68, con più statistiche in Stamina. Le note degli hotfix di Blizzard del 15 dicembre non citano questi oggetti.",
+    "El equipo JcJ de WoW Forever ha mejorado, como Blizzard anunció el 15 de diciembre de 2026: Wowhead ya ve los nuevos valores en el juego. Las armaduras JcJ épicas suben de nivel de objeto 65 a 68, con pecho y piernas a 70; las armas de rango 14 (High Warlord y Grand Marshal) suben a 68, con más estadísticas en Stamina. Las notas de correcciones de Blizzard del 15 de diciembre no mencionan estos objetos.",
   ),
   description: n(
     "WoW Forever PvP gear changes: Epic armor at item level 68, chest and legs at 70, Rank 14 weapons at 68 with more Stamina, and when they arrive.",
@@ -49,19 +52,19 @@ const item: NewsItem = {
     en: [
       { label: "Epic armor", text: "item level 68, chest and legs 70", anchor: "what-changes" },
       { label: "Rank 14 weapons", text: "item level 68, stats moved toward Stamina", anchor: "what-changes" },
-      { label: "When", text: "announced, to be confirmed in the next hotfix notes", anchor: "when" },
+      { label: "When", text: "already in the game, according to Wowhead", anchor: "when" },
       { label: "Against raid gear", text: "many raid drops are now at 68 or 70, some at 72", anchor: "raid-gear" },
     ],
     it: [
       { label: "Armature Epic", text: "livello oggetto 68, petto e gambe 70", anchor: "cosa-cambia" },
       { label: "Armi di grado 14", text: "livello oggetto 68, statistiche spostate verso la Stamina", anchor: "cosa-cambia" },
-      { label: "Quando", text: "annunciato, da confermare nelle prossime note degli hotfix", anchor: "quando" },
+      { label: "Quando", text: "già nel gioco, secondo Wowhead", anchor: "quando" },
       { label: "Rispetto alle incursioni", text: "molti oggetti ora sono a 68 o 70, alcuni a 72", anchor: "incursioni" },
     ],
     es: [
       { label: "Armaduras épicas", text: "nivel de objeto 68, pecho y piernas 70", anchor: "que-cambia" },
       { label: "Armas de rango 14", text: "nivel de objeto 68, estadísticas hacia Stamina", anchor: "que-cambia" },
-      { label: "Cuándo", text: "anunciado, por confirmar en las próximas notas", anchor: "cuando" },
+      { label: "Cuándo", text: "ya en el juego, según Wowhead", anchor: "cuando" },
       { label: "Frente a las bandas", text: "muchos objetos están ahora a 68 o 70, algunos a 72", anchor: "bandas" },
     ],
   },
@@ -80,7 +83,16 @@ In WoW Forever Epic PvP gear starts from **rank 8**, and the Epic weapons arrive
 
 ## When it arrives {#when}
 
-The changes were **announced, not yet confirmed as live**, when we checked on the morning of 15 December in Europe. Blizzard expected to finish the work "probably tomorrow" and will confirm it in the next hotfix notes. No time was given.
+**Update of 16 December 2026.** [Wowhead has listed](${WH_LIVE}) the PvP items that already have the new values, all starting from item level 65. Blizzard had promised a confirmation in its notes, but the [hotfixes of 15 December](/en/news/${HOTFIX_SLUG}) do not mention them. Some examples from Wowhead's list:
+
+| Item | Item level | Main changes |
+| --- | --- | --- |
+| **Premier High Warlord's Blade** (one hand) | 65 → 68 | Stamina 2 → 14, attack power 24 → 21, critical strike 14 → 7 |
+| **Premier High Warlord's Battle Axe** (two hands) | 65 → 68 | Stamina 35 → 36, Strength 23 → 19 |
+| **Premier High Warlord's Recurve** (bow) | 65 → 68 | Stamina 6 → 10, attack power 32 → 20 |
+| **Premier Warlord's Dragonhide Hauberk** (chest) | 65 → 70 | Stamina 37 → 39, Strength 12 → 13 |
+
+One-handed weapons gain the most Stamina; on armor the increases are small.
 
 ## How it compares with raid gear {#raid-gear}
 
@@ -93,7 +105,6 @@ Our reading: more Stamina makes those weapons better for surviving in PvP than f
 
 ## What we do not know yet {#unknown}
 
-- the new stats of each item;
 - whether Rare PvP gear, from the lower ranks, will change: the post only mentions Epic armor and Rank 14 weapons;
 - whether prices in Honor stay the same: the post does not mention them.`,
     `Poche ore dopo l'[aggiornamento del bottino delle incursioni](/it/news/${LOOT_SLUG}) un giocatore ha chiesto sul forum ufficiale se sarebbe toccato anche all'equipaggiamento PvP. Kaivax, Community Manager di Blizzard, [ha risposto di sì](${POST}) il 15 dicembre alle 4:21 italiane. I nomi di oggetti e statistiche restano in inglese, come nel gioco.
@@ -110,7 +121,16 @@ In WoW Forever l'equipaggiamento PvP Epic parte dal **grado 8** e le armi Epic a
 
 ## Quando arriva {#quando}
 
-Le modifiche erano **annunciate ma non ancora confermate come attive** quando abbiamo controllato, la mattina del 15 dicembre. Blizzard contava di finire il lavoro «probabilmente domani» e lo confermerà nelle prossime note degli hotfix. Non c'è un orario.
+**Aggiornamento del 16 dicembre 2026.** [Wowhead ha elencato](${WH_LIVE}) gli oggetti PvP che hanno già i nuovi valori, tutti a partire da livello oggetto 65. Blizzard aveva promesso una conferma nelle sue note, ma gli [hotfix del 15 dicembre](/it/news/${HOTFIX_SLUG}) non ne parlano. Alcuni esempi dall'elenco di Wowhead:
+
+| Oggetto | Livello oggetto | Modifiche principali |
+| --- | --- | --- |
+| **Premier High Warlord's Blade** (una mano) | 65 → 68 | Stamina 2 → 14, attack power 24 → 21, critico 14 → 7 |
+| **Premier High Warlord's Battle Axe** (due mani) | 65 → 68 | Stamina 35 → 36, Strength 23 → 19 |
+| **Premier High Warlord's Recurve** (arco) | 65 → 68 | Stamina 6 → 10, attack power 32 → 20 |
+| **Premier Warlord's Dragonhide Hauberk** (petto) | 65 → 70 | Stamina 37 → 39, Strength 12 → 13 |
+
+Le armi a una mano guadagnano più Stamina di tutte; sulle armature gli aumenti sono piccoli.
 
 ## Il confronto con le incursioni {#incursioni}
 
@@ -123,7 +143,6 @@ Lettura nostra: con più Stamina quelle armi servono più a sopravvivere in PvP 
 
 ## Cosa non sappiamo ancora {#non-sappiamo}
 
-- le nuove statistiche di ogni oggetto;
 - se cambierà l'equipaggiamento PvP Rare dei gradi più bassi: il post parla solo di armature Epic e armi di grado 14;
 - se i prezzi in Honor restano uguali: il post non ne parla.`,
     `Pocas horas después de la [actualización del botín de las bandas](/es/news/${LOOT_SLUG}) un jugador preguntó en el foro oficial si también le tocaría al equipo JcJ. Kaivax, Community Manager de Blizzard, [respondió que sí](${POST}) el 15 de diciembre a las 03:21 UTC (04:21 CET). Los nombres de objetos y estadísticas se quedan en inglés.
@@ -140,7 +159,16 @@ En WoW Forever el equipo JcJ épico empieza en el **rango 8** y las armas épica
 
 ## Cuándo llega {#cuando}
 
-Los cambios estaban **anunciados, pero aún sin confirmar como activos**, cuando lo comprobamos la mañana del 15 de diciembre en Europa. Blizzard esperaba acabar el trabajo «probablemente mañana» y lo confirmará en las próximas notas de correcciones. No se da una hora.
+**Actualización del 16 de diciembre de 2026.** [Wowhead ha enumerado](${WH_LIVE}) los objetos JcJ que ya tienen los nuevos valores, todos desde nivel de objeto 65. Blizzard había prometido una confirmación en sus notas, pero las [correcciones del 15 de diciembre](/es/news/${HOTFIX_SLUG}) no los mencionan. Algunos ejemplos de la lista de Wowhead:
+
+| Objeto | Nivel de objeto | Cambios principales |
+| --- | --- | --- |
+| **Premier High Warlord's Blade** (una mano) | 65 → 68 | Stamina 2 → 14, attack power 24 → 21, crítico 14 → 7 |
+| **Premier High Warlord's Battle Axe** (dos manos) | 65 → 68 | Stamina 35 → 36, Strength 23 → 19 |
+| **Premier High Warlord's Recurve** (arco) | 65 → 68 | Stamina 6 → 10, attack power 32 → 20 |
+| **Premier Warlord's Dragonhide Hauberk** (pecho) | 65 → 70 | Stamina 37 → 39, Strength 12 → 13 |
+
+Las armas de una mano son las que más Stamina ganan; en las armaduras los aumentos son pequeños.
 
 ## La comparación con las bandas {#bandas}
 
@@ -153,7 +181,6 @@ Nuestra lectura: con más Stamina esas armas sirven más para sobrevivir en JcJ 
 
 ## Lo que aún no sabemos {#no-sabemos}
 
-- las nuevas estadísticas de cada objeto;
 - si cambiará el equipo JcJ raro de los rangos bajos: el mensaje solo habla de armaduras épicas y armas de rango 14;
 - si los precios en Honor siguen igual: el mensaje no los menciona.`,
   ),
@@ -165,7 +192,7 @@ Nuestra lectura: con más Stamina esas armas sirven más para sobrevivir en JcJ 
       },
       {
         q: "Is the WoW Forever PvP gear buff live?",
-        a: "It was not confirmed as live on the morning of 15 December 2026 in Europe. Blizzard expected to finish probably the next day and will confirm it in the hotfix notes.",
+        a: "Yes, according to Wowhead, which lists the items with their new values. Blizzard announced the change on 15 December 2026 but did not include it in that day's hotfix notes.",
       },
       {
         q: "Are Rank 14 weapons as good as raid weapons in WoW Forever?",
@@ -179,7 +206,7 @@ Nuestra lectura: con más Stamina esas armas sirven más para sobrevivir en JcJ 
       },
       {
         q: "Il potenziamento dell'equipaggiamento PvP di WoW Forever è già attivo?",
-        a: "La mattina del 15 dicembre 2026 non era ancora confermato. Blizzard contava di finire probabilmente il giorno dopo e lo confermerà nelle note degli hotfix.",
+        a: "Sì, secondo Wowhead, che elenca gli oggetti con i nuovi valori. Blizzard l'ha annunciato il 15 dicembre 2026 ma non l'ha inserito nelle note degli hotfix di quel giorno.",
       },
       {
         q: "Le armi di grado 14 valgono quelle delle incursioni in WoW Forever?",
@@ -193,7 +220,7 @@ Nuestra lectura: con más Stamina esas armas sirven más para sobrevivir en JcJ 
       },
       {
         q: "¿Está ya activa la mejora del equipo JcJ de WoW Forever?",
-        a: "La mañana del 15 de diciembre de 2026 aún no estaba confirmada. Blizzard esperaba terminar probablemente al día siguiente y lo confirmará en las notas de correcciones.",
+        a: "Sí, según Wowhead, que enumera los objetos con sus nuevos valores. Blizzard la anunció el 15 de diciembre de 2026, pero no la incluyó en las notas de correcciones de ese día.",
       },
       {
         q: "¿Las armas de rango 14 igualan a las de banda en WoW Forever?",

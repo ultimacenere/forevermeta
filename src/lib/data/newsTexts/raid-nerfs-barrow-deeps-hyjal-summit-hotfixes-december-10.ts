@@ -16,11 +16,14 @@ const ARTICLE = "https://news.blizzard.com/en-us/article/24315281/wow-forever-ho
 const WH_AGGREND = "https://www.wowhead.com/forever/news/josh-aggrend-greenfield-responds-to-wow-forevers-raid-difficulty-384181";
 const WH_DRAKK = "https://www.wowhead.com/forever/news/reset-cheese-fixed-on-drakkisath-in-ubrs-wow-forever-hotfixes-for-december-10th-384192";
 const RAIDS_LIVE_SLUG = "raids-live-hyjal-summit-world-first-vexillum-watchers-reputation";
+const DEC15_SLUG = "hotfixes-december-15-healer-warrior-buffs-live-raid-trash-health";
+const DEC16_SLUG = "raid-nerfs-december-16-almost-every-encounter-consumables-umbrinoth";
 const DEC9_SLUG = "hotfixes-december-9-world-buffs-all-capital-cities-darkmoon-decks";
 
 const item: NewsItem = {
   slug: "raid-nerfs-barrow-deeps-hyjal-summit-hotfixes-december-10",
   date: "2026-12-10",
+  updated: "2026-12-16",
   source: "blizzard",
   topic: "news",
   url: POST,
@@ -52,21 +55,21 @@ const item: NewsItem = {
       { label: "All enemies", text: "25% less melee damage in both raids", anchor: "why" },
       { label: "Barrow Deeps", text: "Chillhowl, Elder Tangleclaw and Well of Sorrow at -20% health", anchor: "barrow-deeps" },
       { label: "Hyjal Summit", text: "Bandalar, Ancient of Decay and Anara Chillwind at -20% health", anchor: "hyjal-summit" },
-      { label: "Known issue", text: "\"The Wild King Must Die\" gives no reward for now", anchor: "known-issue" },
+      { label: "Known issue", text: "\"The Wild King Must Die\" gave no reward, fixed on 15 December", anchor: "known-issue" },
       { label: "Other hotfixes", text: "Hunter traps, Drakkisath, 180 honor per flag in Warsong Gulch", anchor: "other-hotfixes" },
     ],
     it: [
       { label: "Tutti i nemici", text: "25% di danni in mischia in meno in entrambe", anchor: "perche" },
       { label: "Barrow Deeps", text: "Chillhowl, Elder Tangleclaw e Well of Sorrow a -20% di vita", anchor: "barrow-deeps" },
       { label: "Hyjal Summit", text: "Bandalar, Ancient of Decay e Anara Chillwind a -20% di vita", anchor: "hyjal-summit" },
-      { label: "Problema noto", text: "«The Wild King Must Die» per ora non dà ricompense", anchor: "problema-noto" },
+      { label: "Problema noto", text: "«The Wild King Must Die» senza ricompense, corretto il 15 dicembre", anchor: "problema-noto" },
       { label: "Altri hotfix", text: "trappole del Cacciatore, Drakkisath, 180 onore a bandiera a Warsong Gulch", anchor: "altri-hotfix" },
     ],
     es: [
       { label: "Todos los enemigos", text: "25% menos de daño cuerpo a cuerpo en ambas", anchor: "por-que" },
       { label: "Barrow Deeps", text: "Chillhowl, Elder Tangleclaw y Well of Sorrow con -20% de salud", anchor: "barrow-deeps" },
       { label: "Hyjal Summit", text: "Bandalar, Ancient of Decay y Anara Chillwind con -20% de salud", anchor: "hyjal-summit" },
-      { label: "Problema conocido", text: "«The Wild King Must Die» no da recompensas por ahora", anchor: "problema-conocido" },
+      { label: "Problema conocido", text: "«The Wild King Must Die» sin recompensas, corregido el 15 de diciembre", anchor: "problema-conocido" },
       { label: "Otras correcciones", text: "trampas de Cazador, Drakkisath, 180 de honor por bandera en Warsong Gulch", anchor: "otras-correcciones" },
     ],
   },
@@ -108,7 +111,7 @@ Among the normal enemies, the **Deepscar Brute** loses the most: War Stomp -30%,
 
 ## Known issue: "The Wild King Must Die" {#known-issue}
 
-The quest for completing Hyjal Summit, **"The Wild King Must Die"**, currently gives **no rewards**. Blizzard plans the fix for next week and will grant the rewards later to those who hand it in before then.
+**Update of 16 December 2026.** The quest for completing Hyjal Summit, **"The Wild King Must Die"**, gave no rewards at first. It has worked since the [hotfixes of 15 December](/en/news/${DEC15_SLUG}): anyone who completed it earlier can collect the reward from Rix Xizzix, the Lost and Found vendor in Booty Bay. [More raid nerfs](/en/news/${DEC16_SLUG}) start on 16 December.
 
 ## The other hotfixes of 10 December {#other-hotfixes}
 
@@ -157,7 +160,7 @@ Tra i nemici normali il **Deepscar Brute** perde più di tutti: War Stomp -30%, 
 
 ## Problema noto: «The Wild King Must Die» {#problema-noto}
 
-La missione per chi completa Hyjal Summit, **"The Wild King Must Die"**, per ora **non dà ricompense**. Blizzard prevede la correzione la prossima settimana e darà le ricompense in seguito a chi la consegna prima.
+**Aggiornamento del 16 dicembre 2026.** La missione per chi completa Hyjal Summit, **"The Wild King Must Die"**, all'inizio non dava ricompense. Funziona dagli [hotfix del 15 dicembre](/it/news/${DEC15_SLUG}): chi l'aveva completata prima ritira la ricompensa da Rix Xizzix, il venditore Lost and Found di Booty Bay. Dal 16 dicembre arrivano [altre riduzioni alle incursioni](/it/news/${DEC16_SLUG}).
 
 ## Gli altri hotfix del 10 dicembre {#altri-hotfix}
 
@@ -206,7 +209,7 @@ Entre los enemigos normales, el **Deepscar Brute** es el que más pierde: War St
 
 ## Problema conocido: «The Wild King Must Die» {#problema-conocido}
 
-La misión por completar Hyjal Summit, **"The Wild King Must Die"**, por ahora **no da recompensas**. Blizzard prevé corregirla la próxima semana y dará las recompensas más adelante a quien la entregue antes.
+**Actualización del 16 de diciembre de 2026.** La misión por completar Hyjal Summit, **"The Wild King Must Die"**, al principio no daba recompensas. Funciona desde las [correcciones del 15 de diciembre](/es/news/${DEC15_SLUG}): quien la completó antes recoge la recompensa con Rix Xizzix, el vendedor Lost and Found de Booty Bay. Desde el 16 de diciembre llegan [más nerfs a las bandas](/es/news/${DEC16_SLUG}).
 
 ## Las demás correcciones del 10 de diciembre {#otras-correcciones}
 
@@ -230,8 +233,8 @@ Los cambios anteriores están en la noticia sobre las [correcciones del 9 de dic
         a: "In Barrow Deeps Chillhowl, Elder Tangleclaw and Well of Sorrow; in Hyjal Summit Bandalar, Ancient of Decay and Anara Chillwind.",
       },
       {
-        q: "Why does \"The Wild King Must Die\" give no rewards?",
-        a: "It is a known bug. Blizzard plans to fix it in the week after 10 December 2026 and will grant the rewards to players who complete the quest before the fix.",
+        q: "Does \"The Wild King Must Die\" give a reward now?",
+        a: "Yes, since the hotfixes of 15 December 2026. Players who completed the quest earlier can collect the reward from Rix Xizzix in Booty Bay.",
       },
     ],
     it: [
@@ -244,8 +247,8 @@ Los cambios anteriores están en la noticia sobre las [correcciones del 9 de dic
         a: "A Barrow Deeps Chillhowl, Elder Tangleclaw e Well of Sorrow; a Hyjal Summit Bandalar, Ancient of Decay e Anara Chillwind.",
       },
       {
-        q: "Perché \"The Wild King Must Die\" non dà ricompense?",
-        a: "È un errore noto. Blizzard conta di correggerlo nella settimana dopo il 10 dicembre 2026 e darà le ricompense a chi completa la missione prima della correzione.",
+        q: "\"The Wild King Must Die\" ora dà la ricompensa?",
+        a: "Sì, dagli hotfix del 15 dicembre 2026. Chi aveva completato la missione prima ritira la ricompensa da Rix Xizzix a Booty Bay.",
       },
     ],
     es: [
@@ -258,8 +261,8 @@ Los cambios anteriores están en la noticia sobre las [correcciones del 9 de dic
         a: "En Barrow Deeps, Chillhowl, Elder Tangleclaw y Well of Sorrow; en Hyjal Summit, Bandalar, Ancient of Decay y Anara Chillwind.",
       },
       {
-        q: "¿Por qué \"The Wild King Must Die\" no da recompensas?",
-        a: "Es un error conocido. Blizzard prevé corregirlo en la semana posterior al 10 de diciembre de 2026 y dará las recompensas a quienes completen la misión antes.",
+        q: "¿\"The Wild King Must Die\" ya da su recompensa?",
+        a: "Sí, desde las correcciones del 15 de diciembre de 2026. Quien completó la misión antes recoge la recompensa con Rix Xizzix en Booty Bay.",
       },
     ],
   },

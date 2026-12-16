@@ -9,11 +9,12 @@ const n = (en: string, it: string, es: string) => ({ en, it, es });
  *   (Paladino, Sacerdote, Sciamano), post 2 delle 05:56 UTC (Guerriero).
  * - versione europea dello stesso annuncio (topic EU 650314, letta il 13/12): titolo con "16 December", quindi in Europa
  *   il 16/12, giorno della manutenzione settimanale. Aggiunta il 13/12 con `updated`.
- * Annunciato, non ancora online: Blizzard confermerà nel thread degli hotfix (topic 2403040). Quando esce la conferma,
- * aggiornare con `updated` come per la news del 4-7/12.
+ * Confermato online il 15/12 21:50 UTC (post 26 del thread 2403040), con in più la ricarica di Spearing Strike da 20 a
+ * 15 secondi. Aggiornata il 16/12.
  */
 const POST = "https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984";
 const POST_EU = "https://eu.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-16-december/650314";
+const LIVE_SLUG = "hotfixes-december-15-healer-warrior-buffs-live-raid-trash-health";
 const POST_WARRIOR = `${POST}/2`;
 const DEC4_SLUG = "class-tuning-december-4-7-hunter-nerf-rogue-paladin-druid-buffs";
 const DEC11_SLUG = "hotfixes-december-11-flask-elixir-costs-anara-chillwind-undermine-crate";
@@ -21,7 +22,7 @@ const DEC11_SLUG = "hotfixes-december-11-flask-elixir-costs-anara-chillwind-unde
 const item: NewsItem = {
   slug: "class-tuning-december-15-holy-paladin-shaman-priest-healing-warrior-buffs",
   date: "2026-12-12",
-  updated: "2026-12-13",
+  updated: "2026-12-16",
   source: "blizzard",
   topic: "news",
   url: POST,
@@ -39,32 +40,32 @@ const item: NewsItem = {
     "Clases WoW Forever 15 de diciembre: sanadores",
   ),
   summary: n(
-    "On 12 December 2026 Blizzard announced the next WoW Forever class tuning, planned for the weekly maintenance of 15 December in the Americas and 16 December in Europe. Paladin, Priest and Shaman get stronger healing at level 60: Holy Shock and Penance base healing +100%, Riptide cooldown from 12 to 8 seconds. Warriors get Mortal Strike at 150% weapon damage instead of 100% and a Spearing Strike that generates 15 Rage. The changes are not live yet: Blizzard will confirm them in its hotfix notes.",
-    "Il 12 dicembre 2026 Blizzard ha annunciato le prossime modifiche alle classi di WoW Forever, previste con la manutenzione settimanale: il 15 dicembre in America e il 16 in Europa. Paladino, Sacerdote e Sciamano curano di più al livello 60: cure di base di Holy Shock e Penance +100%, ricarica di Riptide da 12 a 8 secondi. Il Guerriero avrà Mortal Strike al 150% dei danni dell'arma invece del 100% e uno Spearing Strike che genera 15 di Ira. Le modifiche non sono ancora attive: Blizzard le confermerà nelle note degli hotfix.",
-    "El 12 de diciembre de 2026 Blizzard anunció los próximos cambios de clases de WoW Forever, previstos con el mantenimiento semanal: el 15 de diciembre en América y el 16 en Europa. Paladín, Sacerdote y Chamán sanarán más a nivel 60: sanación base de Holy Shock y Penance +100%, reutilización de Riptide de 12 a 8 segundos. El Guerrero tendrá Mortal Strike al 150% del daño del arma en vez del 100% y un Spearing Strike que genera 15 de Ira. Los cambios aún no están activos: Blizzard los confirmará en sus notas de correcciones.",
+    "The WoW Forever class tuning announced on 12 December 2026 is live: Blizzard confirmed it in the hotfix notes of 15 December, and in Europe it was planned for the maintenance of 16 December. Paladin, Priest and Shaman get stronger healing at level 60: Holy Shock and Penance base healing +100%, Riptide cooldown from 12 to 8 seconds. Warriors get Mortal Strike at 150% weapon damage instead of 100% and a Spearing Strike that generates 15 Rage, with a 15-second cooldown.",
+    "Le modifiche alle classi di WoW Forever annunciate il 12 dicembre 2026 sono attive: Blizzard le ha confermate nelle note degli hotfix del 15 dicembre, e in Europa erano previste con la manutenzione del 16. Paladino, Sacerdote e Sciamano curano di più al livello 60: cure di base di Holy Shock e Penance +100%, ricarica di Riptide da 12 a 8 secondi. Il Guerriero ha Mortal Strike al 150% dei danni dell'arma invece del 100% e uno Spearing Strike che genera 15 di Ira, con 15 secondi di ricarica.",
+    "Los cambios de clases de WoW Forever anunciados el 12 de diciembre de 2026 están activos: Blizzard los confirmó en las notas de correcciones del 15 de diciembre, y en Europa estaban previstos para el mantenimiento del 16. Paladín, Sacerdote y Chamán sanan más a nivel 60: sanación base de Holy Shock y Penance +100%, reutilización de Riptide de 12 a 8 segundos. El Guerrero tiene Mortal Strike al 150% del daño del arma en vez del 100% y un Spearing Strike que genera 15 de Ira, con 15 segundos de reutilización.",
   ),
   description: n(
-    "WoW Forever class tuning planned for 15 December 2026: Holy Paladin, Priest and Shaman healing buffs, Warrior changes to Mortal Strike and Enrage.",
-    "Modifiche alle classi di WoW Forever previste per il 15/12/2026: cure di Paladino, Sacerdote e Sciamano, Mortal Strike ed Enrage del Guerriero.",
-    "Cambios de clases de WoW Forever previstos para el 15/12/2026: sanación de Paladín, Sacerdote y Chamán, Mortal Strike y Enrage del Guerrero.",
+    "WoW Forever class tuning of 15 December 2026, now live: Holy Paladin, Priest and Shaman healing buffs, Warrior changes to Mortal Strike and Enrage.",
+    "Modifiche alle classi di WoW Forever attive dal 15/12/2026: cure di Paladino, Sacerdote e Sciamano, Mortal Strike ed Enrage del Guerriero.",
+    "Cambios de clases de WoW Forever activos desde el 15/12/2026: sanación de Paladín, Sacerdote y Chamán, Mortal Strike y Enrage del Guerrero.",
   ),
   highlights: {
     en: [
-      { label: "When", text: "15 December in the Americas, 16 December in Europe, not live yet", anchor: "when" },
+      { label: "When", text: "live: 15 December in the Americas, 16 December in Europe", anchor: "when" },
       { label: "Paladin", text: "Holy Shock base healing +100%, Illumination refunds 70%", anchor: "paladin" },
       { label: "Priest", text: "Penance base healing +100%, Power Infusion also on yourself", anchor: "priest" },
       { label: "Shaman", text: "Riptide every 8 seconds, faster Healing Wave and Chain Heal", anchor: "shaman" },
       { label: "Warrior", text: "Mortal Strike at 150% weapon damage, Enrage up to 25%", anchor: "warrior" },
     ],
     it: [
-      { label: "Quando", text: "15 dicembre in America, 16 dicembre in Europa, non ancora attive", anchor: "quando" },
+      { label: "Quando", text: "attive: 15 dicembre in America, 16 dicembre in Europa", anchor: "quando" },
       { label: "Paladino", text: "cure di base di Holy Shock +100%, Illumination rende il 70%", anchor: "paladino" },
       { label: "Sacerdote", text: "cure di base di Penance +100%, Power Infusion anche su di sé", anchor: "sacerdote" },
       { label: "Sciamano", text: "Riptide ogni 8 secondi, Healing Wave e Chain Heal più veloci", anchor: "sciamano" },
       { label: "Guerriero", text: "Mortal Strike al 150% dei danni dell'arma, Enrage fino al 25%", anchor: "guerriero" },
     ],
     es: [
-      { label: "Cuándo", text: "15 de diciembre en América, 16 de diciembre en Europa, aún no activos", anchor: "cuando" },
+      { label: "Cuándo", text: "activos: 15 de diciembre en América, 16 de diciembre en Europa", anchor: "cuando" },
       { label: "Paladín", text: "sanación base de Holy Shock +100%, Illumination devuelve el 70%", anchor: "paladin" },
       { label: "Sacerdote", text: "sanación base de Penance +100%, Power Infusion también sobre ti", anchor: "sacerdote" },
       { label: "Chamán", text: "Riptide cada 8 segundos, Healing Wave y Chain Heal más rápidos", anchor: "chaman" },
@@ -76,13 +77,13 @@ const item: NewsItem = {
 
 ## When the changes arrive {#when}
 
-**Update of 13 December 2026.** Blizzard plans them with the weekly maintenance: **15 December in the Americas and 16 December in Europe**, as the title of the [European post](${POST_EU}) says. It gives no exact time. Until it confirms them in the hotfix notes, the figures below are announced, not live.
+**Update of 16 December 2026.** The changes are live: Blizzard confirmed them in the [hotfix notes of 15 December](/en/news/${LIVE_SLUG}). In Europe they were planned for the maintenance of **16 December**, as the title of the [European post](${POST_EU}) says. The figures match the announcement, with one addition: Spearing Strike has a 15-second cooldown instead of 20.
 
 The reason differs between the two parts. According to Blizzard, Paladin, Priest and Shaman **have fallen behind as healers in group content at maximum level**. The Warrior needs help **above all in PvP**, where several abilities do less than they should.
 
 ## Paladin: Holy Shock heals for double {#paladin}
 
-| Spell or talent | Now | From 15 December |
+| Spell or talent | Before | From 15 December |
 | --- | --- | --- |
 | **Holy Shock** | – | base healing +100%, before spell power |
 | **Oath of Light**, bonus to Holy Shock at level 60 | 345 | 600 |
@@ -103,7 +104,7 @@ Lower ranks of Power Word: Shield already absorb more since the [hotfixes of 11 
 
 ## Shaman: Riptide every 8 seconds {#shaman}
 
-| Spell or talent | Now | From 15 December |
+| Spell or talent | Before | From 15 December |
 | --- | --- | --- |
 | **Riptide**, cooldown | 12 seconds | 8 seconds |
 | **Riptide**, spell power per tick | 10% | 20% |
@@ -120,20 +121,20 @@ Riptide also heals once as soon as it is applied. **Purification** gains a secon
 - **Enrage** (Fury): when you take a damaging attack you have a 30% chance of 2/4/6/8/10% more Physical damage; when you take a critical strike the bonus is certain and rises to **5/10/15/20/25%**. It lasts 12 seconds. The weaker version replaces the stronger one only when less than 3 seconds are left.
 - **Iron Will** (Protection): the same 15% shorter Fear and Stun effects now cost **3 points instead of 5**.
 
-## What to do before 15 December {#before}
+## What to check in your build {#before}
 
-Our reading: there is no hurry to change build, because the figures can still be corrected before the maintenance. Warriors who take Iron Will will have two points to move, and Holy Paladins can expect to rely more on Holy Shock. The previous round is in our article on the [class tuning of 4 and 7 December](/en/news/${DEC4_SLUG}); for classes and races, see the [class guide](/en/guides/wow-forever-races-classes).`,
+Our reading: Warriors with Iron Will have two points to move, and Holy Paladins will probably rely more on Holy Shock. The previous round is in our article on the [class tuning of 4 and 7 December](/en/news/${DEC4_SLUG}); for classes and races, see the [class guide](/en/guides/wow-forever-races-classes).`,
     `Kaivax ha pubblicato [la lista del 15 dicembre](${POST}) sul forum ufficiale il 12 dicembre alle 6:55 italiane, poco più di due giorni dopo l'apertura delle incursioni. Le parti sono due: le cure di tre classi e [il Guerriero](${POST_WARRIOR}). I nomi di abilità e talenti restano in inglese, come nel gioco.
 
 ## Quando arrivano le modifiche {#quando}
 
-**Aggiornamento del 13 dicembre 2026.** Blizzard le prevede con la manutenzione settimanale: **il 15 dicembre in America e il 16 dicembre in Europa**, come dice il titolo del [post europeo](${POST_EU}). Non dà un orario preciso. Finché non le conferma nelle note degli hotfix, le cifre qui sotto sono annunciate e non attive.
+**Aggiornamento del 16 dicembre 2026.** Le modifiche sono attive: Blizzard le ha confermate nelle [note degli hotfix del 15 dicembre](/it/news/${LIVE_SLUG}). In Europa erano previste con la manutenzione del **16 dicembre**, come dice il titolo del [post europeo](${POST_EU}). Le cifre corrispondono all'annuncio, con un'aggiunta: Spearing Strike ha 15 secondi di ricarica invece di 20.
 
 Il motivo cambia tra le due parti. Secondo Blizzard, Paladino, Sacerdote e Sciamano **sono rimasti indietro come guaritori nei contenuti di gruppo al livello massimo**. Il Guerriero ha bisogno di una mano **soprattutto nel PvP**, dove varie abilità rendono meno del dovuto.
 
 ## Paladino: Holy Shock cura il doppio {#paladino}
 
-| Abilità o talento | Adesso | Dal 15 dicembre |
+| Abilità o talento | Prima | Dal 15 dicembre |
 | --- | --- | --- |
 | **Holy Shock** | – | cure di base +100%, prima dello spell power |
 | **Oath of Light**, bonus a Holy Shock al livello 60 | 345 | 600 |
@@ -154,7 +155,7 @@ I gradi bassi di Power Word: Shield assorbono già di più dagli [hotfix dell'11
 
 ## Sciamano: Riptide ogni 8 secondi {#sciamano}
 
-| Abilità o talento | Adesso | Dal 15 dicembre |
+| Abilità o talento | Prima | Dal 15 dicembre |
 | --- | --- | --- |
 | **Riptide**, ricarica | 12 secondi | 8 secondi |
 | **Riptide**, spell power per ogni cura | 10% | 20% |
@@ -171,20 +172,20 @@ Riptide inoltre cura una volta appena applicato. **Purification** ha un secondo 
 - **Enrage** (Fury): quando si subisce un attacco c'è il 30% di probabilità di fare il 2/4/6/8/10% di danni fisici in più; quando si subisce un colpo critico il bonus è sicuro e sale al **5/10/15/20/25%**. Dura 12 secondi. La versione debole sostituisce quella forte solo se a questa restano meno di 3 secondi.
 - **Iron Will** (Protection): la stessa riduzione del 15% della durata di paura e stordimento costa **3 punti invece di 5**.
 
-## Cosa fare prima del 15 dicembre {#prima}
+## Cosa controllare nella tua build {#prima}
 
-Lettura nostra: non c'è fretta di cambiare build, perché le cifre possono ancora essere corrette prima della manutenzione. Chi gioca un Guerriero con Iron Will avrà due punti da spostare, e il Paladino guaritore userà probabilmente di più Holy Shock. Il giro precedente è nella news sul [bilanciamento del 4 e 7 dicembre](/it/news/${DEC4_SLUG}); per classi e razze c'è la [guida alle classi](/it/guides/wow-forever-races-classes).`,
+Lettura nostra: chi gioca un Guerriero con Iron Will ha due punti da spostare, e il Paladino guaritore userà probabilmente di più Holy Shock. Il giro precedente è nella news sul [bilanciamento del 4 e 7 dicembre](/it/news/${DEC4_SLUG}); per classi e razze c'è la [guida alle classi](/it/guides/wow-forever-races-classes).`,
     `Kaivax publicó [la lista del 15 de diciembre](${POST}) en el foro oficial el 12 de diciembre a las 05:55 UTC, poco más de dos días después de abrir las bandas. Tiene dos partes: la sanación de tres clases y [el Guerrero](${POST_WARRIOR}). Los nombres de hechizos y talentos se quedan en inglés.
 
 ## Cuándo llegan los cambios {#cuando}
 
-**Actualización del 13 de diciembre de 2026.** Blizzard los prevé con el mantenimiento semanal: **el 15 de diciembre en América y el 16 de diciembre en Europa**, como dice el título del [mensaje europeo](${POST_EU}). No da una hora exacta. Hasta que los confirme en las notas de correcciones, las cifras de abajo están anunciadas, no activas.
+**Actualización del 16 de diciembre de 2026.** Los cambios están activos: Blizzard los confirmó en las [notas de correcciones del 15 de diciembre](/es/news/${LIVE_SLUG}). En Europa estaban previstos para el mantenimiento del **16 de diciembre**, como dice el título del [mensaje europeo](${POST_EU}). Las cifras coinciden con el anuncio, con un añadido: Spearing Strike tiene 15 segundos de reutilización en vez de 20.
 
 El motivo cambia entre las dos partes. Según Blizzard, Paladín, Sacerdote y Chamán **se han quedado atrás como sanadores en el contenido de grupo a nivel máximo**. El Guerrero necesita ayuda **sobre todo en JcJ**, donde varias habilidades rinden menos de lo debido.
 
 ## Paladín: Holy Shock sana el doble {#paladin}
 
-| Hechizo o talento | Ahora | Desde el 15 de diciembre |
+| Hechizo o talento | Antes | Desde el 15 de diciembre |
 | --- | --- | --- |
 | **Holy Shock** | – | sanación base +100%, antes del poder con hechizos |
 | **Oath of Light**, bonificación a Holy Shock a nivel 60 | 345 | 600 |
@@ -205,7 +206,7 @@ Los rangos bajos de Power Word: Shield ya absorben más desde las [correcciones 
 
 ## Chamán: Riptide cada 8 segundos {#chaman}
 
-| Hechizo o talento | Ahora | Desde el 15 de diciembre |
+| Hechizo o talento | Antes | Desde el 15 de diciembre |
 | --- | --- | --- |
 | **Riptide**, reutilización | 12 segundos | 8 segundos |
 | **Riptide**, poder con hechizos por tic | 10% | 20% |
@@ -222,15 +223,15 @@ Además, Riptide sana una vez nada más aplicarse. **Purification** gana un segu
 - **Enrage** (Fury): al recibir un ataque hay un 30% de probabilidad de hacer un 2/4/6/8/10% más de daño físico; al recibir un golpe crítico la bonificación es segura y sube al **5/10/15/20/25%**. Dura 12 segundos. La versión débil solo sustituye a la fuerte si a esta le quedan menos de 3 segundos.
 - **Iron Will** (Protection): la misma reducción del 15% en la duración de miedos y aturdimientos cuesta **3 puntos en vez de 5**.
 
-## Qué hacer antes del 15 de diciembre {#antes}
+## Qué revisar en tu build {#antes}
 
-Nuestra lectura: no hay prisa por cambiar de build, porque las cifras aún pueden corregirse antes del mantenimiento. Los Guerreros con Iron Will tendrán dos puntos que mover, y el Paladín sanador usará probablemente más Holy Shock. La ronda anterior está en la noticia sobre el [ajuste del 4 y 7 de diciembre](/es/news/${DEC4_SLUG}); para clases y razas tienes la [guía de clases](/es/guides/wow-forever-races-classes).`,
+Nuestra lectura: los Guerreros con Iron Will tienen dos puntos que mover, y el Paladín sanador usará probablemente más Holy Shock. La ronda anterior está en la noticia sobre el [ajuste del 4 y 7 de diciembre](/es/news/${DEC4_SLUG}); para clases y razas tienes la [guía de clases](/es/guides/wow-forever-races-classes).`,
   ),
   faq: {
     en: [
       {
-        q: "When is the next WoW Forever class tuning?",
-        a: "Blizzard plans it with the weekly maintenance: 15 December 2026 in the Americas, 16 December in Europe. It announced the figures on 12 December and will confirm in its hotfix notes when they are live.",
+        q: "Is the WoW Forever class tuning of 15 December live?",
+        a: "Yes. Blizzard confirmed it in the hotfix notes of 15 December 2026; in Europe it was planned for the maintenance of 16 December.",
       },
       {
         q: "Which healers get buffed in WoW Forever?",
@@ -243,8 +244,8 @@ Nuestra lectura: no hay prisa por cambiar de build, porque las cifras aún puede
     ],
     it: [
       {
-        q: "Quando arrivano le prossime modifiche alle classi di WoW Forever?",
-        a: "Blizzard le prevede con la manutenzione settimanale: il 15 dicembre 2026 in America e il 16 in Europa. Ha annunciato le cifre il 12 dicembre e confermerà nelle note degli hotfix quando saranno attive.",
+        q: "Le modifiche alle classi di WoW Forever del 15 dicembre sono attive?",
+        a: "Sì. Blizzard le ha confermate nelle note degli hotfix del 15 dicembre 2026; in Europa erano previste con la manutenzione del 16 dicembre.",
       },
       {
         q: "Quali guaritori vengono potenziati in WoW Forever?",
@@ -257,8 +258,8 @@ Nuestra lectura: no hay prisa por cambiar de build, porque las cifras aún puede
     ],
     es: [
       {
-        q: "¿Cuándo llegan los próximos cambios de clases de WoW Forever?",
-        a: "Blizzard los prevé con el mantenimiento semanal: el 15 de diciembre de 2026 en América y el 16 en Europa. Anunció las cifras el 12 de diciembre y confirmará en sus notas de correcciones cuándo están activas.",
+        q: "¿Están activos los cambios de clases de WoW Forever del 15 de diciembre?",
+        a: "Sí. Blizzard los confirmó en las notas de correcciones del 15 de diciembre de 2026; en Europa estaban previstos para el mantenimiento del 16 de diciembre.",
       },
       {
         q: "¿Qué sanadores mejoran en WoW Forever?",

@@ -718,6 +718,42 @@ export const media = {
       "Captura de World of Warcraft: Forever de Barrow Deeps: cristales morados que brillan junto a un sendero en una cueva oscura",
     ),
   ),
+  /** news sul PTR della patch 1.60.2: immagine ufficiale di Blizzard News 24307308 (16/12/2026) */
+  newsPtrOpen: cover(
+    "/media/news-ptr-open.webp",
+    n(
+      "World of Warcraft: Forever screenshot: a stone gateway with lit torches, opening onto a bay with palm trees",
+      "Screenshot di World of Warcraft: Forever: un portale di pietra con le torce accese, che si apre su una baia con le palme",
+      "Captura de World of Warcraft: Forever: un portal de piedra con antorchas encendidas, que se abre a una bahía con palmeras",
+    ),
+  ),
+  /** news su Umbrinoth, boss segreto di Barrow Deeps: immagine ufficiale di Blizzard News 24307308 (16/12/2026) */
+  newsUmbrinoth: cover(
+    "/media/news-umbrinoth.webp",
+    n(
+      "World of Warcraft: Forever screenshot: a carved troll stone arch on red ground, with the sea behind it, in the Darkspear Islands battleground",
+      "Screenshot di World of Warcraft: Forever: un arco troll di pietra scolpita su terra rossa, con il mare dietro, nel campo di battaglia Darkspear Islands",
+      "Captura de World of Warcraft: Forever: un arco trol de piedra tallada sobre tierra roja, con el mar detrás, en el campo de batalla Darkspear Islands",
+    ),
+  ),
+  /** news sugli hotfix del 15/12: immagine ufficiale di Blizzard News 24307308 (16/12/2026) */
+  newsHotfixesDec15: cover(
+    "/media/news-hotfixes-dec-15.webp",
+    n(
+      "World of Warcraft: Forever screenshot: a shaded grassy hill with a ruined stone tower, with a red shore and the sea in the distance",
+      "Screenshot di World of Warcraft: Forever: una collina erbosa in ombra con una torre di pietra in rovina, e in lontananza una riva rossa e il mare",
+      "Captura de World of Warcraft: Forever: una colina de hierba en sombra con una torre de piedra en ruinas, y a lo lejos una orilla roja y el mar",
+    ),
+  ),
+  /** news sulle riduzioni alle incursioni del 16/12: immagine ufficiale di Blizzard News 24307308 (16/12/2026) */
+  newsRaidNerfsDec16: cover(
+    "/media/news-raid-nerfs-dec-16.webp",
+    n(
+      "World of Warcraft: Forever screenshot: red hills with troll stone towers, and a Horde zeppelin in the sky",
+      "Screenshot di World of Warcraft: Forever: colline rosse con torri troll di pietra, e uno zeppelin dell'Orda nel cielo",
+      "Captura de World of Warcraft: Forever: colinas rojas con torres trol de piedra, y un zepelín de la Horda en el cielo",
+    ),
+  ),
   /** news sull'equipaggiamento PvP: Darkspear Islands, immagine ufficiale di Blizzard News (15/12/2026) */
   newsPvpGearBuff: cover(
     "/media/news-pvp-gear-buff.webp",

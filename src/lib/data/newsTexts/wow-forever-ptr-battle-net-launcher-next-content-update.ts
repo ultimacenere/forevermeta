@@ -11,18 +11,22 @@ const n = (en: string, it: string, es: string) => ({ en, it, es });
  */
 const WH = "https://www.wowhead.com/forever/news/wow-forever-ptr-added-to-battle-net-launcher-384019";
 
+/** Il PTR è aperto dal 15/12 (ora americana): aggiornata il 16/12, il racconto è nella news nuova. */
+const OPEN_SLUG = "wow-forever-patch-1-60-2-ptr-open-skyborne-sd-streamer-mode";
+
 const item: NewsItem = {
   slug: "wow-forever-ptr-battle-net-launcher-next-content-update",
   date: "2026-11-30",
+  updated: "2026-12-16",
   source: "site",
   topic: "news",
   image: media.newsPtrLauncher.src,
   imageAlt: media.newsPtrLauncher.alt,
   guides: ["wow-forever-zones-dungeons-raids", "wow-forever-release-date"],
   title: n(
-    "WoW Forever PTR appears in the Battle.net launcher: test servers not open yet, Wowhead reports",
-    "Il PTR di WoW Forever compare nel launcher di Battle.net: server di prova ancora chiusi, secondo Wowhead",
-    "El PTR de WoW Forever aparece en el launcher de Battle.net: servidores de pruebas aún cerrados, según Wowhead",
+    "WoW Forever PTR appeared in the Battle.net launcher on 30 November; the test servers are now open",
+    "Il PTR di WoW Forever è comparso nel launcher di Battle.net il 30 novembre: ora i server sono aperti",
+    "El PTR de WoW Forever apareció en el launcher de Battle.net el 30 de noviembre: ya está abierto",
   ),
   metaTitle: n(
     "WoW Forever PTR added to the Battle.net launcher",
@@ -30,43 +34,45 @@ const item: NewsItem = {
     "WoW Forever: el PTR aparece en el launcher de Battle.net",
   ),
   summary: n(
-    "On 30 November 2026 a WoW Forever PTR entry appeared in the Battle.net launcher, in place of the Forever Beta, according to Wowhead. The public test servers have not been updated yet, so there is nothing to play, and Blizzard has announced neither a date nor the content to be tested. The PTR (Public Test Realm) is where players try an update before it goes live: its arrival suggests that testing of the next WoW Forever update could start soon, after the raids open on 9 December.",
-    "Il 30 novembre 2026 nel launcher di Battle.net è comparsa la voce WoW Forever PTR, al posto della Forever Beta, secondo Wowhead. I server pubblici di prova non sono ancora stati aggiornati, quindi non c'è niente da giocare, e Blizzard non ha annunciato né una data né i contenuti da provare. Il PTR (Public Test Realm) è il posto in cui i giocatori provano un aggiornamento prima che arrivi sui server live: la sua comparsa fa pensare che le prove del prossimo aggiornamento di WoW Forever possano partire presto, dopo l'apertura delle incursioni del 9 dicembre.",
-    "El 30 de noviembre de 2026 apareció en el launcher de Battle.net la entrada WoW Forever PTR, en lugar de la Forever Beta, según Wowhead. Los servidores públicos de pruebas aún no se han actualizado, así que no hay nada que jugar, y Blizzard no ha anunciado ni una fecha ni el contenido que se probará. El PTR (Public Test Realm) es donde los jugadores prueban una actualización antes de que llegue a los servidores en vivo: su llegada hace pensar que las pruebas de la próxima actualización de WoW Forever podrían empezar pronto, tras la apertura de las bandas el 9 de diciembre.",
+    "On 30 November 2026 a WoW Forever PTR entry appeared in the Battle.net launcher, in place of the Forever Beta, according to Wowhead. Blizzard then opened the test servers on 15 December, US time, with patch 1.60.2. The PTR (Public Test Realm) is where players try an update before it goes live. This article tells how the entry appeared and what the developers had said about the PTR.",
+    "Il 30 novembre 2026 nel launcher di Battle.net è comparsa la voce WoW Forever PTR, al posto della Forever Beta, secondo Wowhead. Blizzard ha poi aperto i server di prova il 15 dicembre, ora americana, con la patch 1.60.2. Il PTR (Public Test Realm) è il posto in cui i giocatori provano un aggiornamento prima che arrivi sui server live. Qui raccontiamo come è comparsa la voce e cosa avevano detto gli sviluppatori sul PTR.",
+    "El 30 de noviembre de 2026 apareció en el launcher de Battle.net la entrada WoW Forever PTR, en lugar de la Forever Beta, según Wowhead. Blizzard abrió después los servidores de pruebas el 15 de diciembre, hora de América, con el parche 1.60.2. El PTR (Public Test Realm) es donde los jugadores prueban una actualización antes de que llegue a los servidores en vivo. Aquí contamos cómo apareció la entrada y qué habían dicho los desarrolladores sobre el PTR.",
   ),
   description: n(
-    "A WoW Forever PTR entry replaced the Forever Beta in the Battle.net launcher on 30 November 2026, Wowhead reports. Servers are not open and no date is set.",
-    "Dal 30 novembre 2026 nel launcher di Battle.net c'è il PTR di WoW Forever al posto della beta, secondo Wowhead. Server ancora chiusi, nessuna data.",
-    "Desde el 30 de noviembre de 2026 el launcher de Battle.net muestra el PTR de WoW Forever en lugar de la beta, según Wowhead. Aún cerrado y sin fecha.",
+    "A WoW Forever PTR entry replaced the Forever Beta in the Battle.net launcher on 30 November 2026, Wowhead reported. The servers opened on 15 December.",
+    "Dal 30 novembre 2026 nel launcher di Battle.net c'è il PTR di WoW Forever al posto della beta, secondo Wowhead. Server aperti dal 15 dicembre.",
+    "Desde el 30 de noviembre de 2026 el launcher de Battle.net muestra el PTR de WoW Forever en lugar de la beta, según Wowhead. Abierto el 15 de diciembre.",
   ),
   highlights: {
     en: [
       { label: "Launcher", text: "WoW Forever PTR listed since 30 November, Forever Beta removed", anchor: "what-changed" },
-      { label: "Servers", text: "not updated yet: nothing to test for now", anchor: "what-changed" },
+      { label: "Servers", text: "closed at the end of November, open since 15 December", anchor: "what-changed" },
       { label: "What a PTR is", text: "public test servers for an update before it goes live", anchor: "what-is-the-ptr" },
       { label: "Next update", text: "Blizzard aims for about one every four months", anchor: "next-update" },
       { label: "Raids", text: "in interviews Blizzard said the PTR will probably not test raids", anchor: "what-the-ptr-will-test" },
-      { label: "Blizzard", text: "no announcement, no date", anchor: "not-official" },
+      { label: "Blizzard", text: "no announcement at the end of November", anchor: "not-official" },
     ],
     it: [
       { label: "Launcher", text: "WoW Forever PTR in elenco dal 30 novembre, Forever Beta tolta", anchor: "cosa-e-cambiato" },
-      { label: "Server", text: "non ancora aggiornati: per ora niente da provare", anchor: "cosa-e-cambiato" },
+      { label: "Server", text: "chiusi a fine novembre, aperti dal 15 dicembre", anchor: "cosa-e-cambiato" },
       { label: "Cos'è un PTR", text: "server pubblici di prova per un aggiornamento prima che arrivi sui live", anchor: "cose-il-ptr" },
       { label: "Prossimo aggiornamento", text: "Blizzard punta a circa uno ogni quattro mesi", anchor: "prossimo-aggiornamento" },
       { label: "Incursioni", text: "nelle interviste Blizzard ha detto che il PTR probabilmente non le proverà", anchor: "cosa-provera-il-ptr" },
-      { label: "Blizzard", text: "nessun annuncio, nessuna data", anchor: "non-ufficiale" },
+      { label: "Blizzard", text: "a fine novembre nessun annuncio", anchor: "non-ufficiale" },
     ],
     es: [
       { label: "Launcher", text: "WoW Forever PTR en la lista desde el 30 de noviembre, Forever Beta retirada", anchor: "que-ha-cambiado" },
-      { label: "Servidores", text: "aún sin actualizar: por ahora no hay nada que probar", anchor: "que-ha-cambiado" },
+      { label: "Servidores", text: "cerrados a finales de noviembre, abiertos desde el 15 de diciembre", anchor: "que-ha-cambiado" },
       { label: "Qué es un PTR", text: "servidores públicos de pruebas para una actualización antes de que salga", anchor: "que-es-el-ptr" },
       { label: "Próxima actualización", text: "Blizzard apunta a una cada cuatro meses, más o menos", anchor: "proxima-actualizacion" },
       { label: "Bandas", text: "en entrevistas Blizzard dijo que el PTR probablemente no las probará", anchor: "que-probara-el-ptr" },
-      { label: "Blizzard", text: "sin anuncio y sin fecha", anchor: "no-oficial" },
+      { label: "Blizzard", text: "a finales de noviembre, sin anuncio", anchor: "no-oficial" },
     ],
   },
   body: n(
-    `A new entry showed up in the Battle.net launcher on 30 November 2026: WoW Forever PTR. Wowhead noticed it the same day. It is a small technical change, but it is the first sign of how Blizzard will test the updates of WoW Forever now that the game is live. This article separates what has been seen from what Blizzard has actually said.
+    `**Update of 16 December 2026.** The PTR is now open, with patch 1.60.2: how to join and what is in it is in our [new article](/en/news/${OPEN_SLUG}). What follows is the situation at the end of November.
+
+A new entry showed up in the Battle.net launcher on 30 November 2026: WoW Forever PTR. Wowhead noticed it the same day. It is a small technical change, but it is the first sign of how Blizzard will test the updates of WoW Forever now that the game is live. This article separates what has been seen from what Blizzard has actually said.
 
 ## What changed in the launcher {#what-changed}
 
@@ -98,7 +104,9 @@ Wowhead recalls what the developers said in the interview with the creator MrGM 
 - **A launcher entry is not a schedule.** Entries can appear well before the servers open.
 
 We will update this article when Blizzard opens the PTR or publishes test notes. For the dates already confirmed, see our guide to the [release date and schedule](/en/guides/wow-forever-release-date).`,
-    `Il 30 novembre 2026 nel launcher di Battle.net è comparsa una voce nuova: WoW Forever PTR. Wowhead se n'è accorto lo stesso giorno. È un cambio tecnico piccolo, ma è il primo segnale di come Blizzard proverà gli aggiornamenti di WoW Forever ora che il gioco è uscito. Questo articolo separa ciò che si è visto da ciò che Blizzard ha detto davvero.
+    `**Aggiornamento del 16 dicembre 2026.** Il PTR ora è aperto, con la patch 1.60.2: come entrare e cosa c'è dentro è nella [news nuova](/it/news/${OPEN_SLUG}). Quello che segue è la situazione di fine novembre.
+
+Il 30 novembre 2026 nel launcher di Battle.net è comparsa una voce nuova: WoW Forever PTR. Wowhead se n'è accorto lo stesso giorno. È un cambio tecnico piccolo, ma è il primo segnale di come Blizzard proverà gli aggiornamenti di WoW Forever ora che il gioco è uscito. Questo articolo separa ciò che si è visto da ciò che Blizzard ha detto davvero.
 
 ## Cosa è cambiato nel launcher {#cosa-e-cambiato}
 
@@ -130,7 +138,9 @@ Wowhead ricorda quello che gli sviluppatori hanno detto a novembre nell'intervis
 - **Una voce nel launcher non è un calendario.** Le voci possono comparire molto prima che i server aprano.
 
 Aggiorneremo questo articolo quando Blizzard aprirà il PTR o pubblicherà le note delle prove. Per le date già confermate c'è la nostra guida a [data di uscita e calendario](/it/guides/wow-forever-release-date).`,
-    `El 30 de noviembre de 2026 apareció una entrada nueva en el launcher de Battle.net: WoW Forever PTR. Wowhead lo vio ese mismo día. Es un cambio técnico pequeño, pero es la primera señal de cómo va a probar Blizzard las actualizaciones de WoW Forever ahora que el juego ya ha salido. Este artículo separa lo que se ha visto de lo que Blizzard ha dicho de verdad.
+    `**Actualización del 16 de diciembre de 2026.** El PTR ya está abierto, con el parche 1.60.2: cómo entrar y qué trae está en nuestra [nueva noticia](/es/news/${OPEN_SLUG}). Lo que sigue es la situación de finales de noviembre.
+
+El 30 de noviembre de 2026 apareció una entrada nueva en el launcher de Battle.net: WoW Forever PTR. Wowhead lo vio ese mismo día. Es un cambio técnico pequeño, pero es la primera señal de cómo va a probar Blizzard las actualizaciones de WoW Forever ahora que el juego ya ha salido. Este artículo separa lo que se ha visto de lo que Blizzard ha dicho de verdad.
 
 ## Qué ha cambiado en el launcher {#que-ha-cambiado}
 
@@ -167,11 +177,11 @@ Actualizaremos este artículo cuando Blizzard abra el PTR o publique las notas d
     en: [
       {
         q: "Is there a PTR for WoW Forever?",
-        a: "A WoW Forever PTR entry has been in the Battle.net launcher since 30 November 2026, according to Wowhead, but the test servers have not been updated and there is nothing to play yet. Blizzard has not announced an opening date.",
+        a: "Yes. Blizzard opened it on 15 December 2026, US time, with patch 1.60.2. The entry had been in the Battle.net launcher since 30 November, according to Wowhead.",
       },
       {
-        q: "When does the WoW Forever PTR open?",
-        a: "No date has been announced as of 1 December 2026. The PTR entry appeared in the Battle.net launcher on 30 November, which suggests testing of the next update could start soon, but Blizzard has not confirmed it.",
+        q: "When did the WoW Forever PTR open?",
+        a: "On 15 December 2026, US time (the night of 16 December in Europe). To join, change the game version to PTR (WoW: Forever) in the Battle.net app.",
       },
       {
         q: "When is the next WoW Forever content update?",
@@ -185,11 +195,11 @@ Actualizaremos este artículo cuando Blizzard abra el PTR o publique las notas d
     it: [
       {
         q: "Esiste un PTR per WoW Forever?",
-        a: "Dal 30 novembre 2026 nel launcher di Battle.net c'è la voce WoW Forever PTR, secondo Wowhead, ma i server di prova non sono stati aggiornati e per ora non c'è niente da giocare. Blizzard non ha annunciato una data di apertura.",
+        a: "Sì. Blizzard l'ha aperto il 15 dicembre 2026, ora americana, con la patch 1.60.2. La voce era nel launcher di Battle.net dal 30 novembre, secondo Wowhead.",
       },
       {
-        q: "Quando apre il PTR di WoW Forever?",
-        a: "Al 1° dicembre 2026 non è stata annunciata nessuna data. La voce PTR è comparsa nel launcher di Battle.net il 30 novembre, e fa pensare che le prove del prossimo aggiornamento possano partire presto, ma Blizzard non l'ha confermato.",
+        q: "Quando ha aperto il PTR di WoW Forever?",
+        a: "Il 15 dicembre 2026, ora americana (la notte del 16 in Italia). Per entrare si cambia la versione del gioco in PTR (WoW: Forever) nell'app Battle.net.",
       },
       {
         q: "Quando esce il prossimo aggiornamento di WoW Forever?",
@@ -203,11 +213,11 @@ Actualizaremos este artículo cuando Blizzard abra el PTR o publique las notas d
     es: [
       {
         q: "¿Hay un PTR para WoW Forever?",
-        a: "Desde el 30 de noviembre de 2026 el launcher de Battle.net muestra la entrada WoW Forever PTR, según Wowhead, pero los servidores de pruebas no se han actualizado y por ahora no hay nada que jugar. Blizzard no ha anunciado fecha de apertura.",
+        a: "Sí. Blizzard lo abrió el 15 de diciembre de 2026, hora de América, con el parche 1.60.2. La entrada estaba en el launcher de Battle.net desde el 30 de noviembre, según Wowhead.",
       },
       {
-        q: "¿Cuándo abre el PTR de WoW Forever?",
-        a: "A 1 de diciembre de 2026 no se ha anunciado ninguna fecha. La entrada del PTR apareció en el launcher de Battle.net el 30 de noviembre, lo que hace pensar que las pruebas de la próxima actualización podrían empezar pronto, pero Blizzard no lo ha confirmado.",
+        q: "¿Cuándo abrió el PTR de WoW Forever?",
+        a: "El 15 de diciembre de 2026, hora de América (la noche del 16 en España). Para entrar, cambia la versión del juego a PTR (WoW: Forever) en la aplicación de Battle.net.",
       },
       {
         q: "¿Cuándo sale la próxima actualización de WoW Forever?",
