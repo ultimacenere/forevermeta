@@ -754,6 +754,24 @@ export const media = {
       "Captura de World of Warcraft: Forever: colinas rojas con torres trol de piedra, y un zepelín de la Horda en el cielo",
     ),
   ),
+  /** news sul set di regole Hardcore dal 4/2: immagine ufficiale di Blizzard News 24307308 (17/12/2026) */
+  newsHardcoreFeb4: cover(
+    "/media/news-hardcore-february-4.webp",
+    n(
+      "World of Warcraft: Forever screenshot: cracked red earth with carved troll stone ruins, palm trees and a bay in the distance",
+      "Screenshot di World of Warcraft: Forever: terra rossa spaccata con rovine troll di pietra scolpita, palme e una baia in lontananza",
+      "Captura de World of Warcraft: Forever: tierra roja agrietada con ruinas trol de piedra tallada, palmeras y una bahía a lo lejos",
+    ),
+  ),
+  /** news sugli hotfix del 16/12: immagine ufficiale di Blizzard News 24307308 (17/12/2026) */
+  newsHotfixesDec16: cover(
+    "/media/news-hotfixes-dec-16.webp",
+    n(
+      "World of Warcraft: Forever screenshot: a grassy hill with a blue-roofed cottage and palm trees, above a harbour with sailing ships",
+      "Screenshot di World of Warcraft: Forever: una collina erbosa con una casetta dal tetto blu e delle palme, sopra un porto con velieri",
+      "Captura de World of Warcraft: Forever: una colina de hierba con una casita de tejado azul y palmeras, sobre un puerto con veleros",
+    ),
+  ),
   /** news sull'equipaggiamento PvP: Darkspear Islands, immagine ufficiale di Blizzard News (15/12/2026) */
   newsPvpGearBuff: cover(
     "/media/news-pvp-gear-buff.webp",

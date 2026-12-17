@@ -78,6 +78,8 @@ import hotfixesDec15 from "./newsTexts/hotfixes-december-15-healer-warrior-buffs
 import umbrinoth from "./newsTexts/umbrinoth-secret-ninth-boss-barrow-deeps-ice-bear-world-first";
 import ptrOpen from "./newsTexts/wow-forever-patch-1-60-2-ptr-open-skyborne-sd-streamer-mode";
 import raidNerfsDec16 from "./newsTexts/raid-nerfs-december-16-almost-every-encounter-consumables-umbrinoth";
+import hardcoreFeb4 from "./newsTexts/wow-forever-hardcore-ruleset-release-date-february-4-self-found-ptr";
+import hotfixesDec16 from "./newsTexts/hotfixes-december-16-raid-nerfs-wild-king-onyxia-in-dreams";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -335,4 +337,6 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   umbrinoth,
   ptrOpen,
   raidNerfsDec16,
+  hardcoreFeb4,
+  hotfixesDec16,
 ];

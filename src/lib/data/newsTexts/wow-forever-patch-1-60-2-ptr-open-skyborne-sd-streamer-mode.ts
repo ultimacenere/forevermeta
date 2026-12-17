@@ -9,6 +9,7 @@ const n = (en: string, it: string, es: string) => ({ en, it, es });
  * - Warcraft Tavern (Luxrah), 16/12: Skyborne in SD nella creazione del personaggio e Streamer Mode nelle opzioni;
  * - Wowhead 384253: forme da Druido in SD e nuovi totem, estratti dai file (datamining). Attribuiti.
  * Lasciati fuori: indizi su Hardcore e Self-Found (solo social), tre cavalcature (un solo sito). Nessuna nota ufficiale.
+ * Aggiornata il 17/12: prime note di sviluppo (topic US 2453136, 16/12 21:18 UTC), Hardcore aperto sul PTR.
  */
 const POST = "https://us.forums.blizzard.com/en/wow/t/the-wow-forever-patch-1602-public-test-realm/2452142";
 const WT_SD = "https://www.warcrafttavern.com/forever/news/wow-forever-patch-1-60-2-is-on-the-ptr-includes-skyborne-sd-models/";
@@ -18,10 +19,13 @@ const LAUNCHER_SLUG = "wow-forever-ptr-battle-net-launcher-next-content-update";
 const SKYBORNE_SLUG = "skyborne-visual-updates-standard-definition";
 const PODCAST_SLUG = "podcast-episode-10-new-level-60-zone-druid-shaman-talents-2027";
 const MAJOR_SLUG = "major-update-preview-2027-ion-hazzikostas-after-eclipse";
+const HARDCORE_SLUG = "wow-forever-hardcore-ruleset-release-date-february-4-self-found-ptr";
+const DEV_NOTES = "https://us.forums.blizzard.com/en/wow/t/ptr-patch-1602-development-notes/2453136";
 
 const item: NewsItem = {
   slug: "wow-forever-patch-1-60-2-ptr-open-skyborne-sd-streamer-mode",
   date: "2026-12-16",
+  updated: "2026-12-17",
   source: "blizzard",
   topic: "news",
   url: POST,
@@ -39,9 +43,9 @@ const item: NewsItem = {
     "WoW Forever 1.60.2: PTR abierto y cómo entrar",
   ),
   summary: n(
-    "Blizzard has opened the Public Test Realm (PTR) for WoW Forever patch 1.60.2, the first since the game launched. To join, pick WoW Forever in the Battle.net app, change the game version to PTR (WoW: Forever) and install the separate client. There are no official patch notes yet: Blizzard says details are coming very soon. Players have already found standard-definition models for the Skyborne and a new Streamer Mode in the options. No release date has been given.",
-    "Blizzard ha aperto il Public Test Realm (PTR) della patch 1.60.2 di WoW Forever, il primo dall'uscita del gioco. Per entrare si sceglie WoW Forever nell'app Battle.net, si cambia la versione in PTR (WoW: Forever) e si installa il client separato. Le note ufficiali non ci sono ancora: Blizzard dice che i dettagli arriveranno molto presto. Intanto i giocatori hanno trovato i modelli in definizione standard degli Skyborne e una nuova Streamer Mode nelle opzioni. Non c'è una data di uscita.",
-    "Blizzard ha abierto el Public Test Realm (PTR) del parche 1.60.2 de WoW Forever, el primero desde la salida del juego. Para entrar, elige WoW Forever en la aplicación de Battle.net, cambia la versión a PTR (WoW: Forever) e instala el cliente aparte. Aún no hay notas oficiales: Blizzard dice que los detalles llegarán muy pronto. Los jugadores ya han encontrado los modelos en definición estándar de los célicos y un nuevo Streamer Mode en las opciones. No hay fecha de salida.",
+    "Blizzard has opened the Public Test Realm (PTR) for WoW Forever patch 1.60.2, the first since the game launched. To join, pick WoW Forever in the Battle.net app, change the game version to PTR (WoW: Forever) and install the separate client. The first development notes, on 16 December, opened the Hardcore ruleset for testing; full patch notes are still missing. Players have already found standard-definition models for the Skyborne and a new Streamer Mode in the options. No release date has been given.",
+    "Blizzard ha aperto il Public Test Realm (PTR) della patch 1.60.2 di WoW Forever, il primo dall'uscita del gioco. Per entrare si sceglie WoW Forever nell'app Battle.net, si cambia la versione in PTR (WoW: Forever) e si installa il client separato. Le prime note di sviluppo, il 16 dicembre, hanno aperto al test il set di regole Hardcore; le note complete della patch mancano ancora. Intanto i giocatori hanno trovato i modelli in definizione standard degli Skyborne e una nuova Streamer Mode nelle opzioni. Non c'è una data di uscita.",
+    "Blizzard ha abierto el Public Test Realm (PTR) del parche 1.60.2 de WoW Forever, el primero desde la salida del juego. Para entrar, elige WoW Forever en la aplicación de Battle.net, cambia la versión a PTR (WoW: Forever) e instala el cliente aparte. Las primeras notas de desarrollo, el 16 de diciembre, abrieron a pruebas el conjunto Hardcore; las notas completas del parche aún faltan. Los jugadores ya han encontrado los modelos en definición estándar de los célicos y un nuevo Streamer Mode en las opciones. No hay fecha de salida.",
   ),
   description: n(
     "The WoW Forever 1.60.2 PTR is open: how to install it from Battle.net, what players found (SD Skyborne, Streamer Mode) and what is still unknown.",
@@ -53,19 +57,19 @@ const item: NewsItem = {
       { label: "How to join", text: "Battle.net, WoW Forever, version PTR (WoW: Forever)", anchor: "how-to-join" },
       { label: "Skyborne", text: "SD models in character creation", anchor: "skyborne-sd" },
       { label: "Streamer Mode", text: "hides private details in chat and names", anchor: "streamer-mode" },
-      { label: "Patch notes", text: "not published yet", anchor: "unknown" },
+      { label: "Patch notes", text: "only Hardcore so far, full notes still missing", anchor: "unknown" },
     ],
     it: [
       { label: "Come entrare", text: "Battle.net, WoW Forever, versione PTR (WoW: Forever)", anchor: "come-entrare" },
       { label: "Skyborne", text: "modelli SD nella creazione del personaggio", anchor: "skyborne-sd" },
       { label: "Streamer Mode", text: "nasconde i dati privati in chat e nei nomi", anchor: "streamer-mode" },
-      { label: "Note della patch", text: "non ancora pubblicate", anchor: "non-sappiamo" },
+      { label: "Note della patch", text: "per ora solo Hardcore, note complete ancora assenti", anchor: "non-sappiamo" },
     ],
     es: [
       { label: "Cómo entrar", text: "Battle.net, WoW Forever, versión PTR (WoW: Forever)", anchor: "como-entrar" },
       { label: "Célicos", text: "modelos SD en la creación de personaje", anchor: "celicos-sd" },
       { label: "Streamer Mode", text: "oculta datos privados en el chat y los nombres", anchor: "streamer-mode" },
-      { label: "Notas del parche", text: "aún sin publicar", anchor: "no-sabemos" },
+      { label: "Notas del parche", text: "por ahora solo Hardcore, faltan las notas completas", anchor: "no-sabemos" },
     ],
   },
   body: n(
@@ -95,7 +99,9 @@ A new group of streaming options sits under Accessibility, in the Interface sect
 - **When it goes live.** There is no date.
 - **Whether this is the big spring update.** In [podcast 10](/en/news/${PODCAST_SLUG}) the developers talked about a new outdoor zone for level 60 in the next patch, and a [major update](/en/news/${MAJOR_SLUG}) will be shown in 2027. The PTR post does not mention either.
 
-We have not tried the PTR ourselves. We will update this article when the official notes arrive.`,
+We have not tried the PTR ourselves. We will update this article when the official notes arrive.
+
+**Update of 17 December 2026.** The first [development notes](${DEV_NOTES}) came out on 16 December at 21:18 UTC, and they are about one thing: the **Hardcore ruleset is open on the PTR** for an early test. The same day Blizzard set the [Hardcore launch for 4 February 2027](/en/news/${HARDCORE_SLUG}). Full patch notes for 1.60.2 and a release date are still missing.`,
     `Kaivax, Community Manager di Blizzard, [ha annunciato l'apertura](${POST}) il 16 dicembre all'1:04 italiana, quando in America era ancora il 15. La voce PTR era [comparsa nel launcher](/it/news/${LAUNCHER_SLUG}) il 30 novembre, ma i server non erano ancora aperti.
 
 ## Come entrare nel PTR di WoW Forever {#come-entrare}
@@ -122,7 +128,9 @@ Nelle opzioni, sotto Accessibility, la sezione Interface ha un nuovo gruppo di v
 - **Quando esce.** Non c'è una data.
 - **Se è il grande aggiornamento di primavera.** Nel [podcast 10](/it/news/${PODCAST_SLUG}) gli sviluppatori hanno parlato di una nuova zona all'aperto per il livello 60 nella prossima patch, e nel 2027 verrà mostrato un [grande aggiornamento](/it/news/${MAJOR_SLUG}). Il post sul PTR non cita né l'una né l'altro.
 
-Noi non abbiamo provato il PTR. Aggiorneremo l'articolo quando usciranno le note ufficiali.`,
+Noi non abbiamo provato il PTR. Aggiorneremo l'articolo quando usciranno le note ufficiali.
+
+**Aggiornamento del 17 dicembre 2026.** Le prime [note di sviluppo](${DEV_NOTES}) sono uscite il 16 dicembre alle 22:18 italiane e parlano di una cosa sola: il **set di regole Hardcore è aperto sul PTR** per un primo test. Lo stesso giorno Blizzard ha fissato il [lancio di Hardcore al 4 febbraio 2027](/it/news/${HARDCORE_SLUG}). Mancano ancora le note complete della 1.60.2 e la data di uscita.`,
     `Kaivax, Community Manager de Blizzard, [anunció la apertura](${POST}) el 16 de diciembre a las 00:04 UTC (01:04 CET), cuando en América aún era día 15. La entrada del PTR había [aparecido en el launcher](/es/news/${LAUNCHER_SLUG}) el 30 de noviembre, pero los servidores aún no estaban abiertos.
 
 ## Cómo entrar en el PTR de WoW Forever {#como-entrar}
@@ -149,7 +157,9 @@ En las opciones, dentro de Accessibility, la sección Interface tiene un nuevo g
 - **Cuándo sale.** No hay fecha.
 - **Si es la gran actualización de primavera.** En el [pódcast 10](/es/news/${PODCAST_SLUG}) los desarrolladores hablaron de una nueva zona exterior de nivel 60 en el próximo parche, y en 2027 se mostrará una [gran actualización](/es/news/${MAJOR_SLUG}). El mensaje del PTR no menciona ninguna de las dos.
 
-Nosotros no hemos probado el PTR. Actualizaremos el artículo cuando salgan las notas oficiales.`,
+Nosotros no hemos probado el PTR. Actualizaremos el artículo cuando salgan las notas oficiales.
+
+**Actualización del 17 de diciembre de 2026.** Las primeras [notas de desarrollo](${DEV_NOTES}) salieron el 16 de diciembre a las 21:18 UTC (22:18 CET) y tratan de una sola cosa: el **conjunto Hardcore está abierto en el PTR** para una primera prueba. Ese mismo día Blizzard fijó el [lanzamiento de Hardcore el 4 de febrero de 2027](/es/news/${HARDCORE_SLUG}). Siguen faltando las notas completas de la 1.60.2 y la fecha de salida.`,
   ),
   faq: {
     en: [

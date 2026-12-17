@@ -140,6 +140,9 @@ const jobs = [
   //   news-umbrinoth.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/0OXRPKHZ7ZO61790890632998.png
   //   news-hotfixes-dec-15.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/5t/5TXEOJ5Y6HZ41790891071324.png
   //   news-raid-nerfs-dec-16.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/M6A183KOMG3C1790890631357.png
+  // 17/12/2026, dall'articolo di Blizzard News 24307308 (Darkspear Islands), stessa lavorazione:
+  //   news-hardcore-february-4.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/ACEQ0QL9U5XK1790890634533.png
+  //   news-hotfixes-dec-16.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/TRAY09FB1H781790890633163.png
   // copertina della guida al livello 60 (3/12/2026)
   [`${S}/WoW_Forever_Announce_Raid_Hyjal_086.jpg`, "cover-level-60.webp", 1600, 900, "centre"],
   // altre immagini per la home e le pagine

@@ -8,17 +8,19 @@ const n = (en: string, it: string, es: string) => ({ en, it, es });
  * - post di Kaivax "WoW: Forever Additional Raid Adjustments - December 16" (topic US 2452302, 16/12 02:13 UTC;
  *   versione EU topic 651499).
  * Annunciato, non ancora online e senza cifre. Le «18 ore circa» del post portano intorno alle 21 italiane: conto nostro.
- * Quando esce la conferma nel thread degli hotfix (2403040), aggiornare con `updated` e con le cifre.
+ * Aggiornata il 17/12: cifre uscite negli hotfix del 16/12 (post 27 del thread 2403040, 17/12 01:45 UTC), news a parte.
  */
 const POST = "https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302";
 const DEC10_SLUG = "raid-nerfs-barrow-deeps-hyjal-summit-hotfixes-december-10";
 const DEC11_SLUG = "hotfixes-december-11-flask-elixir-costs-anara-chillwind-undermine-crate";
 const DEC15_SLUG = "hotfixes-december-15-healer-warrior-buffs-live-raid-trash-health";
 const BOSS_SLUG = "umbrinoth-secret-ninth-boss-barrow-deeps-ice-bear-world-first";
+const DEC16_SLUG = "hotfixes-december-16-raid-nerfs-wild-king-onyxia-in-dreams";
 
 const item: NewsItem = {
   slug: "raid-nerfs-december-16-almost-every-encounter-consumables-umbrinoth",
   date: "2026-12-16",
+  updated: "2026-12-17",
   source: "blizzard",
   topic: "news",
   url: POST,
@@ -36,9 +38,9 @@ const item: NewsItem = {
     "Nerf de bandas WoW Forever 16/12: qué cambia",
   ),
   summary: n(
-    "Blizzard will cut the health and damage of almost every encounter in Barrow Deeps and Hyjal Summit, starting on 16 December 2026. It admits that the launch difficulty missed its own goal for WoW Forever, and that raiding cost players too much in consumables. The secret boss Umbrinoth stays as it is. The exact figures are not out yet, and the team is also discussing changes to how available consumables and materials are.",
-    "Dal 16 dicembre 2026 Blizzard abbasserà vita e danni di quasi tutti gli scontri di Barrow Deeps e Hyjal Summit. Ammette che la difficoltà del lancio ha mancato l'obiettivo che si era data per WoW Forever, e che le incursioni costavano troppo in consumabili. Il boss segreto Umbrinoth resta com'è. Le cifre precise non ci sono ancora, e il team sta valutando anche modifiche alla disponibilità di consumabili e materiali.",
-    "Desde el 16 de diciembre de 2026 Blizzard bajará la salud y el daño de casi todos los combates de Barrow Deeps y Hyjal Summit. Admite que la dificultad del lanzamiento no cumplió su propio objetivo para WoW Forever y que las bandas costaban demasiado en consumibles. El jefe secreto Umbrinoth se queda como está. Aún no hay cifras exactas, y el equipo estudia también cambios en la disponibilidad de consumibles y materiales.",
+    "Blizzard will cut the health and damage of almost every encounter in Barrow Deeps and Hyjal Summit, starting on 16 December 2026. It admits that the launch difficulty missed its own goal for WoW Forever, and that raiding cost players too much in consumables. The secret boss Umbrinoth stays as it is. The figures came with the hotfixes of 16 December (Wild King -60% health on paper, Onyxia -33%), and the team is also discussing changes to how available consumables and materials are.",
+    "Dal 16 dicembre 2026 Blizzard abbasserà vita e danni di quasi tutti gli scontri di Barrow Deeps e Hyjal Summit. Ammette che la difficoltà del lancio ha mancato l'obiettivo che si era data per WoW Forever, e che le incursioni costavano troppo in consumabili. Il boss segreto Umbrinoth resta com'è. Le cifre sono arrivate con gli hotfix del 16 dicembre (Wild King -60% di vita sulla carta, Onyxia -33%), e il team sta valutando anche modifiche alla disponibilità di consumabili e materiali.",
+    "Desde el 16 de diciembre de 2026 Blizzard bajará la salud y el daño de casi todos los combates de Barrow Deeps y Hyjal Summit. Admite que la dificultad del lanzamiento no cumplió su propio objetivo para WoW Forever y que las bandas costaban demasiado en consumibles. El jefe secreto Umbrinoth se queda como está. Las cifras llegaron con las correcciones del 16 de diciembre (Wild King -60% de salud sobre el papel, Onyxia -33%), y el equipo estudia también cambios en la disponibilidad de consumibles y materiales.",
   ),
   description: n(
     "Blizzard announces new WoW Forever raid nerfs from 16 December 2026: less health and damage in Barrow Deeps and Hyjal Summit. Umbrinoth is excluded.",
@@ -48,21 +50,21 @@ const item: NewsItem = {
   highlights: {
     en: [
       { label: "What", text: "less health and damage in almost every encounter", anchor: "what-changes" },
-      { label: "When", text: "from 16 December, figures still to come", anchor: "when" },
+      { label: "When", text: "live since 16 December, figures in the hotfixes", anchor: "when" },
       { label: "Why", text: "too hard and too expensive in consumables", anchor: "why" },
       { label: "Exception", text: "Umbrinoth stays an optional challenge", anchor: "what-changes" },
       { label: "Next", text: "consumables, and a podcast in January", anchor: "next" },
     ],
     it: [
       { label: "Cosa", text: "meno vita e danni in quasi tutti gli scontri", anchor: "cosa-cambia" },
-      { label: "Quando", text: "dal 16 dicembre, cifre ancora da pubblicare", anchor: "quando" },
+      { label: "Quando", text: "attivi dal 16 dicembre, cifre negli hotfix", anchor: "quando" },
       { label: "Perché", text: "troppo difficili e troppo care in consumabili", anchor: "perche" },
       { label: "Eccezione", text: "Umbrinoth resta una sfida facoltativa", anchor: "cosa-cambia" },
       { label: "Dopo", text: "i consumabili, e un podcast a gennaio", anchor: "dopo" },
     ],
     es: [
       { label: "Qué", text: "menos salud y daño en casi todos los combates", anchor: "que-cambia" },
-      { label: "Cuándo", text: "desde el 16 de diciembre, cifras aún por publicar", anchor: "cuando" },
+      { label: "Cuándo", text: "activos desde el 16 de diciembre, cifras en las correcciones", anchor: "cuando" },
       { label: "Por qué", text: "demasiado difíciles y caras en consumibles", anchor: "por-que" },
       { label: "Excepción", text: "Umbrinoth sigue siendo un desafío opcional", anchor: "que-cambia" },
       { label: "Después", text: "los consumibles, y un pódcast en enero", anchor: "despues" },
@@ -82,6 +84,8 @@ The goal is a difficulty closer to what World of Warcraft players expect from a 
 ## When the nerfs arrive {#when}
 
 They start on **16 December 2026**. Blizzard gives no exact time, but it addresses groups raiding "over the next 18 hours or so", which by our count leads to about 21:00 CET. As of the morning of 16 December in Europe they were **announced, not live**, and no figures had been published.
+
+**Update of 17 December 2026.** The nerfs are live: Blizzard listed them in the [hotfixes of 16 December](/en/news/${DEC16_SLUG}), boss by boss. Normal enemies lose another 15% health and 10% melee damage, Ravus and Darlissa and the Time-Lost Battalion 40% health, the Wild King 60% on paper (40% according to Wowhead's logs). Onyxia, not named in the announcement, loses 33% of her health. Umbrinoth is untouched.
 
 ## Why Blizzard is stepping in again {#why}
 
@@ -112,6 +116,8 @@ L'obiettivo è una difficoltà più vicina a quella che un giocatore di World of
 
 Si parte dal **16 dicembre 2026**. Blizzard non dà un orario, ma si rivolge a chi farà incursioni «nelle prossime 18 ore circa»: secondo il nostro conto, fin verso le 21 italiane. La mattina del 16 dicembre le modifiche erano **annunciate e non ancora attive**, e senza cifre.
 
+**Aggiornamento del 17 dicembre 2026.** I nerf sono attivi: Blizzard li ha elencati boss per boss negli [hotfix del 16 dicembre](/it/news/${DEC16_SLUG}). I nemici normali perdono un altro 15% di vita e il 10% dei danni in mischia, Ravus e Darlissa e il Time-Lost Battalion il 40% della vita, il Wild King il 60% sulla carta (il 40% secondo i log di Wowhead). Anche Onyxia, non citata nell'annuncio, perde il 33% della vita. Umbrinoth resta com'è.
+
 ## Perché Blizzard interviene di nuovo {#perche}
 
 È il terzo passo in una settimana. Il [10 dicembre](/it/news/${DEC10_SLUG}) i danni in mischia sono scesi del 25%; il [15 dicembre](/it/news/${DEC15_SLUG}) sono arrivati meno vita per i nemici normali e abilità dei boss più deboli. Secondo i dati di Blizzard non è bastato: i gruppi non riuscivano ad avanzare con regolarità senza spendere troppo in consumabili.
@@ -141,6 +147,8 @@ El objetivo es una dificultad más cercana a lo que un jugador de World of Warcr
 
 Empiezan el **16 de diciembre de 2026**. Blizzard no da una hora, pero se dirige a quienes hagan banda «en las próximas 18 horas, más o menos»: según nuestra cuenta, hasta las 21:00 CET aproximadamente. La mañana del 16 de diciembre en Europa los cambios estaban **anunciados, aún no activos**, y sin cifras.
 
+**Actualización del 17 de diciembre de 2026.** Los nerfs ya están activos: Blizzard los detalló jefe a jefe en las [correcciones del 16 de diciembre](/es/news/${DEC16_SLUG}). Los enemigos normales pierden otro 15% de salud y un 10% de daño cuerpo a cuerpo, Ravus y Darlissa y el Time-Lost Battalion un 40% de salud, el Wild King un 60% sobre el papel (un 40% según los registros de Wowhead). También Onyxia, que no salía en el anuncio, pierde un 33% de su salud. Umbrinoth sigue igual.
+
 ## Por qué Blizzard interviene otra vez {#por-que}
 
 Es el tercer paso en una semana. El [10 de diciembre](/es/news/${DEC10_SLUG}) el daño cuerpo a cuerpo bajó un 25%; el [15 de diciembre](/es/news/${DEC15_SLUG}) llegaron menos salud para los enemigos normales y habilidades de jefe más débiles. Según los datos de Blizzard no ha bastado: los grupos no avanzaban con regularidad sin gastar demasiado en consumibles.
@@ -161,7 +169,7 @@ Nuestra lectura: si tu grupo está atascado en un jefe, conviene esperar a los c
     en: [
       {
         q: "Are the WoW Forever raids getting nerfed again?",
-        a: "Yes. From 16 December 2026 Blizzard will reduce the health and damage of almost every encounter in Barrow Deeps and Hyjal Summit. The exact figures were not published with the announcement.",
+        a: "Yes. From 16 December 2026 Blizzard will reduce the health and damage of almost every encounter in Barrow Deeps and Hyjal Summit. The figures came with the hotfixes of 16 December, which also cut Onyxia's health by 33%.",
       },
       {
         q: "Why are WoW Forever raids being made easier?",
@@ -175,7 +183,7 @@ Nuestra lectura: si tu grupo está atascado en un jefe, conviene esperar a los c
     it: [
       {
         q: "Le incursioni di WoW Forever diventano più facili?",
-        a: "Sì. Dal 16 dicembre 2026 Blizzard abbassa vita e danni di quasi tutti gli scontri di Barrow Deeps e Hyjal Summit. Le cifre precise non erano nell'annuncio.",
+        a: "Sì. Dal 16 dicembre 2026 Blizzard abbassa vita e danni di quasi tutti gli scontri di Barrow Deeps e Hyjal Summit. Le cifre sono negli hotfix del 16 dicembre, che tolgono anche il 33% della vita a Onyxia.",
       },
       {
         q: "Perché Blizzard rende più facili le incursioni di WoW Forever?",
@@ -189,7 +197,7 @@ Nuestra lectura: si tu grupo está atascado en un jefe, conviene esperar a los c
     es: [
       {
         q: "¿Las bandas de WoW Forever serán más fáciles?",
-        a: "Sí. Desde el 16 de diciembre de 2026 Blizzard reduce la salud y el daño de casi todos los combates de Barrow Deeps y Hyjal Summit. El anuncio no incluía las cifras exactas.",
+        a: "Sí. Desde el 16 de diciembre de 2026 Blizzard reduce la salud y el daño de casi todos los combates de Barrow Deeps y Hyjal Summit. Las cifras están en las correcciones del 16 de diciembre, que también quitan un 33% de salud a Onyxia.",
       },
       {
         q: "¿Por qué Blizzard hace más fáciles las bandas de WoW Forever?",
