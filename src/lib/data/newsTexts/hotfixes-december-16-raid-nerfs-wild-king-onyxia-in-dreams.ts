@@ -12,6 +12,8 @@ const n = (en: string, it: string, es: string) => ({ en, it, es });
  *   (da 1.203 a 1.624 danni a colpo): non confermato da Blizzard, scritto come tale;
  * - Wowhead 384267 (16/12): Big Bauble Bag da 22 caselle, ricompensa di «The Wild King Must Die».
  * Lasciati fuori: attacco DDoS del 16/12 (Wowhead 384266, durato circa un'ora, anche su Midnight).
+ * Aggiornata il 18/12: negli hotfix del 17/12 (post 28 del thread 2403040, 18/12 01:04 UTC) Blizzard dice che il -60% del
+ * Wild King era un refuso (voluto -40%) e annulla la modifica ai Crushing Brambles di Nythus. News a parte.
  */
 const HOTFIXES = "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27";
 const ARTICLE = "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-16-2026";
@@ -21,10 +23,12 @@ const WH_BAG = "https://www.wowhead.com/forever/news/new-22-slot-bag-available-i
 const ANNOUNCE_SLUG = "raid-nerfs-december-16-almost-every-encounter-consumables-umbrinoth";
 const DEC15_SLUG = "hotfixes-december-15-healer-warrior-buffs-live-raid-trash-health";
 const BOSS_SLUG = "umbrinoth-secret-ninth-boss-barrow-deeps-ice-bear-world-first";
+const DEC17_SLUG = "hotfixes-december-17-herbalism-black-lotus-mana-potions-wild-king-40";
 
 const item: NewsItem = {
   slug: "hotfixes-december-16-raid-nerfs-wild-king-onyxia-in-dreams",
   date: "2026-12-16",
+  updated: "2026-12-18",
   source: "blizzard",
   topic: "news",
   url: HOTFIXES,
@@ -42,9 +46,9 @@ const item: NewsItem = {
     "Correcciones WoW Forever 16/12: cifras de los nerfs",
   ),
   summary: n(
-    "The raid nerfs announced for 16 December are live, and Blizzard has published the numbers. In Barrow Deeps and Hyjal Summit normal enemies lose another 15% health and 10% melee damage, and almost every boss is cut: the Wild King loses 60% of its health on paper, Ravus and Darlissa and the Time-Lost Battalion 40%. Onyxia has a third less health. The hotfixes also repair the quest In Dreams and the Fury Warrior Enrage.",
-    "I nerf alle incursioni annunciati per il 16 dicembre sono attivi e Blizzard ha pubblicato le cifre. A Barrow Deeps e Hyjal Summit i nemici normali perdono un altro 15% di vita e il 10% dei danni in mischia, e quasi tutti i boss vengono ridotti: sulla carta il Wild King perde il 60% della vita, Ravus e Darlissa e il Time-Lost Battalion il 40%. Onyxia ha un terzo di vita in meno. Gli hotfix sistemano anche la missione In Dreams e l'Enrage del Guerriero Fury.",
-    "Los nerfs a las bandas anunciados para el 16 de diciembre ya están activos y Blizzard ha publicado las cifras. En Barrow Deeps y Hyjal Summit los enemigos normales pierden otro 15% de salud y un 10% de daño cuerpo a cuerpo, y casi todos los jefes bajan: sobre el papel el Wild King pierde el 60% de su salud, Ravus y Darlissa y el Time-Lost Battalion el 40%. Onyxia tiene un tercio menos de salud. Las correcciones arreglan además la misión In Dreams y el Enrage del guerrero Furia.",
+    "The raid nerfs announced for 16 December are live, and Blizzard has published the numbers. In Barrow Deeps and Hyjal Summit normal enemies lose another 15% health and 10% melee damage, and almost every boss is cut: the Wild King, Ravus and Darlissa and the Time-Lost Battalion lose 40% of their health (the 60% first written for the Wild King was a typo, Blizzard said on 17 December). Onyxia has a third less health. The hotfixes also repair the quest In Dreams and the Fury Warrior Enrage.",
+    "I nerf alle incursioni annunciati per il 16 dicembre sono attivi e Blizzard ha pubblicato le cifre. A Barrow Deeps e Hyjal Summit i nemici normali perdono un altro 15% di vita e il 10% dei danni in mischia, e quasi tutti i boss vengono ridotti: il Wild King, Ravus e Darlissa e il Time-Lost Battalion perdono il 40% della vita (il 60% scritto prima per il Wild King era un refuso, ha detto Blizzard il 17 dicembre). Onyxia ha un terzo di vita in meno. Gli hotfix sistemano anche la missione In Dreams e l'Enrage del Guerriero Fury.",
+    "Los nerfs a las bandas anunciados para el 16 de diciembre ya están activos y Blizzard ha publicado las cifras. En Barrow Deeps y Hyjal Summit los enemigos normales pierden otro 15% de salud y un 10% de daño cuerpo a cuerpo, y casi todos los jefes bajan: el Wild King, Ravus y Darlissa y el Time-Lost Battalion pierden un 40% de salud (el 60% escrito antes para el Wild King era una errata, dijo Blizzard el 17 de diciembre). Onyxia tiene un tercio menos de salud. Las correcciones arreglan además la misión In Dreams y el Enrage del guerrero Furia.",
   ),
   description: n(
     "WoW Forever hotfixes of 16 December 2026: raid nerf numbers for Barrow Deeps, Hyjal Summit and Onyxia, the In Dreams quest and Fury Enrage fixes.",
@@ -55,21 +59,21 @@ const item: NewsItem = {
     en: [
       { label: "Trash", text: "-15% health and -10% melee damage in both raids", anchor: "trash" },
       { label: "Barrow Deeps", text: "Ravus and Darlissa -40% health, Amethrax -20%", anchor: "barrow-deeps" },
-      { label: "Hyjal Summit", text: "Wild King -60% on paper, -40% in the logs", anchor: "hyjal-summit" },
+      { label: "Hyjal Summit", text: "Wild King -40% (the 60% was a typo)", anchor: "hyjal-summit" },
       { label: "Onyxia", text: "a third less health", anchor: "onyxia" },
       { label: "Also", text: "In Dreams, Fury Enrage, raid lockout display", anchor: "other" },
     ],
     it: [
       { label: "Nemici normali", text: "-15% di vita e -10% di danni in mischia nelle due incursioni", anchor: "nemici" },
       { label: "Barrow Deeps", text: "Ravus e Darlissa -40% di vita, Amethrax -20%", anchor: "barrow-deeps" },
-      { label: "Hyjal Summit", text: "Wild King -60% sulla carta, -40% nei log", anchor: "hyjal-summit" },
+      { label: "Hyjal Summit", text: "Wild King -40% (il 60% era un refuso)", anchor: "hyjal-summit" },
       { label: "Onyxia", text: "un terzo di vita in meno", anchor: "onyxia" },
       { label: "Inoltre", text: "In Dreams, Enrage del Fury, blocco settimanale", anchor: "altro" },
     ],
     es: [
       { label: "Enemigos normales", text: "-15% de salud y -10% de daño cuerpo a cuerpo en las dos bandas", anchor: "enemigos" },
       { label: "Barrow Deeps", text: "Ravus y Darlissa -40% de salud, Amethrax -20%", anchor: "barrow-deeps" },
-      { label: "Hyjal Summit", text: "Wild King -60% sobre el papel, -40% en los registros", anchor: "hyjal-summit" },
+      { label: "Hyjal Summit", text: "Wild King -40% (el 60% era una errata)", anchor: "hyjal-summit" },
       { label: "Onyxia", text: "un tercio menos de salud", anchor: "onyxia" },
       { label: "Además", text: "In Dreams, Enrage de Furia, bloqueo semanal", anchor: "otros" },
     ],
@@ -111,6 +115,8 @@ In Barrow Deeps and Hyjal Summit all non-boss enemies lose **another 15% of heal
 - **The Wild King**: **-60% health** in the notes, Dreamfall -60%, -30% melee.
 
 **What the logs say.** [Wowhead compared logs](${WH_LOGS}) from before and after: the Wild King went from about 3.98 to 2.39 million health, so **-40%, not -60%**. And on Nythus the Crushing Brambles, which should have lost 10% damage, now hit about **35% harder** (from 1,203 to 1,624 per tick): kill the Brambles fast and keep a health potion ready. Blizzard has not commented yet; these are Wowhead's readings, not official figures.
+
+**Update of 18 December 2026.** In the [hotfixes of 17 December](/en/news/${DEC17_SLUG}) Blizzard confirmed both readings: the Wild King's "-60%" was a **typo** and the intended cut is **40%**, while the Crushing Brambles change "did not work as intended" and has been **removed entirely**, so they hit as they did before 16 December.
 
 ## Onyxia {#onyxia}
 
@@ -162,6 +168,8 @@ A Barrow Deeps e Hyjal Summit tutti i nemici che non sono boss perdono **un altr
 
 **Cosa dicono i log.** [Wowhead ha confrontato i log](${WH_LOGS}) di prima e di dopo: il Wild King è passato da circa 3,98 a 2,39 milioni di vita, quindi **-40% e non -60%**. E su Nythus i Crushing Brambles, che dovevano perdere il 10% dei danni, ora colpiscono circa il **35% più forte** (da 1.203 a 1.624 a colpo): i Brambles vanno abbattuti subito e serve una pozione di cura a portata di mano. Blizzard non ha ancora commentato: sono letture di Wowhead, non cifre ufficiali.
 
+**Aggiornamento del 18 dicembre 2026.** Negli [hotfix del 17 dicembre](/it/news/${DEC17_SLUG}) Blizzard ha confermato tutte e due le letture: il "-60%" del Wild King era un **refuso** e il taglio voluto è del **40%**, mentre la modifica ai Crushing Brambles "non ha funzionato come previsto" ed è stata **tolta del tutto**, quindi colpiscono come prima del 16 dicembre.
+
 ## Onyxia {#onyxia}
 
 A **Onyxia's Lair** Onyxia perde il **33% della vita**, gli Onyxian Lair Guards e gli Onyxian Whelps il 30%. Lo scontro è spiegato nella nostra [guida a Onyxia](/it/guides/wow-forever-onyxia-lair-guide).
@@ -212,6 +220,8 @@ En Barrow Deeps y Hyjal Summit todos los enemigos que no son jefes pierden **otr
 
 **Lo que dicen los registros.** [Wowhead comparó los registros](${WH_LOGS}) de antes y de después: el Wild King pasó de unos 3,98 a 2,39 millones de salud, así que **-40% y no -60%**. Y en Nythus los Crushing Brambles, que debían perder un 10% de daño, ahora golpean un **35% más fuerte** (de 1.203 a 1.624 por golpe): hay que acabar rápido con los Brambles y tener a mano una poción de salud. Blizzard aún no ha comentado nada: son lecturas de Wowhead, no cifras oficiales.
 
+**Actualización del 18 de diciembre de 2026.** En las [correcciones del 17 de diciembre](/es/news/${DEC17_SLUG}) Blizzard confirmó las dos lecturas: el "-60%" del Wild King era una **errata** y el recorte buscado es del **40%**, mientras que el cambio a los Crushing Brambles "no funcionó como se esperaba" y se ha **retirado por completo**, así que golpean como antes del 16 de diciembre.
+
 ## Onyxia {#onyxia}
 
 En **Onyxia's Lair** Onyxia pierde un **33% de su salud**, y los Onyxian Lair Guards y los Onyxian Whelps un 30%. El combate se explica en nuestra [guía de Onyxia](/es/guides/wow-forever-onyxia-lair-guide).
@@ -230,7 +240,7 @@ Las tácticas al día con estos cambios están en nuestras guías de [Barrow Dee
     en: [
       {
         q: "How much was the Wild King nerfed in WoW Forever?",
-        a: "Blizzard's notes of 16 December 2026 say -60% health, Dreamfall -60% and -30% melee. Wowhead's logs show the health actually went from about 3.98 to 2.39 million, a 40% cut.",
+        a: "40% health, plus Dreamfall -60% and -30% melee. The notes of 16 December 2026 said -60%, but on 17 December Blizzard called it a typo; Wowhead's logs had already measured about 3.98 to 2.39 million.",
       },
       {
         q: "Are the 16 December raid nerfs live in WoW Forever?",
@@ -244,7 +254,7 @@ Las tácticas al día con estos cambios están en nuestras guías de [Barrow Dee
     it: [
       {
         q: "Di quanto è stato indebolito il Wild King in WoW Forever?",
-        a: "Le note di Blizzard del 16 dicembre 2026 dicono -60% di vita, Dreamfall -60% e -30% in mischia. Secondo i log di Wowhead la vita è passata da circa 3,98 a 2,39 milioni, cioè il 40% in meno.",
+        a: "Del 40% della vita, più Dreamfall -60% e -30% in mischia. Le note del 16 dicembre 2026 dicevano -60%, ma il 17 dicembre Blizzard l'ha chiamato un refuso; i log di Wowhead avevano già misurato circa da 3,98 a 2,39 milioni.",
       },
       {
         q: "I nerf alle incursioni del 16 dicembre sono attivi in WoW Forever?",
@@ -258,7 +268,7 @@ Las tácticas al día con estos cambios están en nuestras guías de [Barrow Dee
     es: [
       {
         q: "¿Cuánto se ha debilitado al Wild King en WoW Forever?",
-        a: "Las notas de Blizzard del 16 de diciembre de 2026 dicen -60% de salud, Dreamfall -60% y -30% cuerpo a cuerpo. Según los registros de Wowhead, la salud pasó de unos 3,98 a 2,39 millones, un 40% menos.",
+        a: "Un 40% de salud, más Dreamfall -60% y -30% cuerpo a cuerpo. Las notas del 16 de diciembre de 2026 decían -60%, pero el 17 de diciembre Blizzard lo llamó una errata; los registros de Wowhead ya habían medido de unos 3,98 a 2,39 millones.",
       },
       {
         q: "¿Están activos en WoW Forever los nerfs a las bandas del 16 de diciembre?",

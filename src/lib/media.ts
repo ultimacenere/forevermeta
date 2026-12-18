@@ -772,6 +772,24 @@ export const media = {
       "Captura de World of Warcraft: Forever: una colina de hierba con una casita de tejado azul y palmeras, sobre un puerto con veleros",
     ),
   ),
+  /** news sugli hotfix del 17/12: immagine ufficiale di Blizzard News 24307308 (18/12/2026) */
+  newsHotfixesDec17: cover(
+    "/media/news-hotfixes-dec-17.webp",
+    n(
+      "World of Warcraft: Forever screenshot: red rock hills with palm trees and baobabs above a lagoon, a harbour with tall ships on the right",
+      "Screenshot di World of Warcraft: Forever: colline di roccia rossa con palme e baobab sopra una laguna, a destra un porto con grandi velieri",
+      "Captura de World of Warcraft: Forever: colinas de roca roja con palmeras y baobabs sobre una laguna, a la derecha un puerto con grandes veleros",
+    ),
+  ),
+  /** news sul video di professioni e accampamenti: ritaglio stretto di Camping_Players_063 del pacco, mai usato per una news (18/12/2026) */
+  newsProfessionsCampfireVideo: cover(
+    "/media/news-professions-campfire-video.webp",
+    n(
+      "World of Warcraft: Forever screenshot: three adventurers around a campfire ringed with stones, in front of a large tent under the trees",
+      "Screenshot di World of Warcraft: Forever: tre avventurieri attorno a un fuoco cerchiato di pietre, davanti a una grande tenda sotto gli alberi",
+      "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
+    ),
+  ),
   /** news sull'equipaggiamento PvP: Darkspear Islands, immagine ufficiale di Blizzard News (15/12/2026) */
   newsPvpGearBuff: cover(
     "/media/news-pvp-gear-buff.webp",

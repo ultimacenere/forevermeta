@@ -80,6 +80,8 @@ import ptrOpen from "./newsTexts/wow-forever-patch-1-60-2-ptr-open-skyborne-sd-s
 import raidNerfsDec16 from "./newsTexts/raid-nerfs-december-16-almost-every-encounter-consumables-umbrinoth";
 import hardcoreFeb4 from "./newsTexts/wow-forever-hardcore-ruleset-release-date-february-4-self-found-ptr";
 import hotfixesDec16 from "./newsTexts/hotfixes-december-16-raid-nerfs-wild-king-onyxia-in-dreams";
+import hotfixesDec17 from "./newsTexts/hotfixes-december-17-herbalism-black-lotus-mana-potions-wild-king-40";
+import professionsCampfireVideo from "./newsTexts/professions-campfire-video-camp-objects-blueprints";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -339,4 +341,6 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   raidNerfsDec16,
   hardcoreFeb4,
   hotfixesDec16,
+  hotfixesDec17,
+  professionsCampfireVideo,
 ];
