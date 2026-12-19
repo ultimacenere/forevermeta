@@ -82,6 +82,7 @@ import hardcoreFeb4 from "./newsTexts/wow-forever-hardcore-ruleset-release-date-
 import hotfixesDec16 from "./newsTexts/hotfixes-december-16-raid-nerfs-wild-king-onyxia-in-dreams";
 import hotfixesDec17 from "./newsTexts/hotfixes-december-17-herbalism-black-lotus-mana-potions-wild-king-40";
 import professionsCampfireVideo from "./newsTexts/professions-campfire-video-camp-objects-blueprints";
+import hotfixesDec18 from "./newsTexts/hotfixes-december-18-camping-buffs-iron-will-riding-letter-fewer-changes";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -343,4 +344,5 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   hotfixesDec16,
   hotfixesDec17,
   professionsCampfireVideo,
+  hotfixesDec18,
 ];

@@ -790,6 +790,15 @@ export const media = {
       "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
     ),
   ),
+  /** news degli hotfix del 18/12 e della lettera del team: immagine ufficiale dell'articolo Blizzard News 24315820, ultima mai usata (19/12/2026) */
+  newsHotfixesDec18: cover(
+    "/media/news-hotfixes-dec-18.webp",
+    n(
+      "World of Warcraft: Forever screenshot: red desert with cacti and rock spires at sunset, with the gamepad controls shown in the middle of the screen",
+      "Screenshot di World of Warcraft: Forever: deserto rosso con cactus e guglie di roccia al tramonto, con i comandi del gamepad al centro dello schermo",
+      "Captura de World of Warcraft: Forever: desierto rojo con cactus y agujas de roca al atardecer, con los controles del mando en el centro de la pantalla",
+    ),
+  ),
   /** news sull'equipaggiamento PvP: Darkspear Islands, immagine ufficiale di Blizzard News (15/12/2026) */
   newsPvpGearBuff: cover(
     "/media/news-pvp-gear-buff.webp",
