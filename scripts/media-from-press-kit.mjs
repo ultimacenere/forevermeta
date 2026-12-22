@@ -147,6 +147,11 @@ const jobs = [
   //   news-hotfixes-dec-17.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/ZNN3LKFSRROX1790890633927.png
   // 19/12/2026, dall'articolo di Blizzard News 24315820, immagine intera 1200x675 portata a 1600x900, webp qualità 78:
   //   news-hotfixes-dec-18.webp <- https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/g6/G6IJWY72MKB61793736388095.png
+  // 22/12/2026, copertine ufficiali mai usate finite: ritagli stretti di immagini usate solo per guide o testate, mai per una news
+  // buff ai Maghi: la figura in veste rossa col bastone nell'illustrazione dell'Orda (l'intera è la copertina della guida ai set di regole)
+  [`${K}/WoW_Forever_Announce_Key_Art_-_Horde.jpg`, "news-mage-tuning-dec-22.webp", 1600, 900, { left: 1830, top: 2070, width: 2800, height: 1575 }],
+  // niente WoW Token né boost: il viandante con l'orso nella pianura (Still_1 intero è la copertina della guida alla data di uscita)
+  [`${C}/WoW_Forever_Cinematic_Still_1.jpeg`, "news-no-wow-token-boost.webp", 1600, 900, { left: 100, top: 450, width: 1920, height: 1080 }],
   // 18/12/2026, ritaglio stretto del fuoco e della tenda (l'immagine intera è la copertina della guida agli accampamenti)
   [`${S}/WoW_Forever_SCENIC_Announce_Camping_Players_063.jpg`, "news-professions-campfire-video.webp", 1600, 900, { left: 0, top: 400, width: 2400, height: 1350 }],
   // copertina della guida al livello 60 (3/12/2026)

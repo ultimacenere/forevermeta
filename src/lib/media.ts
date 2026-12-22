@@ -790,6 +790,24 @@ export const media = {
       "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
     ),
   ),
+  /** news dei buff ai Maghi del 22/12: ritaglio dell'illustrazione dell'Orda del pacco (22/12/2026) */
+  newsMageTuningDec22: cover(
+    "/media/news-mage-tuning-dec-22.webp",
+    n(
+      "Official World of Warcraft: Forever artwork: a robed spellcaster with a crystal staff looks over a city by a lake at sunset, beside two Horde warriors",
+      "Illustrazione ufficiale di World of Warcraft: Forever: un incantatore in veste rossa con un bastone di cristallo guarda una città sul lago al tramonto, accanto a due guerrieri dell'Orda",
+      "Ilustración oficial de World of Warcraft: Forever: un lanzador de hechizos con túnica roja y bastón de cristal mira una ciudad junto al lago al atardecer, junto a dos guerreros de la Horda",
+    ),
+  ),
+  /** news su WoW Token e boost: ritaglio di un fotogramma del filmato di lancio (22/12/2026) */
+  newsNoWowTokenBoost: cover(
+    "/media/news-no-wow-token-boost.webp",
+    n(
+      "World of Warcraft: Forever cinematic still: a traveller in a fur cloak walks with a bear towards a river across green plains and misty mountains",
+      "Fotogramma del filmato di World of Warcraft: Forever: un viandante col mantello di pelliccia cammina con un orso verso un fiume, tra pianure verdi e montagne nella nebbia",
+      "Fotograma del vídeo de World of Warcraft: Forever: un viajero con capa de piel camina con un oso hacia un río, entre llanuras verdes y montañas con niebla",
+    ),
+  ),
   /** news degli hotfix del 18/12 e della lettera del team: immagine ufficiale dell'articolo Blizzard News 24315820, ultima mai usata (19/12/2026) */
   newsHotfixesDec18: cover(
     "/media/news-hotfixes-dec-18.webp",

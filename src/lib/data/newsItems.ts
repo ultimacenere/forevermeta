@@ -83,6 +83,8 @@ import hotfixesDec16 from "./newsTexts/hotfixes-december-16-raid-nerfs-wild-king
 import hotfixesDec17 from "./newsTexts/hotfixes-december-17-herbalism-black-lotus-mana-potions-wild-king-40";
 import professionsCampfireVideo from "./newsTexts/professions-campfire-video-camp-objects-blueprints";
 import hotfixesDec18 from "./newsTexts/hotfixes-december-18-camping-buffs-iron-will-riding-letter-fewer-changes";
+import mageTuningDec22 from "./newsTexts/mage-tuning-december-22-fireball-pyroblast-arcane-damage-buffs";
+import noWowTokenBoost from "./newsTexts/no-wow-token-or-boost-in-wow-forever-blizzard-confirms";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -345,4 +347,6 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   hotfixesDec17,
   professionsCampfireVideo,
   hotfixesDec18,
+  mageTuningDec22,
+  noWowTokenBoost,
 ];
