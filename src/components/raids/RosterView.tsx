@@ -152,7 +152,7 @@ export function RosterView({ locale, labels: L, spaceId, spaceRole, characters, 
                       <td data-label={R.score} className="font-semibold tabular-nums">
                         {c.items.length ? c.score : "–"}
                       </td>
-                      <td data-label={R.updated}>{day.format(new Date(c.seenAt))}</td>
+                      <td data-label={R.updated}>{c.items.length ? day.format(new Date(c.seenAt)) : "–"}</td>
                     </tr>
                     {open === c.id ? (
                       <tr className="rd-gear-row">
