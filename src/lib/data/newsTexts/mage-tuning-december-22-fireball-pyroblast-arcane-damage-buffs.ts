@@ -21,6 +21,7 @@ const LETTER_SLUG = "hotfixes-december-18-camping-buffs-iron-will-riding-letter-
 const item: NewsItem = {
   slug: "mage-tuning-december-22-fireball-pyroblast-arcane-damage-buffs",
   date: "2026-12-21",
+  updated: "2026-12-23",
   source: "blizzard",
   topic: "news",
   url: POST,
@@ -77,6 +78,8 @@ const item: NewsItem = {
 
 The changes arrive **with the weekly maintenance of each region**: Tuesday **22 December** on the American realms and Wednesday **23 December** on the European ones, as the title of the [European post](${POST_EU}) says. Until the maintenance is over, Mages still deal the old damage.
 
+**Update of 23 December 2026.** The new values are in the game data of 22 December, as read by [ForeverChanges](https://foreverchanges.pro/patch-notes): at the highest rank Fireball hits for 480 to 612 (was 425 to 541). The same day also brought [unannounced changes to consumables and enchants](/en/news/dragonbreath-chili-oils-nerf-arcanum-of-rapidity-dire-maul-sap-december-22).
+
 ## All the numbers {#numbers}
 
 | Spell | School | Change |
@@ -107,6 +110,8 @@ These two changes are not in an official note: the hotfix thread has not been up
 
 Le modifiche arrivano **con la manutenzione settimanale di ogni regione**: martedì **22 dicembre** sui reami americani e mercoledì **23 dicembre** su quelli europei, come dice il titolo del [post europeo](${POST_EU}). Fino alla fine della manutenzione i Maghi fanno ancora i danni di prima.
 
+**Aggiornamento del 23 dicembre 2026.** I nuovi valori sono nei dati di gioco del 22 dicembre, letti da [ForeverChanges](https://foreverchanges.pro/patch-notes): al rango più alto Fireball colpisce per 480-612 (prima 425-541). Lo stesso giorno sono arrivate anche [modifiche non annunciate a consumabili e incantamenti](/it/news/dragonbreath-chili-oils-nerf-arcanum-of-rapidity-dire-maul-sap-december-22).
+
 ## Tutte le cifre {#cifre}
 
 | Incantesimo | Scuola | Modifica |
@@ -136,6 +141,8 @@ Queste due modifiche non sono in una nota ufficiale: il thread degli hotfix non 
 ## Cuándo llegan las mejoras {#cuando}
 
 Los cambios llegan **con el mantenimiento semanal de cada región**: el martes **22 de diciembre** en los reinos americanos y el miércoles **23 de diciembre** en los europeos, como dice el título del [mensaje europeo](${POST_EU}). Hasta que termine el mantenimiento, los Magos siguen haciendo el daño de antes.
+
+**Actualización del 23 de diciembre de 2026.** Los nuevos valores están en los datos del juego del 22 de diciembre, leídos por [ForeverChanges](https://foreverchanges.pro/patch-notes): en el rango más alto Fireball golpea por 480-612 (antes 425-541). El mismo día llegaron también [cambios sin anunciar en consumibles y encantamientos](/es/news/dragonbreath-chili-oils-nerf-arcanum-of-rapidity-dire-maul-sap-december-22).
 
 ## Todas las cifras {#cifras}
 

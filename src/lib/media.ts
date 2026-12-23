@@ -790,6 +790,15 @@ export const media = {
       "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
     ),
   ),
+  /** news degli hotfix del 22/12 (consumabili, Arcanum of Rapidity): ritaglio dell'illustrazione dell'Alleanza del pacco (23/12/2026) */
+  newsHotfixesDec22: cover(
+    "/media/news-hotfixes-dec-22.webp",
+    n(
+      "Official World of Warcraft: Forever artwork: a warrior with sword and shield, an elf with a staff, an armoured dwarf and a small purple-haired spellcaster on a rocky ledge",
+      "Illustrazione ufficiale di World of Warcraft: Forever: una guerriera con spada e scudo, un'elfa col bastone, un nano in armatura e una piccola incantatrice dai capelli viola su uno sperone di roccia",
+      "Ilustración oficial de World of Warcraft: Forever: una guerrera con espada y escudo, una elfa con bastón, un enano con armadura y una pequeña hechicera de pelo morado sobre un saliente rocoso",
+    ),
+  ),
   /** news dei buff ai Maghi del 22/12: ritaglio dell'illustrazione dell'Orda del pacco (22/12/2026) */
   newsMageTuningDec22: cover(
     "/media/news-mage-tuning-dec-22.webp",
