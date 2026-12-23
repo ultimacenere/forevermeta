@@ -6860,3 +6860,219 @@ begin
 exception when others then
   raise notice 'Storage interface-shots non configurato da SQL (%): creare bucket e policy dalla dashboard, vedi docs/interfacce.md.', sqlerrm;
 end $$;
+
+-- =====================================================================================================
+-- ===== 23/12/2026: SPAZIO GILDA =====
+-- =====================================================================================================
+-- Lo Spazio Gilda (pre-alpha): roster dai dati dell'addon, raid della settimana e composizioni, visibili solo a chi è
+-- nello spazio. Ruoli: officer (tutto), leader (aggiorna il roster e modifica SOLO i raid assegnati a lui), member
+-- (guarda). Chi crea lo spazio è officer e resta tale. Si entra con il link d'invito. Il gear score non si salva: lo
+-- calcola il sito dagli oggetti (src/lib/community/gearScore.ts).
+-- Le scritture delicate (creare lo spazio, entrare, rinnovare l'invito) passano da funzioni security definer; il resto
+-- lo decidono RLS, le grant per colonna e il trigger sui raid.
+create table if not exists public.guild_spaces (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(name) between 2 and 24),
+  region text not null check (region in ('eu','us','kr','tw')),
+  owner uuid not null references public.profiles(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create index if not exists guild_spaces_owner_idx on public.guild_spaces (owner);
+
+create table if not exists public.guild_space_members (
+  space_id uuid not null references public.guild_spaces(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  role text not null default 'member' check (role in ('officer','leader','member')),
+  created_at timestamptz not null default now(),
+  primary key (space_id, user_id)
+);
+create index if not exists guild_space_members_user_idx on public.guild_space_members (user_id);
+
+-- il link d'invito sta a parte: lo leggono solo gli officer
+create table if not exists public.guild_space_invites (
+  space_id uuid primary key references public.guild_spaces(id) on delete cascade,
+  token text unique not null default replace(gen_random_uuid()::text, '-', '')
+);
+
+create table if not exists public.guild_characters (
+  id uuid primary key default gen_random_uuid(),
+  space_id uuid not null references public.guild_spaces(id) on delete cascade,
+  name text not null check (char_length(name) between 2 and 48),
+  name_key text not null check (char_length(name_key) between 2 and 60),
+  class text not null check (class in ('druid','hunter','mage','paladin','priest','rogue','shaman','warlock','warrior')),
+  level smallint not null check (level between 1 and 60),
+  spec smallint not null default 0 check (spec between 0 and 3),
+  role text check (role in ('tank','healer','dps')),
+  items jsonb not null default '[]'::jsonb check (jsonb_typeof(items) = 'array' and octet_length(items::text) <= 4000),
+  seen_at timestamptz not null,
+  created_at timestamptz not null default now(),
+  unique (space_id, name_key)
+);
+
+create table if not exists public.guild_raids (
+  id uuid primary key default gen_random_uuid(),
+  space_id uuid not null references public.guild_spaces(id) on delete cascade,
+  instance text not null check (instance in ('barrow-deeps','hyjal-summit','onyxias-lair')),
+  starts_at timestamptz not null,
+  leader_id uuid references public.profiles(id) on delete set null,
+  note text not null default '' check (char_length(note) <= 80),
+  -- [{"c": "<id personaggio>", "g": 1}]: gruppo 1-8, 0 = panchina; al massimo 40 posti più 20 di panchina
+  slots jsonb not null default '[]'::jsonb check (jsonb_typeof(slots) = 'array' and octet_length(slots::text) <= 8000),
+  -- cresce quando cambiano i posti: il sito salva una composizione solo se è ancora quella che ha letto
+  version integer not null default 1,
+  created_at timestamptz not null default now()
+);
+create index if not exists guild_raids_space_idx on public.guild_raids (space_id, starts_at);
+
+-- Il ruolo di chi chiama nello spazio (null se non c'è). Security definer: le policy dei membri non si richiamano da sole.
+create or replace function public.guild_space_role(p_space uuid)
+returns text language sql stable security definer set search_path = public, pg_temp as $$
+  select m.role from public.guild_space_members m where m.space_id = p_space and m.user_id = auth.uid();
+$$;
+create or replace function public.guild_space_owner(p_space uuid)
+returns uuid language sql stable security definer set search_path = public, pg_temp as $$
+  select s.owner from public.guild_spaces s where s.id = p_space and public.guild_space_role(p_space) is not null;
+$$;
+
+create or replace function public.create_guild_space(p_name text, p_region text)
+returns uuid language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_id uuid;
+begin
+  if auth.uid() is null then raise exception 'not logged in' using errcode = '42501'; end if;
+  perform pg_advisory_xact_lock(hashtextextended('guild_space:' || auth.uid()::text, 0));
+  if (select count(*) from public.guild_spaces where owner = auth.uid()) >= 3 then
+    raise exception 'guild space limit' using errcode = '23514';
+  end if;
+  insert into public.guild_spaces (name, region, owner) values (p_name, p_region, auth.uid()) returning id into v_id;
+  insert into public.guild_space_members (space_id, user_id, role) values (v_id, auth.uid(), 'officer');
+  insert into public.guild_space_invites (space_id) values (v_id);
+  return v_id;
+end $$;
+
+-- Entra con il link: chi c'è già tiene il suo ruolo. Null = link non valido.
+create or replace function public.join_guild_space(p_token text)
+returns uuid language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_id uuid;
+begin
+  if auth.uid() is null then raise exception 'not logged in' using errcode = '42501'; end if;
+  select space_id into v_id from public.guild_space_invites where token = p_token;
+  if v_id is null then return null; end if;
+  if (select count(*) from public.guild_space_members where space_id = v_id) >= 1000 then
+    raise exception 'guild space limit' using errcode = '23514';
+  end if;
+  insert into public.guild_space_members (space_id, user_id) values (v_id, auth.uid()) on conflict do nothing;
+  return v_id;
+end $$;
+
+create or replace function public.reset_guild_invite(p_space uuid)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if public.guild_space_role(p_space) is distinct from 'officer' then raise exception 'forbidden' using errcode = '42501'; end if;
+  update public.guild_space_invites set token = replace(gen_random_uuid()::text, '-', '') where space_id = p_space;
+end $$;
+
+-- Importa i personaggi di un codice: aggiunge i nuovi e aggiorna gli altri solo se il dato è più recente. Il ruolo
+-- scelto a mano non si tocca mai; l'albero ignoto (0) non cancella quello che c'è, né un elenco vuoto gli oggetti.
+-- Security invoker: chi può scrivere lo decide RLS. Restituisce quanti personaggi sono cambiati.
+create or replace function public.import_guild_characters(p_space uuid, p_rows jsonb)
+returns integer language plpgsql set search_path = public, pg_temp as $$
+declare v_n integer;
+begin
+  if coalesce(public.guild_space_role(p_space), '') not in ('officer','leader') then raise exception 'forbidden' using errcode = '42501'; end if;
+  if jsonb_typeof(p_rows) is distinct from 'array' or jsonb_array_length(p_rows) > 1500 then raise exception 'rows' using errcode = '23514'; end if;
+  insert into public.guild_characters as t (space_id, name, name_key, class, level, spec, items, seen_at)
+  select distinct on (r.name_key) p_space, r.name, r.name_key, r.class, r.level, coalesce(r.spec, 0), coalesce(r.items, '[]'::jsonb), least(r.seen_at, now())
+  from jsonb_to_recordset(p_rows) as r(name text, name_key text, class text, level smallint, spec smallint, items jsonb, seen_at timestamptz)
+  order by r.name_key, r.seen_at desc
+  on conflict (space_id, name_key) do update set
+    name = excluded.name, class = excluded.class, level = excluded.level,
+    spec = case when excluded.spec = 0 then t.spec else excluded.spec end,
+    items = case when excluded.items = '[]'::jsonb then t.items else excluded.items end,
+    seen_at = excluded.seen_at
+  where excluded.seen_at > t.seen_at;
+  get diagnostics v_n = row_count;
+  if (select count(*) from public.guild_characters where space_id = p_space) > 3000 then raise exception 'guild space limit' using errcode = '23514'; end if;
+  return v_n;
+end $$;
+
+-- Un raid leader non cambia incursione né raid leader; il raid leader deve essere officer o leader dello spazio.
+create or replace function public.guard_guild_raid()
+returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if tg_op = 'UPDATE' then
+    new.version := old.version + (case when new.slots is distinct from old.slots then 1 else 0 end);
+    if (new.leader_id is distinct from old.leader_id or new.instance is distinct from old.instance)
+       and auth.uid() is not null and public.guild_space_role(old.space_id) is distinct from 'officer'
+       -- la cancellazione di un account azzera leader_id: non è una scelta di chi scrive
+       and exists (select 1 from public.profiles p where p.id = old.leader_id) then
+      raise exception 'forbidden' using errcode = '42501';
+    end if;
+  elsif (select count(*) from public.guild_raids where space_id = new.space_id) >= 500 then
+    raise exception 'guild space limit' using errcode = '23514';
+  end if;
+  if new.leader_id is not null and (tg_op = 'INSERT' or new.leader_id is distinct from old.leader_id) and not exists (
+    select 1 from public.guild_space_members m where m.space_id = new.space_id and m.user_id = new.leader_id and m.role in ('officer','leader')
+  ) then raise exception 'raid leader' using errcode = '23514'; end if;
+  return new;
+end $$;
+drop trigger if exists guild_raids_guard on public.guild_raids;
+create trigger guild_raids_guard before insert or update on public.guild_raids
+  for each row execute function public.guard_guild_raid();
+
+alter table public.guild_spaces enable row level security;
+alter table public.guild_space_members enable row level security;
+alter table public.guild_space_invites enable row level security;
+alter table public.guild_characters enable row level security;
+alter table public.guild_raids enable row level security;
+
+drop policy if exists "members read space" on public.guild_spaces;
+create policy "members read space" on public.guild_spaces for select to authenticated using (public.guild_space_role(id) is not null);
+drop policy if exists "owner deletes space" on public.guild_spaces;
+create policy "owner deletes space" on public.guild_spaces for delete to authenticated using (owner = auth.uid());
+
+drop policy if exists "members read members" on public.guild_space_members;
+create policy "members read members" on public.guild_space_members for select to authenticated using (public.guild_space_role(space_id) is not null);
+drop policy if exists "officers change roles" on public.guild_space_members;
+create policy "officers change roles" on public.guild_space_members for update to authenticated
+  using (public.guild_space_role(space_id) = 'officer' and user_id <> public.guild_space_owner(space_id))
+  with check (public.guild_space_role(space_id) = 'officer');
+drop policy if exists "officers remove members" on public.guild_space_members;
+create policy "officers remove members" on public.guild_space_members for delete to authenticated
+  using ((public.guild_space_role(space_id) = 'officer' or user_id = auth.uid()) and user_id <> public.guild_space_owner(space_id));
+
+drop policy if exists "officers read invite" on public.guild_space_invites;
+create policy "officers read invite" on public.guild_space_invites for select to authenticated using (public.guild_space_role(space_id) = 'officer');
+
+drop policy if exists "members read characters" on public.guild_characters;
+create policy "members read characters" on public.guild_characters for select to authenticated using (public.guild_space_role(space_id) is not null);
+drop policy if exists "leaders add characters" on public.guild_characters;
+create policy "leaders add characters" on public.guild_characters for insert to authenticated with check (public.guild_space_role(space_id) in ('officer','leader'));
+drop policy if exists "leaders update characters" on public.guild_characters;
+create policy "leaders update characters" on public.guild_characters for update to authenticated
+  using (public.guild_space_role(space_id) in ('officer','leader')) with check (public.guild_space_role(space_id) in ('officer','leader'));
+drop policy if exists "officers remove characters" on public.guild_characters;
+create policy "officers remove characters" on public.guild_characters for delete to authenticated using (public.guild_space_role(space_id) = 'officer');
+
+drop policy if exists "members read raids" on public.guild_raids;
+create policy "members read raids" on public.guild_raids for select to authenticated using (public.guild_space_role(space_id) is not null);
+drop policy if exists "officers add raids" on public.guild_raids;
+create policy "officers add raids" on public.guild_raids for insert to authenticated with check (public.guild_space_role(space_id) = 'officer');
+drop policy if exists "officers and raid leader update raids" on public.guild_raids;
+create policy "officers and raid leader update raids" on public.guild_raids for update to authenticated
+  using (public.guild_space_role(space_id) = 'officer' or (public.guild_space_role(space_id) = 'leader' and leader_id = auth.uid()))
+  with check (public.guild_space_role(space_id) = 'officer' or (public.guild_space_role(space_id) = 'leader' and leader_id = auth.uid()));
+drop policy if exists "officers remove raids" on public.guild_raids;
+create policy "officers remove raids" on public.guild_raids for delete to authenticated using (public.guild_space_role(space_id) = 'officer');
+
+-- Supabase dà tutto a tutti sulle tabelle nuove: si toglie e si ridà solo quello che serve, per colonna negli update
+revoke all on public.guild_spaces, public.guild_space_members, public.guild_space_invites, public.guild_characters, public.guild_raids from anon, authenticated;
+grant select, delete on public.guild_spaces, public.guild_space_members, public.guild_characters, public.guild_raids to authenticated;
+grant select on public.guild_space_invites to authenticated;
+grant update (role) on public.guild_space_members to authenticated;
+grant insert (space_id, name, name_key, class, level, spec, items, seen_at) on public.guild_characters to authenticated;
+grant update (name, class, level, spec, role, items, seen_at) on public.guild_characters to authenticated;
+grant insert (space_id, instance, starts_at, leader_id, note) on public.guild_raids to authenticated;
+grant update (instance, starts_at, leader_id, note, slots) on public.guild_raids to authenticated;
+
+revoke all on function public.guild_space_role(uuid), public.guild_space_owner(uuid), public.create_guild_space(text, text), public.join_guild_space(text), public.reset_guild_invite(uuid), public.import_guild_characters(uuid, jsonb), public.guard_guild_raid() from public, anon;
+grant execute on function public.guild_space_role(uuid), public.guild_space_owner(uuid), public.create_guild_space(text, text), public.join_guild_space(text), public.reset_guild_invite(uuid), public.import_guild_characters(uuid, jsonb) to authenticated;

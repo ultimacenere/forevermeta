@@ -6,6 +6,7 @@ import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { GuildList, type GuildListItem } from "@/components/guilds/GuildList";
 import { listPublishedGuilds } from "@/lib/community/guildQueries";
 import { guildLabels } from "@/lib/guildLabels";
+import { raidLabels } from "@/lib/raidLabels";
 
 export const revalidate = 300;
 
@@ -50,9 +51,12 @@ export default async function GuildsPage({ params }: { params: LocaleParams }) {
       <p className="kicker text-mint">{d.nav.guilds}</p>
       <h1 className="t-page mt-2">{g.title}</h1>
       <p className="mt-4 max-w-3xl text-chalk-muted">{g.intro}</p>
-      <div className="mt-5">
+      <div className="mt-5 flex flex-wrap gap-3">
         <Link href={href(locale, "/guilds/publish")} className="btn btn-primary" prefetch={false}>
           {L.list.publish}
+        </Link>
+        <Link href={href(locale, "/guilds/space")} className="btn btn-ghost" prefetch={false}>
+          {raidLabels[locale].title}
         </Link>
       </div>
       <div className="mt-8">

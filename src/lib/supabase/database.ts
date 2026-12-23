@@ -75,6 +75,12 @@ export type GuildRow = {
   updated_at: string;
 };
 
+/** Spazio Gilda (23/12/2026): blocco "SPAZIO GILDA" di supabase/schema.sql. */
+type GuildSpaceRow = { id: string; name: string; region: string; owner: string; created_at: string };
+type GuildSpaceMemberRow = { space_id: string; user_id: string; role: string; created_at: string };
+type GuildCharacterRow = { id: string; space_id: string; name: string; name_key: string; class: string; level: number; spec: number; role: string | null; items: unknown; seen_at: string; created_at: string };
+type GuildRaidRow = { id: string; space_id: string; instance: string; starts_at: string; leader_id: string | null; note: string; slots: unknown; version: number; created_at: string };
+
 type GuildReportRow = {
   id: number;
   guild_id: string;
@@ -156,6 +162,16 @@ export type Database = {
         Update: Partial<GuildReportRow>;
         Relationships: [];
       };
+      guild_spaces: { Row: GuildSpaceRow; Insert: never; Update: never; Relationships: [] };
+      guild_space_members: { Row: GuildSpaceMemberRow; Insert: never; Update: Pick<GuildSpaceMemberRow, "role">; Relationships: [] };
+      guild_space_invites: { Row: { space_id: string; token: string }; Insert: never; Update: never; Relationships: [] };
+      guild_characters: { Row: GuildCharacterRow; Insert: never; Update: Partial<Pick<GuildCharacterRow, "role" | "spec">>; Relationships: [] };
+      guild_raids: {
+        Row: GuildRaidRow;
+        Insert: Pick<GuildRaidRow, "space_id" | "instance" | "starts_at"> & Partial<Pick<GuildRaidRow, "leader_id" | "note">>;
+        Update: Partial<Pick<GuildRaidRow, "starts_at" | "leader_id" | "note" | "slots">>;
+        Relationships: [];
+      };
       community_interfaces: {
         Row: InterfaceRow;
         Insert: Partial<InterfaceRow> & Pick<InterfaceRow, "slug" | "owner" | "name" | "layout" | "shots" | "description">;
@@ -185,7 +201,12 @@ export type Database = {
         Relationships: [];
       };
     };
-    Functions: Record<string, never>;
+    Functions: {
+      create_guild_space: { Args: { p_name: string; p_region: string }; Returns: string };
+      join_guild_space: { Args: { p_token: string }; Returns: string | null };
+      reset_guild_invite: { Args: { p_space: string }; Returns: undefined };
+      import_guild_characters: { Args: { p_space: string; p_rows: unknown }; Returns: number };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
