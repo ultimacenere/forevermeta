@@ -4,6 +4,7 @@ import { inflateRawSync, inflateSync } from "node:zlib";
 import { currentUser } from "@/lib/supabase/server";
 import { GUILD_REGIONS, GUILD_ROLES, cleanLine, pickMany } from "./guilds";
 import { CODE_MAX_BYTES, CODE_MAX_CHARS, characterKey, decodeRoster, type CodeError, type GearItem } from "./raidCode";
+import { DEBRIEF_MAX, decodeDebrief, type Debrief } from "./raidDebrief";
 import { RAID_NOTE_MAX, SPACE_NAME, SPACE_ROLES, cleanSlots, isInstance, isUuid, raidTablesMissing, type Slot } from "./raids";
 
 /**
@@ -162,7 +163,7 @@ export async function createRaid(space: string, input: RaidInput): Promise<RaidR
   return { ok: true, id: data.id };
 }
 
-/** Giorno, ora, nota e raid leader (l'incursione non si cambia: i posti sono diversi). */
+/** Giorno, ora, nome e raid leader (l'incursione non si cambia: i posti sono diversi). */
 export async function updateRaid(id: string, input: Omit<RaidInput, "instance">): Promise<RaidResult> {
   const s = await session();
   if (s.error) return s.error;
@@ -176,6 +177,22 @@ export async function deleteRaid(id: string): Promise<RaidResult> {
   if (s.error) return s.error;
   if (!isUuid(id)) return fail("invalid");
   return touched(await s.db.from("guild_raids").delete().eq("id", id).select("id"));
+}
+
+/** Il debriefing incollato dall'addon; codice vuoto = si toglie. Sostituisce quello che c'era. */
+export async function saveDebrief(id: string, code: string | null): Promise<RaidResult> {
+  const s = await session();
+  if (s.error) return s.error;
+  if (!isUuid(id) || (code !== null && typeof code !== "string")) return fail("invalid");
+  let debrief: Debrief | null = null;
+  if (code !== null) {
+    if (code.length > CODE_MAX_CHARS * 1.2) return fail("code_tooBig");
+    const r = decodeDebrief(code, inflate);
+    if (!r.ok) return fail(`code_${r.error}`);
+    if (Buffer.byteLength(JSON.stringify(r.debrief)) > DEBRIEF_MAX.bytes) return fail("code_tooBig");
+    debrief = r.debrief;
+  }
+  return touched(await s.db.from("guild_raids").update({ debrief }).eq("id", id).select("id"));
 }
 
 /** Salva la composizione solo se nessuno l'ha cambiata dopo che la si è letta (`version`). */

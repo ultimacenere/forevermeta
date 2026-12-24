@@ -79,7 +79,7 @@ export type GuildRow = {
 type GuildSpaceRow = { id: string; name: string; region: string; owner: string; created_at: string };
 type GuildSpaceMemberRow = { space_id: string; user_id: string; role: string; created_at: string };
 type GuildCharacterRow = { id: string; space_id: string; name: string; name_key: string; class: string; level: number; spec: number; role: string | null; items: unknown; seen_at: string; created_at: string };
-type GuildRaidRow = { id: string; space_id: string; instance: string; starts_at: string; leader_id: string | null; note: string; slots: unknown; version: number; created_at: string };
+type GuildRaidRow = { id: string; space_id: string; instance: string; starts_at: string; leader_id: string | null; note: string; slots: unknown; debrief: unknown; version: number; created_at: string };
 
 type GuildReportRow = {
   id: number;
@@ -169,7 +169,7 @@ export type Database = {
       guild_raids: {
         Row: GuildRaidRow;
         Insert: Pick<GuildRaidRow, "space_id" | "instance" | "starts_at"> & Partial<Pick<GuildRaidRow, "leader_id" | "note">>;
-        Update: Partial<Pick<GuildRaidRow, "starts_at" | "leader_id" | "note" | "slots">>;
+        Update: Partial<Pick<GuildRaidRow, "starts_at" | "leader_id" | "note" | "slots" | "debrief">>;
         Relationships: [];
       };
       community_interfaces: {

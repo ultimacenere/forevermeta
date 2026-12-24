@@ -108,7 +108,7 @@ export function CompEditor({ labels: L, raid, characters, booked, raidNames, lea
     });
 
   const copy = async () => {
-    const code = encodeComp({ instance: raid.instance, size: inst.size, startsAt: raid.startsAt, leader, slots: [...slots].sort((a, b) => (a.g || 99) - (b.g || 99)).map((s) => ({ group: s.g, role: effectiveRole(byId.get(s.c)!), name: byId.get(s.c)!.name })) });
+    const code = encodeComp({ id: raid.id, name: raid.note, instance: raid.instance, size: inst.size, startsAt: raid.startsAt, leader, slots: [...slots].sort((a, b) => (a.g || 99) - (b.g || 99)).map((s) => ({ group: s.g, role: effectiveRole(byId.get(s.c)!), name: byId.get(s.c)!.name })) });
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);

@@ -23,7 +23,8 @@ registerHooks({
 const { codeChecksum, decodeRoster, encodeComp, openCode, parseItems, wrapCode } = await import("./raidCode");
 const { gearScore } = await import("./gearScore");
 const { RAID_BUFFS, brings, coverage, partyValue } = await import("./raidBuffs");
-const { autoCompose, cleanSlots, doubleBookings, moveCharacter, raidWeek } = await import("./raids");
+const { autoCompose, cleanSlots, doubleBookings, monthDays, moveCharacter, raidTitle, raidWeek } = await import("./raids");
+const { DEBRIEF_COLUMNS, cleanDebrief, decodeDebrief, parseDebriefText } = await import("./raidDebrief");
 type Character = import("./raids").Character;
 type Slot = import("./raids").Slot;
 
@@ -57,7 +58,7 @@ describe("codice", () => {
     assert.equal(err(code.slice(0, -10)), "cut");
     assert.equal(err(code.slice(0, -4) + (code.endsWith("AAAA") ? "BBBB" : "AAAA")), "damaged");
     assert.equal(err(code.replace("FMG1", "FMG2")), "version");
-    assert.equal(err(encodeComp({ instance: "barrow-deeps", size: 10, startsAt: "2026-12-23T20:00:00Z", leader: "", slots: [] })), "wrongKind");
+    assert.equal(err(encodeComp({ id: "a1-b2", name: "", instance: "barrow-deeps", size: 10, startsAt: "2026-12-23T20:00:00Z", leader: "", slots: [] })), "wrongKind");
     assert.equal(err(pack("R1|1|x|y\nrotto")), "noRows");
   });
 
@@ -85,11 +86,53 @@ describe("codice", () => {
   });
 
   test("composizione: si riapre, il testo è quello atteso", () => {
-    const code = encodeComp({ instance: "barrow-deeps", size: 10, startsAt: "2026-12-23T20:00:00Z", leader: "Élan Åström", slots: [{ group: 1, role: "tank", name: "Uno Prova" }, { group: 0, role: null, name: "Élan Åström" }] });
+    const code = encodeComp({ id: "a1-b2", name: "Barrow | Natale", instance: "barrow-deeps", size: 10, startsAt: "2026-12-23T20:00:00Z", leader: "Élan Åström", slots: [{ group: 1, role: "tank", name: "Uno Prova" }, { group: 0, role: null, name: "Élan Åström" }] });
     const o = openCode(code, "C");
     assert.ok(o.ok && o.mode === "p");
-    assert.equal(Buffer.from(o.body, "base64").toString("utf8"), "C1|barrow-deeps|10|1798056000|Élan Åström\n1|t|Uno Prova\n0|-|Élan Åström");
+    assert.equal(Buffer.from(o.body, "base64").toString("utf8"), "C2|barrow-deeps|10|1798056000|Élan Åström|a1-b2|Barrow   Natale\n1|t|Uno Prova\n0|-|Élan Åström");
   });
+});
+
+describe("debriefing", () => {
+  const TEXT = ["D1|1798056000|Hyjal Summit|Uno Prova", "=Uno Prova|mage", "=Élan Bianchi|priest", "+a|180|1798056000|", "1:180:55300:0:10:1:0:0", "2:100:0:9000:0:0:2:1", "+k|100|1798056100|Rage Winterchill", "1:100:50000:0:0:0:0:0"].join("\n");
+  const code = (t: string) => wrapCode("D", "d", deflateRawSync(Buffer.from(t)).toString("base64"));
+
+  test("dal codice alla tabella", () => {
+    const r = decodeDebrief(code(TEXT), (b) => inflateRawSync(b));
+    assert.ok(r.ok);
+    assert.deepEqual(r.debrief.people[1], { name: "Élan Bianchi", class: "priest" });
+    assert.deepEqual(r.debrief.fights.map((f) => [f.kind, f.name, f.rows.length]), [["a", "", 2], ["k", "Rage Winterchill", 1]]);
+    assert.equal(DEBRIEF_COLUMNS.hps(r.debrief.fights[0].rows[1]), 90);
+    assert.equal(DEBRIEF_COLUMNS.dps([0, 0, 5, 0, 0, 0, 0, 0]), 0);
+    assert.deepEqual(cleanDebrief(JSON.parse(JSON.stringify(r.debrief))), r.debrief);
+  });
+
+  test("codici sbagliati e dati manomessi", () => {
+    const bad = (t: string) => {
+      const r = parseDebriefText(t);
+      return r.ok ? "ok" : r.error;
+    };
+    assert.equal(bad(TEXT.replace("D1|", "D2|")), "version");
+    assert.equal(bad("D1|1|x|y"), "noRows");
+    assert.equal(bad(TEXT.replace("2:100:", "3:100:")), "damaged");
+    assert.equal(bad(TEXT.replace("2:100:", "1:100:")), "damaged");
+    assert.equal(bad(TEXT.replace("|priest", "|knight")), "damaged");
+    assert.equal(bad(TEXT.replace("+a|", "+k|")), "damaged");
+    const wrong = decodeDebrief(wrapCode("R", "p", "AAAA"), (b) => b);
+    assert.ok(!wrong.ok && wrong.error === "wrongKind");
+    for (const v of [null, 5, {}, { people: [], fights: [] }]) assert.equal(cleanDebrief(v), null);
+  });
+});
+
+test("calendario: settimane intere da lunedì, tutto il mese dentro; il nome del raid", () => {
+  for (let m = 0; m < 24; m++) {
+    const days = monthDays(2026, m);
+    assert.equal(days.length % 7, 0);
+    assert.equal(days[0].getDay(), 1);
+    assert.equal(days.filter((d) => d.getMonth() === m % 12).length, new Date(2026, m + 1, 0).getDate());
+  }
+  assert.equal(raidTitle({ note: "", instance: "hyjal-summit" }), "Hyjal Summit");
+  assert.equal(raidTitle({ note: "Gruppo A", instance: "hyjal-summit" }), "Gruppo A");
 });
 
 test("gear score: cresce con livello e qualità, l'arma a due mani vale due mani", () => {

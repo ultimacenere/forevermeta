@@ -3,6 +3,7 @@ import { currentUser } from "@/lib/supabase/server";
 import type { GuildClass, GuildRegion, GuildRole } from "./guilds";
 import { gearScore } from "./gearScore";
 import type { GearItem } from "./raidCode";
+import { cleanDebrief, type Debrief } from "./raidDebrief";
 import { cleanSlots, isInstance, isUuid, nextWeek, raidTablesMissing, raidWeek, type Character, type RaidInstance, type RaidRow, type SpaceRole } from "./raids";
 
 /**
@@ -75,9 +76,9 @@ type RawRaid = { id: string; instance: string; starts_at: string; leader_id: str
 const toRaid = (r: RawRaid): RaidRow[] =>
   isInstance(r.instance) ? [{ id: r.id, instance: r.instance as RaidInstance, startsAt: r.starts_at, leaderId: r.leader_id, note: r.note, slots: cleanSlots(r.slots, r.instance), version: r.version }] : [];
 
-/** I raid da due settimane fa in poi, in ordine di data. */
-export async function listRaids(db: Db, space: string, region: GuildRegion, now: number = Date.now()): Promise<RaidRow[]> {
-  const from = raidWeek(now, region) - 14 * 24 * 3600 * 1000;
+/** I raid da `days` giorni prima di questa settimana in poi, in ordine di data. */
+export async function listRaids(db: Db, space: string, region: GuildRegion, now: number = Date.now(), days = 14): Promise<RaidRow[]> {
+  const from = raidWeek(now, region) - days * 24 * 3600 * 1000;
   const { data, error } = await db.from("guild_raids").select(RAID_SELECT).eq("space_id", space).gte("starts_at", new Date(from).toISOString()).order("starts_at").limit(300);
   check("raid", error);
   return (data ?? []).flatMap(toRaid);
@@ -94,6 +95,14 @@ export async function getRaid(db: Db, space: string, id: string, region: GuildRe
   const others = await db.from("guild_raids").select(RAID_SELECT).eq("space_id", space).gte("starts_at", new Date(week).toISOString()).lt("starts_at", new Date(nextWeek(week)).toISOString()).order("starts_at").limit(300);
   check("settimana", others.error);
   return { raid, week: (others.data ?? []).flatMap(toRaid) };
+}
+
+/** Il debriefing di un raid. Finché la colonna non c'è (migrazione del 24/12/2026) la pagina ne fa a meno. */
+export async function getDebrief(db: Db, raid: string): Promise<{ active: boolean; debrief: Debrief | null }> {
+  const { data, error } = await db.from("guild_raids").select("debrief").eq("id", raid).maybeSingle();
+  if (error?.code === "42703") return { active: false, debrief: null };
+  check("debriefing", error);
+  return { active: true, debrief: cleanDebrief(data?.debrief) };
 }
 
 /** Il codice d'invito (solo gli officer lo ricevono). */

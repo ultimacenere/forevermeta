@@ -6923,6 +6923,9 @@ create table if not exists public.guild_raids (
   created_at timestamptz not null default now()
 );
 create index if not exists guild_raids_space_idx on public.guild_raids (space_id, starts_at);
+-- 24/12/2026: il debriefing incollato dall'addon (raidDebrief.ts); lo scrive chi può modificare il raid. Dalla stessa data
+-- `note` è il nome del raid.
+alter table public.guild_raids add column if not exists debrief jsonb check (debrief is null or (jsonb_typeof(debrief) = 'object' and octet_length(debrief::text) <= 250000));
 
 -- Il ruolo di chi chiama nello spazio (null se non c'è). Security definer: le policy dei membri non si richiamano da sole.
 create or replace function public.guild_space_role(p_space uuid)
@@ -7072,7 +7075,7 @@ grant update (role) on public.guild_space_members to authenticated;
 grant insert (space_id, name, name_key, class, level, spec, items, seen_at) on public.guild_characters to authenticated;
 grant update (name, class, level, spec, role, items, seen_at) on public.guild_characters to authenticated;
 grant insert (space_id, instance, starts_at, leader_id, note) on public.guild_raids to authenticated;
-grant update (instance, starts_at, leader_id, note, slots) on public.guild_raids to authenticated;
+grant update (instance, starts_at, leader_id, note, slots, debrief) on public.guild_raids to authenticated;
 
 revoke all on function public.guild_space_role(uuid), public.guild_space_owner(uuid), public.create_guild_space(text, text), public.join_guild_space(text), public.reset_guild_invite(uuid), public.import_guild_characters(uuid, jsonb), public.guard_guild_raid() from public, anon;
 grant execute on function public.guild_space_role(uuid), public.guild_space_owner(uuid), public.create_guild_space(text, text), public.join_guild_space(text), public.reset_guild_invite(uuid), public.import_guild_characters(uuid, jsonb) to authenticated;

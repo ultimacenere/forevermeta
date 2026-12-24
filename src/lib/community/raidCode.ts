@@ -3,7 +3,8 @@
  *
  *   FMG1.<tipo>.<modo>.<lunghezza>.<controllo>.<corpo>
  *
- * - tipo: R = roster (addon → sito), C = composizione di un raid (sito → addon);
+ * - tipo: R = roster (addon → sito), C = composizione di un raid (sito → addon), D = debriefing (addon → sito, il testo
+ *   è descritto in raidDebrief.ts);
  * - modo: d = Deflate + base64 (nel gioco C_EncodingUtil.CompressString, poi EncodeBase64), p = solo base64;
  * - lunghezza del corpo in caratteri e controllo (due somme modulo 65521, 8 cifre hex) sul corpo: un incolla tagliato a
  *   metà si riconosce e si dice, invece di importare metà gilda. È lo stesso controllo provato in gioco il 23/12/2026.
@@ -15,7 +16,7 @@
  *
  *   =<id oggetto>|<numero dell'icona, 0 = non si sa>|<nome nella lingua di chi esporta>   (dall'addon 0.2.0, in fondo)
  *
- *   C1|<incursione>|<posti>|<data unix>|<raid leader>
+ *   C2|<incursione>|<posti>|<data unix>|<raid leader>|<id del raid>|<nome del raid>
  *   <gruppo 1-8, 0 = panchina>|<ruolo t|h|d|->|<nome>
  *
  * Il ":2" in fondo a un oggetto dice arma a due mani. L'albero è quello con più punti (0 = non si sa).
@@ -62,7 +63,15 @@ export type RosterEntry = {
 export type RosterCode = { guild: string; exporter: string; exportedAt: string; entries: RosterEntry[]; skipped: number };
 export type CodeError = "empty" | "notACode" | "wrongKind" | "version" | "cut" | "damaged" | "tooBig" | "noRows";
 
-export type CompCode = { instance: string; size: number; startsAt: string; leader: string; slots: { group: number; role: GuildRole | null; name: string }[] };
+export type CompCode = {
+  id: string;
+  name: string;
+  instance: string;
+  size: number;
+  startsAt: string;
+  leader: string;
+  slots: { group: number; role: GuildRole | null; name: string }[];
+};
 
 export function codeChecksum(s: string): string {
   let a = 1;
@@ -74,12 +83,14 @@ export function codeChecksum(s: string): string {
   return b.toString(16).padStart(4, "0") + a.toString(16).padStart(4, "0");
 }
 
-export function wrapCode(kind: "R" | "C", mode: "d" | "p", body: string): string {
+export type CodeKind = "R" | "C" | "D";
+
+export function wrapCode(kind: CodeKind, mode: "d" | "p", body: string): string {
   return `FMG1.${kind}.${mode}.${body.length}.${codeChecksum(body)}.${body}`;
 }
 
 /** Apre la busta: spazi e a capo aggiunti da chat ed editor non contano. */
-export function openCode(text: string, kind: "R" | "C"): { ok: true; mode: "d" | "p"; body: string } | { ok: false; error: CodeError } {
+export function openCode(text: string, kind: CodeKind): { ok: true; mode: "d" | "p"; body: string } | { ok: false; error: CodeError } {
   const s = text.replace(/\s+/g, "");
   if (!s) return { ok: false, error: "empty" };
   if (s.length > CODE_MAX_CHARS) return { ok: false, error: "tooBig" };
@@ -175,27 +186,36 @@ export function parseRosterText(text: string, now: number = Date.now()): { ok: t
   return { ok: true, roster: { guild: cleanCharacterName(head[2] ?? "") ?? "", exporter: cleanCharacterName(head[3] ?? "") ?? "", exportedAt: seen(head[1], now), entries: [...byKey.values()], skipped } };
 }
 
-const b64ToBytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-
-/** Legge un codice roster. `inflate` decomprime (sul server zlib) e lancia se i byte non sono Deflate o sono troppi. */
-export function decodeRoster(code: string, inflate: (bytes: Uint8Array) => Uint8Array, now?: number): { ok: true; roster: RosterCode } | { ok: false; error: CodeError } {
-  const opened = openCode(code, "R");
+/** Il testo dentro un codice. `inflate` decomprime (sul server zlib) e lancia se i byte non sono Deflate o sono troppi. */
+export function codeText(code: string, kind: CodeKind, inflate: (bytes: Uint8Array) => Uint8Array): { ok: true; text: string } | { ok: false; error: CodeError } {
+  const opened = openCode(code, kind);
   if (!opened.ok) return opened;
   try {
     const bytes = b64ToBytes(opened.body);
-    return parseRosterText(new TextDecoder("utf-8", { fatal: true }).decode(opened.mode === "d" ? inflate(bytes) : bytes), now);
+    return { ok: true, text: new TextDecoder("utf-8", { fatal: true }).decode(opened.mode === "d" ? inflate(bytes) : bytes) };
   } catch {
     return { ok: false, error: "damaged" };
   }
+}
+
+const b64ToBytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+/** Legge un codice roster. */
+export function decodeRoster(code: string, inflate: (bytes: Uint8Array) => Uint8Array, now?: number): { ok: true; roster: RosterCode } | { ok: false; error: CodeError } {
+  const r = codeText(code, "R", inflate);
+  return r.ok ? parseRosterText(r.text, now) : r;
 }
 
 const unix = (iso: string) => Math.floor(Date.parse(iso) / 1000);
 const field = (s: string) => s.replace(/[|\r\n]/g, " ").trim();
 const ROLE_LETTER: Record<GuildRole, string> = { tank: "t", healer: "h", dps: "d" };
 
-/** La composizione da incollare nell'addon: non compressa (40 righe), così l'addon la legge con il solo base64. */
+/**
+ * La composizione da incollare nell'addon: non compressa (40 righe), così l'addon la legge con il solo base64. C2 dal
+ * 24/12/2026 (addon 0.4.0): id e nome del raid, così un raid spostato di giorno resta lo stesso; prima C1.
+ */
 export function encodeComp(c: CompCode): string {
-  const lines = [`C1|${field(c.instance)}|${c.size}|${unix(c.startsAt)}|${field(c.leader)}`, ...c.slots.map((s) => `${s.group}|${s.role ? ROLE_LETTER[s.role] : "-"}|${field(s.name)}`)];
+  const lines = [`C2|${field(c.instance)}|${c.size}|${unix(c.startsAt)}|${field(c.leader)}|${field(c.id)}|${field(c.name)}`, ...c.slots.map((s) => `${s.group}|${s.role ? ROLE_LETTER[s.role] : "-"}|${field(s.name)}`)];
   let bin = "";
   for (const b of new TextEncoder().encode(lines.join("\n"))) bin += String.fromCharCode(b);
   return wrapCode("C", "p", btoa(bin));

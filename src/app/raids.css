@@ -17,6 +17,18 @@
     border-bottom: 3px solid transparent;
     margin-bottom: -2px;
   }
+  @media (max-width: 479px) {
+    .rd-tabs {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    .rd-tab {
+      flex: none;
+      padding-inline: 0.65rem;
+      margin-bottom: 0;
+    }
+  }
   .rd-tab:hover {
     color: var(--color-chalk);
   }
@@ -440,5 +452,158 @@
     padding: 0.6rem 0.9rem;
     font-size: 0.9rem;
     box-shadow: var(--shadow-lift);
+  }
+
+  /* ---------- home: calendario del mese; sotto i 768 px solo i giorni con un raid ---------- */
+  .rd-cal-week,
+  .rd-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  .rd-cal-week {
+    margin: 1rem 0 0.35rem;
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--color-pale-muted);
+  }
+  .rd-cal-days li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-height: 6.5rem;
+    padding: 0.4rem;
+    border: 1px solid var(--color-felt-line);
+    border-radius: 0.5rem;
+    background: var(--color-night-2);
+  }
+  .rd-cal-days li[data-out] {
+    opacity: 0.45;
+  }
+  .rd-cal-days li[aria-current="date"] {
+    border: 2px solid var(--color-mint);
+  }
+  .rd-cal-num {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-pale);
+  }
+  .rd-cal-long {
+    display: none;
+  }
+  .rd-cal-raid {
+    display: block;
+    padding: 0.3rem 0.45rem;
+    border-left: 3px solid var(--color-mint);
+    border-radius: 0.3rem;
+    background: var(--color-night-3);
+    color: var(--color-chalk);
+    font-size: 0.8rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .rd-cal-raid:hover {
+    text-decoration: underline;
+  }
+  .rd-cal-raid span {
+    font-weight: 700;
+    color: var(--color-sky);
+  }
+  .rd-cal-raid[data-instance="hyjal-summit"] {
+    border-color: var(--color-good);
+  }
+  .rd-cal-raid[data-instance="onyxias-lair"] {
+    border-color: var(--color-crimson);
+  }
+  .rd-cal-none {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--color-pale-muted);
+  }
+  @media (max-width: 767px) {
+    .rd-cal-week,
+    .rd-cal-days li[data-empty],
+    .rd-cal-days li[data-out],
+    .rd-cal-short {
+      display: none;
+    }
+    .rd-cal-days {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 1rem;
+    }
+    .rd-cal-days li {
+      min-height: 0;
+    }
+    .rd-cal-long {
+      display: inline-block;
+    }
+    .rd-cal-long::first-letter {
+      text-transform: uppercase;
+    }
+    .rd-cal-raid {
+      padding: 0.7rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* ---------- debriefing: tabella che scorre di lato, il nome resta fermo ---------- */
+  .rd-debrief {
+    overflow-x: auto;
+  }
+  .rd-debrief table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    color: var(--color-pale);
+  }
+  .rd-debrief thead th {
+    font-size: 0.75rem;
+    color: var(--color-pale-muted);
+    border-bottom: 2px solid var(--color-felt-line);
+  }
+  .rd-debrief th,
+  .rd-debrief td {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-felt-line) 60%, transparent);
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .rd-debrief th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 8rem;
+    max-width: 45vw;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    background: var(--color-night);
+  }
+  .rd-debrief tbody th {
+    font-weight: 700;
+  }
+  .rd-debrief thead button {
+    min-height: 2rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rd-debrief thead button:hover,
+  .rd-debrief th[aria-sort] button {
+    color: var(--color-sky);
+    text-decoration: underline;
+  }
+  .rd-debrief td[data-sorted] {
+    font-weight: 700;
+    color: var(--color-chalk);
+  }
+  .rd-debrief-bar {
+    display: block;
+    height: 3px;
+    margin-top: 0.25rem;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.6;
   }
 }

@@ -212,8 +212,17 @@ export function autoCompose(input: { instance: RaidInstance; characters: readonl
 /** L'errore di PostgREST quando le tabelle dello Spazio Gilda non ci sono ancora (migrazione non applicata). */
 export function raidTablesMissing(error: { code?: string; message?: string } | null | undefined): boolean {
   if (!error) return false;
-  return error.code === "42P01" || error.code === "PGRST205" || error.code === "PGRST202";
+  return ["42P01", "42703", "PGRST202", "PGRST204", "PGRST205"].includes(error.code ?? "");
 }
 
-export const spacePath = (id: string, tab: "" | "/roster" | "/members" = "") => `/guilds/space/${id}${tab}`;
+/** I giorni da mostrare per un mese (0-11): settimane intere da lunedì a domenica, nel fuso di chi guarda. */
+export function monthDays(year: number, month: number): Date[] {
+  const lead = (new Date(year, month, 1).getDay() + 6) % 7;
+  const weeks = Math.ceil((lead + new Date(year, month + 1, 0).getDate()) / 7);
+  return Array.from({ length: weeks * 7 }, (_, i) => new Date(year, month, 1 - lead + i));
+}
+
+export const spacePath = (id: string, tab: "" | "/raids" | "/roster" | "/members" = "") => `/guilds/space/${id}${tab}`;
+/** Il nome del raid è nella colonna `note` (dal 24/12/2026: prima era una nota); senza, vale quello dell'incursione. */
+export const raidTitle = (r: Pick<RaidRow, "note" | "instance">) => r.note || RAID_INSTANCES[r.instance].name;
 export const raidPath = (space: string, raid: string) => `/guilds/space/${space}/raid/${raid}`;
