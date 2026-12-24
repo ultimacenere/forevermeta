@@ -25,7 +25,7 @@ const EN = {
   cancel: "Cancel",
   confirm: "Yes, delete",
   create: { title: "Create a guild space", name: "Guild name", region: "Region", submit: "Create space" },
-  join: { title: "Join the guild space", text: "You will see the guild's roster and raids. The officers will see your ForeverMeta name.", submit: "Join" },
+  join: { title: "Join the guild space", text: "You will see the guild's roster and raids. The officers will see your ForeverMeta name.", submit: "Join", incomplete: "This invite link is incomplete. Open the whole link again, including the part after the #." },
   roster: {
     intro: "Paste the code the addon gives you: new characters are added, the others are updated if the data is more recent. Roles you picked stay.",
     paste: "Addon code",
@@ -175,7 +175,7 @@ const IT: RaidLabels = {
   cancel: "Annulla",
   confirm: "Sì, elimina",
   create: { title: "Crea uno Spazio Gilda", name: "Nome della gilda", region: "Regione", submit: "Crea lo spazio" },
-  join: { title: "Entra nello Spazio Gilda", text: "Vedrai il roster e i raid della gilda. Gli ufficiali vedranno il tuo nome su ForeverMeta.", submit: "Entra" },
+  join: { title: "Entra nello Spazio Gilda", text: "Vedrai il roster e i raid della gilda. Gli ufficiali vedranno il tuo nome su ForeverMeta.", submit: "Entra", incomplete: "Questo link d'invito è incompleto. Riapri il link intero, compresa la parte dopo il #." },
   roster: {
     intro: "Incolla il codice che ti dà l'addon: i personaggi nuovi si aggiungono, gli altri si aggiornano se il dato è più recente. I ruoli scelti a mano restano.",
     paste: "Codice dell'addon",
@@ -325,7 +325,7 @@ const ES: RaidLabels = {
   cancel: "Cancelar",
   confirm: "Sí, eliminar",
   create: { title: "Crear un espacio de hermandad", name: "Nombre de la hermandad", region: "Región", submit: "Crear el espacio" },
-  join: { title: "Entrar en el espacio de hermandad", text: "Verás los personajes y las bandas de la hermandad. Los oficiales verán tu nombre en ForeverMeta.", submit: "Entrar" },
+  join: { title: "Entrar en el espacio de hermandad", text: "Verás los personajes y las bandas de la hermandad. Los oficiales verán tu nombre en ForeverMeta.", submit: "Entrar", incomplete: "Este enlace de invitación está incompleto. Abre de nuevo el enlace entero, incluida la parte después del #." },
   roster: {
     intro: "Pega el código que te da el addon: los personajes nuevos se añaden y los demás se actualizan si el dato es más reciente. Las funciones elegidas a mano se mantienen.",
     paste: "Código del addon",

@@ -56,6 +56,24 @@ export function SpaceCreate({ locale, labels: L, regions }: { locale: Locale; la
   );
 }
 
+const TOKEN_RE = /^[0-9a-f]{32}$/;
+const TOKEN_KEY = "fm-guild-invite";
+
+/**
+ * Il codice dell'invito: quello dopo il "#", oppure l'ultimo aperto in questo browser (il link d'accesso via email apre una scheda nuova). Il "#" si perde con il tasto
+ * "Accedi" dell'header e con il cambio di lingua (24/12/2026: un link buono risultava "non più valido" dopo l'accesso).
+ */
+function readToken(): string {
+  const hash = window.location.hash.slice(1).trim().toLowerCase();
+  try {
+    if (TOKEN_RE.test(hash)) window.localStorage.setItem(TOKEN_KEY, hash);
+    else if (!hash) return window.localStorage.getItem(TOKEN_KEY) ?? "";
+  } catch {
+    // memoria del browser bloccata: resta il codice nell'indirizzo
+  }
+  return hash;
+}
+
 const subscribe = (cb: () => void) => {
   window.addEventListener("hashchange", cb);
   return () => window.removeEventListener("hashchange", cb);
@@ -66,12 +84,12 @@ const subscribe = (cb: () => void) => {
  * con il clic, mai aprendo la pagina.
  */
 export function SpaceJoin({ locale, labels: L, loggedIn }: { locale: Locale; labels: RaidLabels; loggedIn: boolean }) {
-  const token = useSyncExternalStore(subscribe, () => window.location.hash.slice(1), () => null);
+  const token = useSyncExternalStore(subscribe, readToken, () => null);
   const [error, setError] = useState<RaidError | null>(null);
   const [pending, start] = useTransition();
   const router = useRouter();
   if (token === null) return null;
-  if (!/^[0-9a-f]{32}$/.test(token)) return <p className="alert-bad">{L.errors.badInvite}</p>;
+  if (!TOKEN_RE.test(token)) return <p className="alert-bad">{L.join.incomplete}</p>;
   if (!loggedIn) {
     return (
       <div className="card-night p-6">
