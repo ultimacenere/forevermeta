@@ -7,9 +7,8 @@ import { GUILD_CLASSES, GUILD_ROLES, type GuildClass, type GuildRole } from "@/l
 import type { Character, SpaceRole } from "@/lib/community/raids";
 import type { ClassLook } from "@/lib/community/raidLook";
 import { fillText, type RaidLabels } from "@/lib/raidLabels";
+import { GearSheet } from "./GearSheet";
 import { ConfirmButton, INPUT } from "./SpaceForms";
-
-const QUALITY = ["#9d9d9d", "#ffffff", "#1eff00", "#4a9bff", "#c77dff", "#ff8000"];
 
 /** Roster: codice dell'addon da incollare, elenco con filtri, ruolo e talenti a mano, equipaggiamento al clic. */
 export function RosterView({ locale, labels: L, spaceId, spaceRole, characters, classes, roles }: { locale: string; labels: RaidLabels; spaceId: string; spaceRole: SpaceRole; characters: Character[]; classes: Record<GuildClass, ClassLook>; roles: Record<GuildRole, string> }) {
@@ -157,22 +156,9 @@ export function RosterView({ locale, labels: L, spaceId, spaceRole, characters, 
                     {open === c.id ? (
                       <tr className="rd-gear-row">
                         <td colSpan={6}>
-                          <h3 className="text-sm font-semibold text-chalk">{fillText(R.gear, { name: c.name })}</h3>
+                          <h3 className="sr-only">{fillText(R.gear, { name: c.name })}</h3>
                           {c.items.length ? (
-                            <ul className="rd-gear">
-                              {c.items.map((i) => (
-                                <li key={i.slot}>
-                                  <span className="text-pale-muted">{R.slots[i.slot]}</span>
-                                  <a href={`https://www.wowhead.com/forever/item=${i.id}`} target="_blank" rel="noopener noreferrer nofollow" style={{ color: QUALITY[i.quality] }}>
-                                    {fillText(R.item, { id: i.id })}
-                                  </a>
-                                  <span className="tabular-nums">
-                                    ilvl {i.ilvl}
-                                    {i.enchant ? ` · ${fillText(R.enchant, { id: i.enchant })}` : ""}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
+                            <GearSheet character={c} look={classes[c.class]} labels={R} />
                           ) : (
                             <p className="mt-1 text-sm text-pale-muted">{R.noGear}</p>
                           )}

@@ -65,17 +65,119 @@
   .rd-gear-row td {
     background: var(--color-night);
   }
-  .rd-gear {
+  /* la scheda del personaggio: icone ai lati, classe al centro, armi in basso */
+  .rd-doll {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    gap: 0.25rem 1.5rem;
-    margin-top: 0.5rem;
-    font-size: 0.82rem;
+    grid-template-columns: minmax(0, 1fr) 11rem minmax(0, 1fr);
+    grid-template-areas: "left center right" "bottom bottom bottom";
+    gap: 0.75rem 1rem;
+    max-width: 56rem;
+    margin: 0.5rem auto;
   }
-  .rd-gear li {
+  .rd-doll ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .rd-doll-left {
+    grid-area: left;
+  }
+  .rd-doll-right {
+    grid-area: right;
+  }
+  .rd-doll .rd-doll-bottom {
+    grid-area: bottom;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+  }
+  .rd-doll-center {
+    grid-area: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--color-pale-muted);
+  }
+  .rd-doll-center img {
+    border: 2px solid;
+    border-radius: 0.6rem;
+    margin-bottom: 0.4rem;
+  }
+  .rd-doll-center strong {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .rd-doll-score {
+    margin-top: 0.6rem;
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--color-chalk);
+    font-variant-numeric: tabular-nums;
+  }
+  .rd-slot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+  .rd-doll-right .rd-slot {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+  .rd-slot-icon {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid var(--rd-q, var(--color-felt-line));
+    border-radius: 0.35rem;
+    background: var(--color-night-2);
+    color: var(--color-pale-muted);
+    overflow: hidden;
+  }
+  .rd-slot-icon b {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0 0.2rem;
+    border-bottom-right-radius: 0.3rem;
+    background: rgb(0 0 0 / 0.75);
+    color: var(--rd-q);
+    font-size: 0.7rem;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .rd-slot.is-empty {
+    opacity: 0.55;
+  }
+  .rd-slot-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .rd-slot-text strong {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--rd-q);
+    overflow-wrap: anywhere;
+  }
+  .rd-slot-text small {
+    font-size: 0.7rem;
+    color: var(--color-pale-muted);
+  }
+  .rd-doll .is-good {
+    color: var(--color-good);
+  }
+  .rd-doll .is-bad {
+    color: var(--color-gold-deep);
   }
   @media (max-width: 767px) {
     .rd-roster,
@@ -108,8 +210,13 @@
       color: var(--color-pale-muted);
       font-size: 0.8rem;
     }
-    .rd-gear {
-      grid-template-columns: 1fr;
+    .rd-doll {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: "center center" "left right" "bottom bottom";
+    }
+    .rd-doll .rd-doll-bottom {
+      flex-direction: column;
+      gap: 0.45rem;
     }
   }
 

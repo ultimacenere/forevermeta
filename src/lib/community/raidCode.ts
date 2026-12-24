@@ -13,6 +13,8 @@
  *   R1|<data unix>|<gilda>|<chi esporta>
  *   <nome>|<classe>|<livello>|<albero 0-3>|<data unix dei dati>|<slot:id:incantamento:ilvl:qualità[:2];…>
  *
+ *   =<id oggetto>|<numero dell'icona, 0 = non si sa>|<nome nella lingua di chi esporta>   (dall'addon 0.2.0, in fondo)
+ *
  *   C1|<incursione>|<posti>|<data unix>|<raid leader>
  *   <gruppo 1-8, 0 = panchina>|<ruolo t|h|d|->|<nome>
  *
@@ -41,6 +43,9 @@ export type GearItem = {
   /** 0 grigio, 1 bianco, 2 verde, 3 blu, 4 viola, 5 arancio */
   quality: number;
   twoHand?: boolean;
+  /** nome e numero dell'icona come li dà il client di chi ha esportato (addon 0.2.0 in poi) */
+  name?: string;
+  icon?: number;
 };
 
 export type RosterEntry = {
@@ -128,15 +133,30 @@ export function parseItems(raw: string): GearItem[] {
   return [...bySlot.values()].sort((a, b) => a.slot - b.slot);
 }
 
+/** Il nome di un oggetto: una riga di testo breve, o niente. */
+function itemName(raw: string | undefined): string | undefined {
+  const s = (raw ?? "").normalize("NFC").trim();
+  return s && s.length <= 80 && !/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/.test(s) ? s : undefined;
+}
+
 /** Il testo di un codice roster. Le righe illeggibili si contano e si saltano; di un nome doppio resta il dato più recente. */
 export function parseRosterText(text: string, now: number = Date.now()): { ok: true; roster: RosterCode } | { ok: false; error: CodeError } {
   const lines = text.split(/\r?\n/);
   const head = lines[0].split("|");
   if (head[0] !== "R1") return { ok: false, error: /^R\d+$/.test(head[0]) ? "version" : "damaged" };
   const byKey = new Map<string, RosterEntry>();
+  const dict = new Map<number, Pick<GearItem, "name" | "icon">>();
   let skipped = 0;
   for (const line of lines.slice(1)) {
     if (!line) continue;
+    if (line.startsWith("=")) {
+      const [id, icon, name] = line.slice(1).split("|");
+      const n = int(id, 1, 9_999_999);
+      const pic = int(icon, 1, 999_999_999);
+      const label = itemName(name);
+      if (n !== null) dict.set(n, { ...(label ? { name: label } : {}), ...(pic ? { icon: pic } : {}) });
+      continue;
+    }
     const f = line.split("|");
     const name = cleanCharacterName(f[0]);
     const cls = f[1];
@@ -151,6 +171,7 @@ export function parseRosterText(text: string, now: number = Date.now()): { ok: t
     if (byKey.size > CODE_MAX_ROWS) return { ok: false, error: "tooBig" };
   }
   if (!byKey.size) return { ok: false, error: "noRows" };
+  if (dict.size) for (const e of byKey.values()) e.items = e.items.map((i) => ({ ...i, ...dict.get(i.id) }));
   return { ok: true, roster: { guild: cleanCharacterName(head[2] ?? "") ?? "", exporter: cleanCharacterName(head[3] ?? "") ?? "", exportedAt: seen(head[1], now), entries: [...byKey.values()], skipped } };
 }
 

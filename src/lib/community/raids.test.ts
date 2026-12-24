@@ -70,6 +70,16 @@ describe("codice", () => {
     assert.equal(r.roster.entries[1].seenAt, new Date(NOW).toISOString());
   });
 
+  test("nomi e icone degli oggetti: righe in fondo, una per oggetto; quelle rotte non fanno danni", () => {
+    const r = decodeRoster(pack([TEXT, "=100|133640|Hooded Cowl", "=200|0|", "=x|1|Niente", "=300|5|<b>"].join("\n")), inflate, NOW);
+    assert.ok(r.ok);
+    assert.equal(r.roster.skipped, 0);
+    assert.deepEqual(r.roster.entries[0].items, [
+      { slot: 1, id: 100, enchant: 0, ilvl: 60, quality: 3, name: "Hooded Cowl", icon: 133640 },
+      { slot: 16, id: 200, enchant: 1900, ilvl: 65, quality: 4, twoHand: true },
+    ]);
+  });
+
   test("oggetti: camicia, slot inventati e id mancanti fuori", () => {
     assert.deepEqual(parseItems("4:1:0:1:1;19:5:0:1:1;1:0:0:60:3;2:7::60:3;xx").map((i) => i.slot), [2]);
   });

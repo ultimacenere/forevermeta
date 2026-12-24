@@ -3,7 +3,7 @@
 import { inflateRawSync, inflateSync } from "node:zlib";
 import { currentUser } from "@/lib/supabase/server";
 import { GUILD_REGIONS, GUILD_ROLES, cleanLine, pickMany } from "./guilds";
-import { CODE_MAX_BYTES, CODE_MAX_CHARS, characterKey, decodeRoster, type CodeError } from "./raidCode";
+import { CODE_MAX_BYTES, CODE_MAX_CHARS, characterKey, decodeRoster, type CodeError, type GearItem } from "./raidCode";
 import { RAID_NOTE_MAX, SPACE_NAME, SPACE_ROLES, cleanSlots, isInstance, isUuid, raidTablesMissing, type Slot } from "./raids";
 
 /**
@@ -101,6 +101,9 @@ function inflate(bytes: Uint8Array): Uint8Array {
   }
 }
 
+/** Il database accetta 4000 byte di oggetti per personaggio: con nomi lunghissimi si tengono gli oggetti, non i nomi. */
+const fitItems = (items: GearItem[]) => (Buffer.byteLength(JSON.stringify(items)) > 3500 ? items.map((i) => ({ ...i, name: undefined })) : items);
+
 export async function importRoster(space: string, code: string): Promise<RaidResult<{ total: number; changed: number; skipped: number; guild: string }>> {
   const s = await session();
   if (s.error) return s.error;
@@ -108,7 +111,7 @@ export async function importRoster(space: string, code: string): Promise<RaidRes
   if (code.length > CODE_MAX_CHARS * 1.2) return fail("code_tooBig");
   const r = decodeRoster(code, inflate);
   if (!r.ok) return fail(`code_${r.error}`);
-  const rows = r.roster.entries.map((e) => ({ name: e.name, name_key: characterKey(e.name), class: e.class, level: e.level, spec: e.spec, items: e.items, seen_at: e.seenAt }));
+  const rows = r.roster.entries.map((e) => ({ name: e.name, name_key: characterKey(e.name), class: e.class, level: e.level, spec: e.spec, items: fitItems(e.items), seen_at: e.seenAt }));
   const { data, error } = await s.db.rpc("import_guild_characters", { p_space: space, p_rows: rows });
   if (error) return dbError(error);
   return { ok: true, total: rows.length, changed: data, skipped: r.roster.skipped, guild: r.roster.guild };

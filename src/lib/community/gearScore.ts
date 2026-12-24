@@ -33,3 +33,9 @@ export function gearScore(items: readonly GearItem[]): number {
   for (const it of items) sum += it.ilvl * (QUALITY[it.quality] ?? 0.6) * (it.twoHand && it.slot === 16 ? 2 : (SLOT[it.slot] ?? 0));
   return Math.round(sum);
 }
+
+/** Slot che si possono sempre incantare (petto, piedi, polsi, mani, schiena, mano principale), come ENCHANTABLE nell'addon. */
+const ENCHANTABLE = new Set([5, 8, 9, 10, 15, 16]);
+export const lacksEnchant = (i: Pick<GearItem, "slot" | "enchant">) => !i.enchant && ENCHANTABLE.has(i.slot);
+
+export const averageLevel = (items: readonly GearItem[]) => (items.length ? items.reduce((n, i) => n + i.ilvl, 0) / items.length : 0);
