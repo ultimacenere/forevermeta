@@ -790,6 +790,15 @@ export const media = {
       "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
     ),
   ),
+  /** news di Winter Veil e dei regali del 25/12: immagine ufficiale di Blizzard News 24315750 (24/12/2026) */
+  newsWinterVeil: cover(
+    "/media/news-winter-veil.webp",
+    n(
+      "Official World of Warcraft: Forever image: Greatfather Winter, with a long grey beard and a red coat, sits on a wooden throne next to a decorated tree and a pile of wrapped presents, with a goblin vendor in the background",
+      "Immagine ufficiale di World of Warcraft: Forever: Greatfather Winter, con la lunga barba grigia e la giacca rossa, siede su un trono di legno accanto all'albero addobbato e a una pila di regali, con un venditore goblin sullo sfondo",
+      "Imagen oficial de World of Warcraft: Forever: Greatfather Winter, con larga barba gris y abrigo rojo, sentado en un trono de madera junto al árbol adornado y un montón de regalos, con un vendedor goblin al fondo",
+    ),
+  ),
   /** news degli hotfix del 22/12 (consumabili, Arcanum of Rapidity): ritaglio dell'illustrazione dell'Alleanza del pacco (23/12/2026) */
   newsHotfixesDec22: cover(
     "/media/news-hotfixes-dec-22.webp",

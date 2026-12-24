@@ -154,6 +154,8 @@ const jobs = [
   [`${C}/WoW_Forever_Cinematic_Still_1.jpeg`, "news-no-wow-token-boost.webp", 1600, 900, { left: 100, top: 450, width: 1920, height: 1080 }],
   // 23/12/2026, hotfix del 22/12: il gruppo di avventurieri nell'illustrazione dell'Alleanza (l'intera è la copertina della guida "Che cos'è")
   [`${K}/WoW_Forever_Announce_Key_Art_-_Alliance.jpg`, "news-hotfixes-dec-22.webp", 1600, 900, { left: 1900, top: 1230, width: 4896, height: 2754 }],
+  // 24/12/2026, dall'articolo di Blizzard News 24315750 (Winter Veil, sezione di Forever), 1200x675 portata a 1600x900, webp qualità 78:
+  //   news-winter-veil.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/tl/TL528A381ZBM1797030923739.png
   // 18/12/2026, ritaglio stretto del fuoco e della tenda (l'immagine intera è la copertina della guida agli accampamenti)
   [`${S}/WoW_Forever_SCENIC_Announce_Camping_Players_063.jpg`, "news-professions-campfire-video.webp", 1600, 900, { left: 0, top: 400, width: 2400, height: 1350 }],
   // copertina della guida al livello 60 (3/12/2026)
