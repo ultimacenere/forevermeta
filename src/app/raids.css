@@ -129,6 +129,13 @@
     flex-direction: row-reverse;
     text-align: right;
   }
+  a.rd-slot:hover strong {
+    text-decoration: underline;
+  }
+  a.rd-slot:focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 2px;
+  }
   .rd-slot-icon {
     position: relative;
     flex: none;

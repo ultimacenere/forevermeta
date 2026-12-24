@@ -158,7 +158,7 @@ export function RosterView({ locale, labels: L, spaceId, spaceRole, characters, 
                         <td colSpan={6}>
                           <h3 className="sr-only">{fillText(R.gear, { name: c.name })}</h3>
                           {c.items.length ? (
-                            <GearSheet character={c} look={classes[c.class]} labels={R} />
+                            <GearSheet locale={locale} character={c} look={classes[c.class]} labels={R} />
                           ) : (
                             <p className="mt-1 text-sm text-pale-muted">{R.noGear}</p>
                           )}

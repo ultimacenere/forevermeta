@@ -33,7 +33,7 @@ export const privacyText: Record<Locale, Block[]> = {
     {
       id: "links",
       title: "Links to other sites",
-      text: "Links to Blizzard, YouTube and other official sources open in a new tab: those sites have their own privacy policies.",
+      text: "Links to Blizzard, YouTube and other official sources open in a new tab: those sites have their own privacy policies. In the Guild Space, opening a character's gear loads Wowhead's tooltip script, which fetches the item descriptions from Wowhead: Wowhead then receives your IP address and the page address, under its own privacy policy.",
     },
   ],
   it: [
@@ -60,7 +60,7 @@ export const privacyText: Record<Locale, Block[]> = {
     {
       id: "links",
       title: "Link ad altri siti",
-      text: "I link a Blizzard, YouTube e alle altre fonti ufficiali si aprono in una nuova scheda: quei siti hanno le loro informative.",
+      text: "I link a Blizzard, YouTube e alle altre fonti ufficiali si aprono in una nuova scheda: quei siti hanno le loro informative. Nello Spazio Gilda, aprendo l'equipaggiamento di un personaggio si carica lo script di Wowhead che mostra la descrizione degli oggetti e la prende dal suo sito: Wowhead riceve così il tuo indirizzo IP e l'indirizzo della pagina, secondo la sua informativa.",
     },
   ],
   es: [
@@ -87,7 +87,7 @@ export const privacyText: Record<Locale, Block[]> = {
     {
       id: "links",
       title: "Enlaces a otros sitios",
-      text: "Los enlaces a Blizzard, YouTube y otras fuentes oficiales se abren en una pestaña nueva: esos sitios tienen sus propias políticas de privacidad.",
+      text: "Los enlaces a Blizzard, YouTube y otras fuentes oficiales se abren en una pestaña nueva: esos sitios tienen sus propias políticas de privacidad. En el Espacio de Hermandad, al abrir el equipo de un personaje se carga el script de Wowhead que muestra la descripción de los objetos y la obtiene de su sitio: Wowhead recibe así tu dirección IP y la dirección de la página, según su propia política.",
     },
   ],
 };

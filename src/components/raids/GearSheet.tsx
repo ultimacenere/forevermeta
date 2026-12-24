@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { averageLevel, lacksEnchant } from "@/lib/community/gearScore";
 import type { GearItem } from "@/lib/community/raidCode";
 import type { ClassLook } from "@/lib/community/raidLook";
@@ -13,6 +13,23 @@ const LEFT = [1, 2, 3, 15, 5, 9];
 const RIGHT = [10, 6, 7, 8, 11, 12, 13, 14];
 const BOTTOM = [16, 17, 18];
 
+/**
+ * La descrizione al passaggio del mouse (tocco sul telefono) la mostra lo script che Wowhead offre ai siti fan
+ * (wowhead.com/tooltips): legge i link agli oggetti e la prende dal suo sito. Si carica una volta sola e solo quando si
+ * apre una scheda; nomi, colori e icone restano i nostri. Se non si carica, i link funzionano lo stesso.
+ */
+function useItemTooltips() {
+  useEffect(() => {
+    if (document.getElementById("wowhead-tooltips")) return;
+    Object.assign(window, { whTooltips: { colorLinks: false, iconizeLinks: false, renameLinks: false } });
+    const s = document.createElement("script");
+    s.id = "wowhead-tooltips";
+    s.src = "https://wow.zamimg.com/js/tooltips.js";
+    s.async = true;
+    document.head.append(s);
+  }, []);
+}
+
 function Icon({ item }: { item: GearItem }) {
   const [broken, setBroken] = useState(false);
   if (!item.icon || broken) return <span aria-hidden="true">?</span>;
@@ -21,7 +38,8 @@ function Icon({ item }: { item: GearItem }) {
 }
 
 /** L'equipaggiamento come nel gioco: icone ai lati della classe, armi in basso, con nome, livello ed enchant. */
-export function GearSheet({ character: c, look, labels: R }: { character: Character; look: ClassLook; labels: RaidLabels["roster"] }) {
+export function GearSheet({ locale, character: c, look, labels: R }: { locale: string; character: Character; look: ClassLook; labels: RaidLabels["roster"] }) {
+  useItemTooltips();
   const bySlot = new Map(c.items.map((i) => [i.slot, i]));
   const missing = c.items.filter(lacksEnchant).length;
   const slot = (n: number) => {
@@ -37,16 +55,25 @@ export function GearSheet({ character: c, look, labels: R }: { character: Charac
         </li>
       );
     return (
-      <li key={n} className="rd-slot" style={{ "--rd-q": QUALITY[i.quality] } as CSSProperties}>
-        <a className="rd-slot-icon" href={`https://www.wowhead.com/forever/item=${i.id}`} target="_blank" rel="noopener noreferrer nofollow" aria-label={`${R.slots[n]}: ${i.name ?? fillText(R.item, { id: i.id })}`}>
-          <Icon key={i.icon} item={i} />
-          <b>{i.ilvl}</b>
+      <li key={n}>
+        <a
+          className="rd-slot"
+          style={{ "--rd-q": QUALITY[i.quality] } as CSSProperties}
+          href={`https://www.wowhead.com/forever/${locale === "es" ? "es/" : ""}item=${i.id}`}
+          data-wowhead={i.enchant ? `ench=${i.enchant}` : undefined}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+        >
+          <span className="rd-slot-icon">
+            <Icon key={i.icon} item={i} />
+            <b>{i.ilvl}</b>
+          </span>
+          <span className="rd-slot-text">
+            <small>{R.slots[n]}</small>
+            <strong>{i.name ?? fillText(R.item, { id: i.id })}</strong>
+            {i.enchant ? <small className="is-good">{R.enchanted}</small> : lacksEnchant(i) ? <small className="is-bad">{R.noEnchant}</small> : null}
+          </span>
         </a>
-        <span className="rd-slot-text">
-          <small>{R.slots[n]}</small>
-          <strong>{i.name ?? fillText(R.item, { id: i.id })}</strong>
-          {i.enchant ? <small className="is-good">{R.enchanted}</small> : lacksEnchant(i) ? <small className="is-bad">{R.noEnchant}</small> : null}
-        </span>
       </li>
     );
   };
