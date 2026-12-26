@@ -9,17 +9,22 @@ const n = (en: string, it: string, es: string) => ({ en, it, es });
  *   venditori, regali sotto l'albero dal 25/12 (senza orario e senza contenuto);
  * - Wowhead, guida alla festa per Forever: contenuto dei pacchi, livelli e boss dei cappelli. È stata scritta il 13/12, prima
  *   dell'inizio dell'evento: attribuito a lei e segnalato come da confermare;
- * - wowhandbook.com: un sesto pacco ("A Winter Veil Gift") che Wowhead non elenca, quindi attribuito;
+ * - aggiornamento del 26/12/2026, a regali aperti: GoldGoblin (25/12, pacchi aperti in gioco a Orgrimmar, con immagini) e Zockify
+ *   (guida aggiornata il 25/12) per il sesto pacco "A Winter Veil Gift" con il giocattolo Festive Mystery Gift; tempo di recupero di
+ *   10 minuti anche nella scheda dell'oggetto su Wowhead (286203). Quantità dei pacchi: solo Zockify, attribuite;
  * - hotfix del 17/12 (topic 2403040): cappelli diventati Cosmetic, già nella news di quel giorno.
  */
 const BLIZZ = "https://worldofwarcraft.blizzard.com/en-us/news/24315750/the-festive-feast-of-winter-veil-fun-has-begun";
 const WH = "https://www.wowhead.com/forever/guide/holidays/feast-of-winter-veil";
-const HANDBOOK = "https://wowhandbook.com/holidays/winter-veil/";
+const GOBLIN = "https://classic.goldgoblin.net/en/wow-forever-winter-veil-gifts-2026/";
+const ZOCK = "https://www.zockify.com/forever/events/winter-veil/";
+const TOY = "https://www.wowhead.com/forever/item=286203/festive-mystery-gift";
 const DEC17_SLUG = "hotfixes-december-17-herbalism-black-lotus-mana-potions-wild-king-40";
 
 const item: NewsItem = {
   slug: "wow-forever-winter-veil-presents-december-25-tree-contents-by-level",
   date: "2026-12-24",
+  updated: "2026-12-26",
   source: "blizzard",
   topic: "news",
   url: BLIZZ,
@@ -27,9 +32,9 @@ const item: NewsItem = {
   imageAlt: media.newsWinterVeil.alt,
   guides: ["wow-forever-camping-professions", "wow-forever-level-60-endgame"],
   title: n(
-    "WoW Forever Winter Veil: presents open on 25 December, what is inside and the level you need",
-    "WoW Forever, Winter Veil: i regali si aprono il 25 dicembre, cosa contengono e che livello serve",
-    "WoW Forever, Winter Veil: los regalos se abren el 25 de diciembre, qué contienen y qué nivel piden",
+    "WoW Forever Winter Veil: the presents are open, what is inside all six and the level you need",
+    "WoW Forever, Winter Veil: i regali sono aperti, cosa contengono tutti e sei e che livello serve",
+    "WoW Forever, Winter Veil: los regalos ya están abiertos, qué contienen los seis y qué nivel piden",
   ),
   metaTitle: n(
     "WoW Forever Winter Veil: 25 December presents",
@@ -37,19 +42,20 @@ const item: NewsItem = {
     "WoW Forever Winter Veil: regalos del 25/12",
   ),
   summary: n(
-    "In WoW Forever the Winter Veil presents can be opened from 25 December 2026, under the tree in Ironforge (Alliance) or Orgrimmar (Horde). The event ends on 2 January 2027. Wowhead lists five presents: two for everyone from level 1, one at level 10 with the Wand of Holiday Cheer, one at level 20 with a random companion pet and one at level 40 with the Mechanical Greench and a chance at a rare recipe.",
-    "In WoW Forever i regali di Winter Veil si aprono dal 25 dicembre 2026, sotto l'albero di Ironforge (Alleanza) o di Orgrimmar (Orda). L'evento finisce il 2 gennaio 2027. Wowhead elenca cinque pacchi: due per tutti dal livello 1, uno al livello 10 con la Wand of Holiday Cheer, uno al livello 20 con una mascotte a caso e uno al livello 40 con il Mechanical Greench e la possibilità di una ricetta rara.",
-    "En WoW Forever los regalos de Winter Veil se abren desde el 25 de diciembre de 2026, bajo el árbol de Ironforge (Alianza) o de Orgrimmar (Horda). El evento termina el 2 de enero de 2027. Wowhead enumera cinco paquetes: dos para todos desde el nivel 1, uno al nivel 10 con la Wand of Holiday Cheer, uno al nivel 20 con una mascota al azar y uno al nivel 40 con el Mechanical Greench y la posibilidad de una receta rara.",
+    "In WoW Forever the Winter Veil presents have been open since 25 December 2026, under the tree in Ironforge (Alliance) or Orgrimmar (Horde). The event ends on 2 January 2027. There are six presents: three from level 1, one of them with the new Festive Mystery Gift toy, one at level 10 with the Wand of Holiday Cheer, one at level 20 with a random companion pet and one at level 40 with the Mechanical Greench and a chance at a rare recipe.",
+    "In WoW Forever i regali di Winter Veil sono aperti dal 25 dicembre 2026, sotto l'albero di Ironforge (Alleanza) o di Orgrimmar (Orda). L'evento finisce il 2 gennaio 2027. I pacchi sono sei: tre dal livello 1, uno dei quali con il nuovo giocattolo Festive Mystery Gift, uno al livello 10 con la Wand of Holiday Cheer, uno al livello 20 con una mascotte a caso e uno al livello 40 con il Mechanical Greench e la possibilità di una ricetta rara.",
+    "En WoW Forever los regalos de Winter Veil están abiertos desde el 25 de diciembre de 2026, bajo el árbol de Ironforge (Alianza) o de Orgrimmar (Horda). El evento termina el 2 de enero de 2027. Los paquetes son seis: tres desde el nivel 1, uno de ellos con el nuevo juguete Festive Mystery Gift, uno al nivel 10 con la Wand of Holiday Cheer, uno al nivel 20 con una mascota al azar y uno al nivel 40 con el Mechanical Greench y la posibilidad de una receta rara.",
   ),
   description: n(
-    "Winter Veil in WoW Forever: presents open on 25 December 2026 in Ironforge and Orgrimmar. Contents and levels, pets, recipes, quests and winter hats.",
-    "Winter Veil in WoW Forever: dal 25 dicembre 2026 i regali a Ironforge e Orgrimmar. Contenuto e livelli, mascotte, ricette, missioni e cappelli.",
-    "Winter Veil en WoW Forever: desde el 25 de diciembre de 2026, regalos en Ironforge y Orgrimmar. Contenido y niveles, mascotas, recetas y gorros.",
+    "Winter Veil presents in WoW Forever are open until 2 January 2027: all six with levels, the new Festive Mystery Gift toy, pets, recipes and quests.",
+    "Winter Veil in WoW Forever: regali aperti fino al 2 gennaio 2027. I sei pacchi con i livelli, il nuovo Festive Mystery Gift, mascotte e ricette.",
+    "Winter Veil en WoW Forever: regalos abiertos hasta el 2 de enero de 2027. Los seis paquetes con niveles, el nuevo Festive Mystery Gift y mascotas.",
   ),
   highlights: {
     en: [
       { label: "When", text: "presents from 25 December, event until 2 January", anchor: "when" },
       { label: "Where", text: "under the tree in Ironforge or Orgrimmar", anchor: "when" },
+      { label: "New toy", text: "Festive Mystery Gift, from level 1", anchor: "toy" },
       { label: "Level 20", text: "one of four companion pets", anchor: "presents" },
       { label: "Level 40", text: "Mechanical Greench, Preserved Holly and a chance at a recipe", anchor: "presents" },
       { label: "Quests", text: "from level 10, with a random recipe from the Greench at 30", anchor: "quests" },
@@ -58,6 +64,7 @@ const item: NewsItem = {
     it: [
       { label: "Quando", text: "regali dal 25 dicembre, evento fino al 2 gennaio", anchor: "quando" },
       { label: "Dove", text: "sotto l'albero di Ironforge o di Orgrimmar", anchor: "quando" },
+      { label: "Giocattolo nuovo", text: "Festive Mystery Gift, dal livello 1", anchor: "giocattolo" },
       { label: "Livello 20", text: "una mascotte su quattro", anchor: "regali" },
       { label: "Livello 40", text: "Mechanical Greench, Preserved Holly e forse una ricetta", anchor: "regali" },
       { label: "Missioni", text: "dal livello 10, con una ricetta a caso dal Greench al 30", anchor: "missioni" },
@@ -66,6 +73,7 @@ const item: NewsItem = {
     es: [
       { label: "Cuándo", text: "regalos desde el 25 de diciembre, evento hasta el 2 de enero", anchor: "cuando" },
       { label: "Dónde", text: "bajo el árbol de Ironforge o de Orgrimmar", anchor: "cuando" },
+      { label: "Juguete nuevo", text: "Festive Mystery Gift, desde el nivel 1", anchor: "juguete" },
       { label: "Nivel 20", text: "una de cuatro mascotas", anchor: "regalos" },
       { label: "Nivel 40", text: "Mechanical Greench, Preserved Holly y quizá una receta", anchor: "regalos" },
       { label: "Misiones", text: "desde el nivel 10, con una receta al azar del Greench al 30", anchor: "misiones" },
@@ -75,6 +83,8 @@ const item: NewsItem = {
   body: n(
     `It is the first Feast of Winter Veil in World of Warcraft: Forever. The names of items, quests and characters stay in English, as in the game.
 
+**Update of 26 December 2026.** The presents are open. There are six of them, not five: the extra one, A Winter Veil Gift, holds [a new toy](#toy) and only asks for level 1.
+
 ## When and where the presents open {#when}
 
 [Blizzard](${BLIZZ}) dates the event in Forever from **15 December to 2 January** and puts the presents under the tree on **25 December**. It does not give a time of day.
@@ -82,25 +92,30 @@ const item: NewsItem = {
 - **Alliance**: Ironforge, in the Commons, next to Greatfather Winter.
 - **Horde**: Orgrimmar, in the Valley of Strength, next to Great-father Winter.
 
-There is no need to rush on the 25th: according to [Wowhead](${WH}) the presents stay there until the event ends. The last day is short, though, because it closes in the early hours of 2 January.
+There is no rush: according to [Wowhead](${WH}) the presents stay there until the event ends. The last day is short, though, because it closes in the early hours of 2 January.
 
 ## What is inside, level by level {#presents}
 
-Blizzard does not reveal the contents. This is the list in the [Wowhead guide](${WH}):
+Each present is a small quest: click the package under the tree, complete it on the spot and open the gift from your bags. Blizzard has not published the contents. This list combines the guides by [Wowhead](${WH}), [Zockify](${ZOCK}) and [GoldGoblin](${GOBLIN}), which opened its presents in Orgrimmar; the food and drink quantities are Zockify's.
 
 | Present | Level | Contents |
 |---|---|---|
-| Carefully Wrapped Present | 1 | Winter Veil Cookie |
-| Gently Shaken Gift | 1 | Winter Veil Roast or Winter Veil Eggnog |
+| A Winter Veil Gift | 1 | Festive Mystery Gift, a new toy |
+| Carefully Wrapped Present | 1 | 5 Winter Veil Cookie |
+| Gently Shaken Gift | 1 | 5 Winter Veil Roast and 5 Winter Veil Eggnog |
 | Festive Gift | 10 | Wand of Holiday Cheer |
 | Gaily Wrapped Present | 20 | one of four companion pets |
 | Ticking Present | 40 | Mechanical Greench, 5 Preserved Holly and a chance at one of six recipes |
 
 The four pets come from the Green Helper Box, Red Helper Box, Snowman Kit and Jingling Bell. They can be used all year, but summoning them takes a **Snowball**: buy a few from the Smokywood Pastures vendors before the event ends. Preserved Holly turns your mount into a reindeer.
 
-The guide was written before the event began, so something may differ in the game. The fan site [WoW Handbook](${HANDBOOK}) also lists a sixth package, A Winter Veil Gift, new in Forever and available from level 1, without saying what it holds. We will update this article once the presents are open.
+**Have a character at level 18 or 38?** You have until 1 January to reach 20 or 40 and open one more present. Each character collects its own, so an alt at 20 is another try for a pet you are missing.
 
-**Have a character at level 18 or 38?** You have until 1 January to reach 20 or 40 and open one more present.
+## Festive Mystery Gift, the new toy {#toy}
+
+The **Festive Mystery Gift** did not exist in Classic. Using it puts a wrapped present on the ground, and **another player** can come and open it. According to [GoldGoblin](${GOBLIN}) the cast takes two seconds; the [item page on Wowhead](${TOY}) gives a 10-minute cooldown.
+
+It binds when picked up, so it cannot be traded or sold. Right-click it to add it to your Toy Box. We have found no reliable list of what the other player finds inside, so we leave that open.
 
 ## Quests to finish before 2 January {#quests}
 
@@ -125,6 +140,8 @@ Since the [17 December hotfixes](/en/news/${DEC17_SLUG}) the Red Winter Hat and 
 This week the gold quest already takes you to Stratholme and Scholomance, so two of these bosses are close at hand.`,
     `È la prima Feast of Winter Veil di World of Warcraft: Forever. I nomi di oggetti, missioni e personaggi restano in inglese, come nel gioco.
 
+**Aggiornamento del 26 dicembre 2026.** I regali sono aperti. Sono sei e non cinque: quello in più, A Winter Veil Gift, contiene [un giocattolo nuovo](#giocattolo) e chiede solo il livello 1.
+
 ## Quando e dove si aprono i regali {#quando}
 
 [Blizzard](${BLIZZ}) indica per Forever le date **15 dicembre - 2 gennaio** e mette i regali sotto l'albero il **25 dicembre**. Non dà un orario.
@@ -132,25 +149,30 @@ This week the gold quest already takes you to Stratholme and Scholomance, so two
 - **Alleanza**: Ironforge, nei Commons, accanto a Greatfather Winter.
 - **Orda**: Orgrimmar, nella Valley of Strength, accanto a Great-father Winter.
 
-Non serve correre il 25: secondo [Wowhead](${WH}) i pacchi restano lì fino alla fine dell'evento. L'ultimo giorno però è corto, perché si chiude nelle prime ore del 2 gennaio.
+Non c'è fretta: secondo [Wowhead](${WH}) i pacchi restano lì fino alla fine dell'evento. L'ultimo giorno però è corto, perché si chiude nelle prime ore del 2 gennaio.
 
 ## Cosa c'è dentro, livello per livello {#regali}
 
-Blizzard non svela il contenuto. Questo è l'elenco della [guida di Wowhead](${WH}):
+Ogni pacco è una piccola missione: si clicca sul regalo sotto l'albero, la si completa sul posto e si apre il pacco dalle borse. Blizzard non ha pubblicato il contenuto. L'elenco unisce le guide di [Wowhead](${WH}), [Zockify](${ZOCK}) e [GoldGoblin](${GOBLIN}), che ha aperto i suoi regali a Orgrimmar; le quantità di cibo e bevande sono quelle di Zockify.
 
 | Pacco | Livello | Contenuto |
 |---|---|---|
-| Carefully Wrapped Present | 1 | Winter Veil Cookie |
-| Gently Shaken Gift | 1 | Winter Veil Roast o Winter Veil Eggnog |
+| A Winter Veil Gift | 1 | Festive Mystery Gift, un giocattolo nuovo |
+| Carefully Wrapped Present | 1 | 5 Winter Veil Cookie |
+| Gently Shaken Gift | 1 | 5 Winter Veil Roast e 5 Winter Veil Eggnog |
 | Festive Gift | 10 | Wand of Holiday Cheer |
 | Gaily Wrapped Present | 20 | una mascotte su quattro |
 | Ticking Present | 40 | Mechanical Greench, 5 Preserved Holly e la possibilità di una ricetta su sei |
 
 Le quattro mascotte vengono da Green Helper Box, Red Helper Box, Snowman Kit e Jingling Bell. Si usano tutto l'anno, ma per evocarle serve una **Snowball**: compratene qualcuna dai venditori di Smokywood Pastures prima che l'evento finisca. La Preserved Holly trasforma la cavalcatura in una renna.
 
-La guida è stata scritta prima dell'inizio dell'evento, quindi in gioco qualcosa può essere diverso. Il sito fan [WoW Handbook](${HANDBOOK}) elenca anche un sesto pacco, A Winter Veil Gift, nuovo in Forever e disponibile dal livello 1, senza dire cosa contiene. Aggiorneremo l'articolo quando i regali saranno aperti.
+**Avete un personaggio al 18 o al 38?** C'è tempo fino al 1° gennaio per arrivare al 20 o al 40 e aprire un pacco in più. Ogni personaggio ritira i suoi, quindi un secondo personaggio al 20 è un altro tentativo per la mascotte che manca.
 
-**Avete un personaggio al 18 o al 38?** C'è tempo fino al 1° gennaio per arrivare al 20 o al 40 e aprire un pacco in più.
+## Festive Mystery Gift, il giocattolo nuovo {#giocattolo}
+
+Il **Festive Mystery Gift** in Classic non esisteva. Quando lo si usa, lascia a terra un pacco regalo che **un altro giocatore** può aprire. Secondo [GoldGoblin](${GOBLIN}) il lancio dura due secondi; la [scheda dell'oggetto su Wowhead](${TOY}) indica 10 minuti di attesa tra un uso e l'altro.
+
+Si vincola quando lo si raccoglie, quindi non si può scambiare né vendere. Con il clic destro si aggiunge alla Toy Box. Non abbiamo trovato un elenco affidabile di cosa trova chi apre il pacco: per ora resta in sospeso.
 
 ## Le missioni da finire entro il 2 gennaio {#missioni}
 
@@ -175,6 +197,8 @@ Dagli [hotfix del 17 dicembre](/it/news/${DEC17_SLUG}) Red Winter Hat e Green Wi
 Questa settimana la missione per l'oro porta già a Stratholme e Scholomance: due di questi boss sono a portata di mano.`,
     `Es la primera Feast of Winter Veil de World of Warcraft: Forever. Los nombres de objetos, misiones y personajes se quedan en inglés, como en el juego.
 
+**Actualización del 26 de diciembre de 2026.** Los regalos ya están abiertos. Son seis y no cinco: el que se suma, A Winter Veil Gift, contiene [un juguete nuevo](#juguete) y solo pide el nivel 1.
+
 ## Cuándo y dónde se abren los regalos {#cuando}
 
 [Blizzard](${BLIZZ}) fija para Forever las fechas **15 de diciembre - 2 de enero** y pone los regalos bajo el árbol el **25 de diciembre**. No da una hora.
@@ -182,25 +206,30 @@ Questa settimana la missione per l'oro porta già a Stratholme e Scholomance: du
 - **Alianza**: Ironforge, en los Commons, junto a Greatfather Winter.
 - **Horda**: Orgrimmar, en el Valley of Strength, junto a Great-father Winter.
 
-No hace falta correr el día 25: según [Wowhead](${WH}) los paquetes siguen ahí hasta el final del evento. Eso sí, el último día es corto, porque se cierra en las primeras horas del 2 de enero.
+No hay prisa: según [Wowhead](${WH}) los paquetes siguen ahí hasta el final del evento. Eso sí, el último día es corto, porque se cierra en las primeras horas del 2 de enero.
 
 ## Qué hay dentro, nivel a nivel {#regalos}
 
-Blizzard no desvela el contenido. Esta es la lista de la [guía de Wowhead](${WH}):
+Cada paquete es una pequeña misión: se hace clic en el regalo bajo el árbol, se completa allí mismo y se abre desde las bolsas. Blizzard no ha publicado el contenido. La lista reúne las guías de [Wowhead](${WH}), [Zockify](${ZOCK}) y [GoldGoblin](${GOBLIN}), que abrió sus regalos en Orgrimmar; las cantidades de comida y bebida son las de Zockify.
 
 | Paquete | Nivel | Contenido |
 |---|---|---|
-| Carefully Wrapped Present | 1 | Winter Veil Cookie |
-| Gently Shaken Gift | 1 | Winter Veil Roast o Winter Veil Eggnog |
+| A Winter Veil Gift | 1 | Festive Mystery Gift, un juguete nuevo |
+| Carefully Wrapped Present | 1 | 5 Winter Veil Cookie |
+| Gently Shaken Gift | 1 | 5 Winter Veil Roast y 5 Winter Veil Eggnog |
 | Festive Gift | 10 | Wand of Holiday Cheer |
 | Gaily Wrapped Present | 20 | una de cuatro mascotas |
 | Ticking Present | 40 | Mechanical Greench, 5 Preserved Holly y la posibilidad de una de seis recetas |
 
 Las cuatro mascotas salen de Green Helper Box, Red Helper Box, Snowman Kit y Jingling Bell. Se usan todo el año, pero para invocarlas hace falta una **Snowball**: comprad algunas a los vendedores de Smokywood Pastures antes de que termine el evento. La Preserved Holly convierte la montura en un reno.
 
-La guía se escribió antes de que empezara el evento, así que en el juego algo puede ser distinto. El sitio fan [WoW Handbook](${HANDBOOK}) enumera además un sexto paquete, A Winter Veil Gift, nuevo en Forever y disponible desde el nivel 1, sin decir qué contiene. Actualizaremos el artículo cuando los regalos estén abiertos.
+**¿Tenéis un personaje al 18 o al 38?** Hay tiempo hasta el 1 de enero para llegar al 20 o al 40 y abrir un paquete más. Cada personaje recoge los suyos, así que un segundo personaje al 20 es otro intento para la mascota que falta.
 
-**¿Tenéis un personaje al 18 o al 38?** Hay tiempo hasta el 1 de enero para llegar al 20 o al 40 y abrir un paquete más.
+## Festive Mystery Gift, el juguete nuevo {#juguete}
+
+El **Festive Mystery Gift** no existía en Classic. Al usarlo deja en el suelo un regalo que **otro jugador** puede abrir. Según [GoldGoblin](${GOBLIN}) el lanzamiento dura dos segundos; la [ficha del objeto en Wowhead](${TOY}) indica 10 minutos de espera entre un uso y otro.
+
+Se liga al recogerlo, así que no se puede intercambiar ni vender. Con el clic derecho se añade a la Toy Box. No hemos encontrado una lista fiable de lo que recibe quien abre el regalo: de momento queda pendiente.
 
 ## Misiones que terminar antes del 2 de enero {#misiones}
 
@@ -232,7 +261,11 @@ Esta semana la misión de oro ya lleva a Stratholme y Scholomance: dos de estos 
       },
       {
         q: "What is in the Winter Veil presents in WoW Forever?",
-        a: "According to Wowhead: food and drink from level 1, the Wand of Holiday Cheer at level 10, one of four companion pets at level 20, and the Mechanical Greench with 5 Preserved Holly and a chance at a recipe at level 40.",
+        a: "Six presents. From level 1, food, drink and the new Festive Mystery Gift toy; then the Wand of Holiday Cheer at level 10, one of four companion pets at level 20, and the Mechanical Greench with 5 Preserved Holly and a chance at a recipe at level 40.",
+      },
+      {
+        q: "How do you get the Festive Mystery Gift in WoW Forever?",
+        a: "Complete the level 1 quest A Winter Veil Gift at the presents under the tree in Ironforge or Orgrimmar, before 2 January 2027, and open the package. The toy places a present that another player can open, once every 10 minutes.",
       },
       {
         q: "What level do you need for the Winter Veil pet in WoW Forever?",
@@ -250,7 +283,11 @@ Esta semana la misión de oro ya lleva a Stratholme y Scholomance: dos de estos 
       },
       {
         q: "Cosa contengono i regali di Winter Veil in WoW Forever?",
-        a: "Secondo Wowhead: cibo e bevande dal livello 1, la Wand of Holiday Cheer al livello 10, una mascotte su quattro al livello 20 e, al livello 40, il Mechanical Greench con 5 Preserved Holly e la possibilità di una ricetta.",
+        a: "I pacchi sono sei. Dal livello 1 cibo, bevande e il nuovo giocattolo Festive Mystery Gift; poi la Wand of Holiday Cheer al livello 10, una mascotte su quattro al livello 20 e, al livello 40, il Mechanical Greench con 5 Preserved Holly e la possibilità di una ricetta.",
+      },
+      {
+        q: "Come si ottiene il Festive Mystery Gift in WoW Forever?",
+        a: "Si completa la missione di livello 1 A Winter Veil Gift ai regali sotto l'albero di Ironforge o di Orgrimmar, prima del 2 gennaio 2027, e si apre il pacco. Il giocattolo lascia a terra un regalo che un altro giocatore può aprire, una volta ogni 10 minuti.",
       },
       {
         q: "Che livello serve per la mascotte di Winter Veil in WoW Forever?",
@@ -268,7 +305,11 @@ Esta semana la misión de oro ya lleva a Stratholme y Scholomance: dos de estos 
       },
       {
         q: "¿Qué contienen los regalos de Winter Veil en WoW Forever?",
-        a: "Según Wowhead: comida y bebida desde el nivel 1, la Wand of Holiday Cheer al nivel 10, una de cuatro mascotas al nivel 20 y, al nivel 40, el Mechanical Greench con 5 Preserved Holly y la posibilidad de una receta.",
+        a: "Son seis paquetes. Desde el nivel 1, comida, bebida y el nuevo juguete Festive Mystery Gift; después la Wand of Holiday Cheer al nivel 10, una de cuatro mascotas al nivel 20 y, al nivel 40, el Mechanical Greench con 5 Preserved Holly y la posibilidad de una receta.",
+      },
+      {
+        q: "¿Cómo se consigue el Festive Mystery Gift en WoW Forever?",
+        a: "Se completa la misión de nivel 1 A Winter Veil Gift en los regalos bajo el árbol de Ironforge o de Orgrimmar, antes del 2 de enero de 2027, y se abre el paquete. El juguete deja en el suelo un regalo que otro jugador puede abrir, una vez cada 10 minutos.",
       },
       {
         q: "¿Qué nivel hace falta para la mascota de Winter Veil en WoW Forever?",
