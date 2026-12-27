@@ -87,6 +87,7 @@ import mageTuningDec22 from "./newsTexts/mage-tuning-december-22-fireball-pyrobl
 import noWowTokenBoost from "./newsTexts/no-wow-token-or-boost-in-wow-forever-blizzard-confirms";
 import hotfixesDec22 from "./newsTexts/dragonbreath-chili-oils-nerf-arcanum-of-rapidity-dire-maul-sap-december-22";
 import winterVeilPresents from "./newsTexts/wow-forever-winter-veil-presents-december-25-tree-contents-by-level";
+import populationAlliance from "./newsTexts/wow-forever-population-alliance-overtakes-horde-human-most-played-race";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -353,4 +354,5 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   noWowTokenBoost,
   hotfixesDec22,
   winterVeilPresents,
+  populationAlliance,
 ];

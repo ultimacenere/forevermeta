@@ -790,6 +790,15 @@ export const media = {
       "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
     ),
   ),
+  /** news sulla popolazione e il sorpasso dell'Alleanza: immagine ufficiale di Blizzard News 24307308 (27/12/2026) */
+  newsPopulation: cover(
+    "/media/news-population-alliance-horde.webp",
+    n(
+      "Official World of Warcraft: Forever image of the Darkspear Islands from above: a red, rocky island and a green, wooded one face each other, joined by a strip of land and a bridge",
+      "Immagine ufficiale di World of Warcraft: Forever delle Darkspear Islands dall'alto: un'isola rossa e rocciosa e una verde e alberata si fronteggiano, unite da una lingua di terra e da un ponte",
+      "Imagen oficial de World of Warcraft: Forever de las Darkspear Islands desde arriba: una isla roja y rocosa y otra verde y arbolada frente a frente, unidas por una lengua de tierra y un puente",
+    ),
+  ),
   /** news di Winter Veil e dei regali del 25/12: immagine ufficiale di Blizzard News 24315750 (24/12/2026) */
   newsWinterVeil: cover(
     "/media/news-winter-veil.webp",
