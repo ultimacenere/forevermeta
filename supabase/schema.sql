@@ -7079,3 +7079,91 @@ grant update (instance, starts_at, leader_id, note, slots, debrief) on public.gu
 
 revoke all on function public.guild_space_role(uuid), public.guild_space_owner(uuid), public.create_guild_space(text, text), public.join_guild_space(text), public.reset_guild_invite(uuid), public.import_guild_characters(uuid, jsonb), public.guard_guild_raid() from public, anon;
 grant execute on function public.guild_space_role(uuid), public.guild_space_owner(uuid), public.create_guild_space(text, text), public.join_guild_space(text), public.reset_guild_invite(uuid), public.import_guild_characters(uuid, jsonb) to authenticated;
+
+-- ---------- 28/12/2026: team e iscrizioni ai raid (Spazio Gilda) ----------
+-- Un team è un elenco di personaggi del roster da cui partire per comporre un raid; un personaggio può stare in più team.
+-- Il grado (leader, assist, raider) descrive il team e non dà permessi sul sito: i team li gestiscono gli officer.
+create table if not exists public.guild_teams (
+  id uuid primary key default gen_random_uuid(),
+  space_id uuid not null references public.guild_spaces(id) on delete cascade,
+  name text not null check (char_length(name) between 2 and 40),
+  -- [{"c": "<id personaggio>", "r": "raider"}], al massimo 120
+  members jsonb not null default '[]'::jsonb check (jsonb_typeof(members) = 'array' and octet_length(members::text) <= 12000),
+  -- cresce a ogni salvataggio: il sito salva solo se è ancora quella che ha letto
+  version integer not null default 1,
+  created_at timestamptz not null default now()
+);
+create index if not exists guild_teams_space_idx on public.guild_teams (space_id);
+
+create or replace function public.guard_guild_team()
+returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if tg_op = 'UPDATE' then
+    new.version := old.version + 1;
+  elsif (select count(*) from public.guild_teams where space_id = new.space_id) >= 30 then
+    raise exception 'guild space limit' using errcode = '23514';
+  end if;
+  return new;
+end $$;
+drop trigger if exists guild_teams_guard on public.guild_teams;
+create trigger guild_teams_guard before insert or update on public.guild_teams
+  for each row execute function public.guard_guild_team();
+
+-- La risposta di un iscritto a un raid, con il personaggio che porterebbe: una per persona, e un personaggio non può
+-- avere due risposte nello stesso raid. Si scrive solo con answer_guild_raid.
+create table if not exists public.guild_raid_signups (
+  raid_id uuid not null references public.guild_raids(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  status text not null check (status in ('yes','maybe','no')),
+  character_id uuid references public.guild_characters(id) on delete set null,
+  updated_at timestamptz not null default now(),
+  primary key (raid_id, user_id),
+  unique (raid_id, character_id)
+);
+create index if not exists guild_raid_signups_user_idx on public.guild_raid_signups (user_id, updated_at desc);
+create index if not exists guild_raid_signups_character_idx on public.guild_raid_signups (character_id);
+
+create or replace function public.answer_guild_raid(p_raid uuid, p_status text, p_character uuid)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_space uuid; v_at timestamptz;
+begin
+  select space_id, starts_at into v_space, v_at from public.guild_raids where id = p_raid;
+  if v_space is null or public.guild_space_role(v_space) is null then raise exception 'forbidden' using errcode = '42501'; end if;
+  if v_at < now() then raise exception 'raid started' using errcode = '23514'; end if;
+  if p_character is not null and not exists (select 1 from public.guild_characters where id = p_character and space_id = v_space) then
+    raise exception 'character' using errcode = '23514';
+  end if;
+  insert into public.guild_raid_signups (raid_id, user_id, status, character_id) values (p_raid, auth.uid(), p_status, p_character)
+  on conflict (raid_id, user_id) do update set status = excluded.status, character_id = excluded.character_id, updated_at = now();
+end $$;
+
+alter table public.guild_teams enable row level security;
+alter table public.guild_raid_signups enable row level security;
+
+drop policy if exists "members read teams" on public.guild_teams;
+create policy "members read teams" on public.guild_teams for select to authenticated using (public.guild_space_role(space_id) is not null);
+drop policy if exists "officers add teams" on public.guild_teams;
+create policy "officers add teams" on public.guild_teams for insert to authenticated with check (public.guild_space_role(space_id) = 'officer');
+drop policy if exists "officers update teams" on public.guild_teams;
+create policy "officers update teams" on public.guild_teams for update to authenticated
+  using (public.guild_space_role(space_id) = 'officer') with check (public.guild_space_role(space_id) = 'officer');
+drop policy if exists "officers remove teams" on public.guild_teams;
+create policy "officers remove teams" on public.guild_teams for delete to authenticated using (public.guild_space_role(space_id) = 'officer');
+
+drop policy if exists "members read signups" on public.guild_raid_signups;
+create policy "members read signups" on public.guild_raid_signups for select to authenticated
+  using (exists (select 1 from public.guild_raids r where r.id = raid_id and public.guild_space_role(r.space_id) is not null));
+-- ognuno toglie la sua; un officer o il raid leader di quel raid quella di chiunque (per esempio un personaggio preso da un altro)
+drop policy if exists "remove signups" on public.guild_raid_signups;
+create policy "remove signups" on public.guild_raid_signups for delete to authenticated
+  using (exists (select 1 from public.guild_raids r where r.id = raid_id and (
+    public.guild_space_role(r.space_id) = 'officer'
+    or (public.guild_space_role(r.space_id) = 'leader' and r.leader_id = auth.uid())
+    or (public.guild_space_role(r.space_id) is not null and user_id = auth.uid()))));
+
+revoke all on public.guild_teams, public.guild_raid_signups from anon, authenticated;
+grant select, delete on public.guild_teams, public.guild_raid_signups to authenticated;
+grant insert (space_id, name) on public.guild_teams to authenticated;
+grant update (name, members) on public.guild_teams to authenticated;
+revoke all on function public.guard_guild_team(), public.answer_guild_raid(uuid, text, uuid) from public, anon;
+grant execute on function public.answer_guild_raid(uuid, text, uuid) to authenticated;

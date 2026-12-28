@@ -355,6 +355,48 @@
   .rd-chip-warn {
     color: var(--color-gold-deep);
   }
+  .rd-chip-answer {
+    display: inline-block;
+    margin-top: 0.25rem;
+    padding: 0 0.4rem;
+    border: 1px solid var(--color-felt-line);
+    border-radius: 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-chalk);
+  }
+  .rd-chip-answer[data-status="yes"],
+  .rd-signups[data-status="yes"] h3 {
+    border-color: var(--color-good);
+  }
+  .rd-chip-answer[data-status="maybe"],
+  .rd-signups[data-status="maybe"] h3 {
+    border-color: var(--color-gold);
+  }
+  .rd-chip-answer[data-status="no"],
+  .rd-signups[data-status="no"] h3 {
+    border-color: var(--color-bad);
+  }
+  /* risposte a un raid: tre elenchi affiancati */
+  .rd-signups h3 {
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--color-felt-line);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-chalk);
+  }
+  .rd-signups li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+  }
+  .rd-signups small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-pale-muted);
+  }
   .rd-chip-buffs {
     display: flex;
     flex-wrap: wrap;

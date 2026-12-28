@@ -5,13 +5,13 @@ import { currentUser } from "@/lib/supabase/server";
 import { GUILD_REGIONS, GUILD_ROLES, cleanLine, pickMany } from "./guilds";
 import { CODE_MAX_BYTES, CODE_MAX_CHARS, characterKey, decodeRoster, type CodeError, type GearItem } from "./raidCode";
 import { DEBRIEF_MAX, decodeDebrief, type Debrief } from "./raidDebrief";
-import { RAID_NOTE_MAX, SPACE_NAME, SPACE_ROLES, cleanSlots, isInstance, isUuid, raidTablesMissing, type Slot } from "./raids";
+import { RAID_NOTE_MAX, SIGNUP_STATUSES, SPACE_NAME, SPACE_ROLES, TEAM_NAME, cleanSlots, cleanTeam, isInstance, isUuid, raidTablesMissing, type Slot, type TeamMember } from "./raids";
 
 /**
  * Server Action dello Spazio Gilda (23/12/2026). Qui si controllano forma e lunghezze; CHI può scrivere lo decidono RLS e
  * i trigger (schema.sql, "SPAZIO GILDA"): un update respinto da RLS non dà errore, non tocca righe, e si legge così.
  */
-export type RaidError = "disabled" | "notLoggedIn" | "invalid" | "forbidden" | "unavailable" | "limit" | "conflict" | "badInvite" | "db" | `code_${CodeError}`;
+export type RaidError = "disabled" | "notLoggedIn" | "invalid" | "forbidden" | "unavailable" | "limit" | "conflict" | "badInvite" | "raidStarted" | "characterTaken" | "db" | `code_${CodeError}`;
 export type RaidResult<T = object> = ({ ok: true } & T) | { ok: false; error: RaidError };
 
 const fail = (error: RaidError): { ok: false; error: RaidError } => ({ ok: false, error });
@@ -26,6 +26,8 @@ async function session() {
 function dbError(error: { code?: string; message: string }) {
   if (raidTablesMissing(error)) return fail("unavailable");
   if (error.message.includes("guild space limit")) return fail("limit");
+  if (error.message.includes("raid started")) return fail("raidStarted");
+  if (error.code === "23505" && error.message.includes("guild_raid_signups")) return fail("characterTaken");
   if (error.code === "42501") return fail("forbidden");
   if (error.code === "23514" || error.code === "22P02") return fail("invalid");
   console.error("[spazio gilda]", error.code, error.message);
@@ -137,6 +139,53 @@ export async function removeCharacter(id: string): Promise<RaidResult> {
   if (s.error) return s.error;
   if (!isUuid(id)) return fail("invalid");
   return touched(await s.db.from("guild_characters").delete().eq("id", id).select("id"));
+}
+
+export async function createTeam(space: string, name: string): Promise<RaidResult> {
+  const s = await session();
+  if (s.error) return s.error;
+  const clean = cleanLine(name, TEAM_NAME.max);
+  if (!isUuid(space) || clean.length < TEAM_NAME.min) return fail("invalid");
+  const { error } = await s.db.from("guild_teams").insert({ space_id: space, name: clean });
+  return error ? dbError(error) : { ok: true };
+}
+
+/** Nome e membri, solo se nessuno ha salvato il team dopo che lo si è letto (`version`). */
+export async function saveTeam(id: string, version: number, name: string, members: TeamMember[]): Promise<RaidResult> {
+  const s = await session();
+  if (s.error) return s.error;
+  const clean = cleanLine(name, TEAM_NAME.max);
+  if (!isUuid(id) || !Number.isInteger(version) || clean.length < TEAM_NAME.min) return fail("invalid");
+  const { data, error } = await s.db.from("guild_teams").update({ name: clean, members: cleanTeam(members) }).eq("id", id).eq("version", version).select("id");
+  if (error) return dbError(error);
+  if (data?.length) return { ok: true };
+  const now = await s.db.from("guild_teams").select("version").eq("id", id).maybeSingle();
+  return fail(now.data && now.data.version !== version ? "conflict" : "forbidden");
+}
+
+export async function deleteTeam(id: string): Promise<RaidResult> {
+  const s = await session();
+  if (s.error) return s.error;
+  if (!isUuid(id)) return fail("invalid");
+  return touched(await s.db.from("guild_teams").delete().eq("id", id).select("id"));
+}
+
+/** La mia risposta a un raid, con il personaggio che porterei (null = non lo dico). */
+export async function answerRaid(raid: string, status: string, character: string | null): Promise<RaidResult> {
+  const s = await session();
+  if (s.error) return s.error;
+  const [answer] = pickMany([status], SIGNUP_STATUSES);
+  if (!isUuid(raid) || !answer || (character !== null && !isUuid(character))) return fail("invalid");
+  const { error } = await s.db.rpc("answer_guild_raid", { p_raid: raid, p_status: answer, p_character: character });
+  return error ? dbError(error) : { ok: true };
+}
+
+/** Toglie una risposta: la propria, o quella di chiunque per chi può modificare il raid. */
+export async function removeSignup(raid: string, user: string): Promise<RaidResult> {
+  const s = await session();
+  if (s.error) return s.error;
+  if (!isUuid(raid) || !isUuid(user)) return fail("invalid");
+  return touched(await s.db.from("guild_raid_signups").delete().eq("raid_id", raid).eq("user_id", user).select("user_id"));
 }
 
 export type RaidInput = { instance: string; startsAt: string; leaderId: string | null; note: string };

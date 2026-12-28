@@ -4,11 +4,11 @@ import { LocalTime } from "@/components/LocalTime";
 import { RaidCalendar } from "@/components/raids/RaidCalendar";
 import { RaidForm } from "@/components/raids/RaidForm";
 import { SpaceClosed, SpaceFrame } from "@/components/raids/SpaceFrame";
-import { listRaids, openSpace } from "@/lib/community/raidQueries";
+import { listRaids, listSignups, openSpace } from "@/lib/community/raidQueries";
 import { RAID_INSTANCES, raidPath, raidTitle } from "@/lib/community/raids";
 import { href } from "@/lib/i18n";
 import { pageMeta, resolveLocale } from "@/lib/page";
-import { fillText, raidLabels } from "@/lib/raidLabels";
+import { fillText, raidLabels, signupLine } from "@/lib/raidLabels";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +34,7 @@ export default async function SpaceHome({ params }: { params: Params }) {
   const now = new Date().getTime();
   const raids = await listRaids(db, space.id, space.region, now, CALENDAR_DAYS);
   const next = raids.find((r) => Date.parse(r.startsAt) > now - STILL_ON);
+  const signups = next ? await listSignups(db, space, [next.id]) : null;
   const names = new Map(space.members.map((m) => [m.id, m.name]));
   return (
     <SpaceFrame locale={locale} space={space} tab="home">
@@ -47,6 +48,7 @@ export default async function SpaceHome({ params }: { params: Params }) {
               {next.note ? `${RAID_INSTANCES[next.instance].name} · ` : ""}
               {L.raids.leader}: {(next.leaderId && names.get(next.leaderId)) || L.raids.noLeader} · {fillText(L.raids.seats, { n: next.slots.filter((x) => x.g > 0).length, size: RAID_INSTANCES[next.instance].size })}
             </span>
+            {signups ? <span className="guild-card-sub">{signupLine(L, signups.get(next.id) ?? [], space.userId, Date.parse(next.startsAt) > now)}</span> : null}
           </Link>
         ) : (
           <p className="card-night p-6 text-pale-muted">{L.raids.empty}</p>

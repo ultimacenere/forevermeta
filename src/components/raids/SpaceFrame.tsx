@@ -30,11 +30,12 @@ export function SpaceClosed({ locale, status, disabledText }: { locale: Locale; 
 }
 
 /** Testata comune delle schermate di uno spazio: nome, mio ruolo, schede. */
-export function SpaceFrame({ locale, space, tab, children }: { locale: Locale; space: Space; tab: "home" | "raids" | "roster" | "members"; children: ReactNode }) {
+export function SpaceFrame({ locale, space, tab, children }: { locale: Locale; space: Space; tab: "home" | "raids" | "teams" | "roster" | "members"; children: ReactNode }) {
   const L = raidLabels[locale];
   const tabs = [
     { id: "home", path: spacePath(space.id) },
     { id: "raids", path: spacePath(space.id, "/raids") },
+    { id: "teams", path: spacePath(space.id, "/teams") },
     { id: "roster", path: spacePath(space.id, "/roster") },
     { id: "members", path: spacePath(space.id, "/members") },
   ] as const;

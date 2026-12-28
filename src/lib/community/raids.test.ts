@@ -23,7 +23,7 @@ registerHooks({
 const { codeChecksum, decodeRoster, encodeComp, openCode, parseItems, wrapCode } = await import("./raidCode");
 const { gearScore } = await import("./gearScore");
 const { RAID_BUFFS, brings, coverage, partyValue } = await import("./raidBuffs");
-const { autoCompose, cleanSlots, doubleBookings, monthDays, moveCharacter, raidTitle, raidWeek } = await import("./raids");
+const { autoCompose, cleanTeam, placeTeam, cleanSlots, doubleBookings, monthDays, moveCharacter, raidTitle, raidWeek } = await import("./raids");
 const { DEBRIEF_COLUMNS, cleanDebrief, decodeDebrief, parseDebriefText } = await import("./raidDebrief");
 type Character = import("./raids").Character;
 type Slot = import("./raids").Slot;
@@ -255,5 +255,35 @@ describe("composizione automatica", () => {
     const r = autoCompose({ instance: "onyxias-lair", characters, slots: [], busy: new Set(), tanks: 3, healers: 10 });
     assert.equal(r.slots.length, 40);
     assert.ok(performance.now() - t < 3000);
+  });
+});
+
+describe("team", () => {
+  const uid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+  const person = (n: number, cls: Character["class"], role: Character["role"], extra: Partial<Character> = {}): Character => ({ id: uid(n), name: `P${n}`, class: cls, level: 60, spec: 0, role, items: [], score: 100 + n, seenAt: "2026-12-28T00:00:00Z", ...extra });
+  const people = [person(1, "warrior", "tank"), person(2, "warrior", "tank"), person(3, "priest", "healer"), person(4, "priest", "healer"), ...Array.from({ length: 9 }, (_, i) => person(5 + i, "mage", null)), person(14, "druid", null), person(15, "rogue", null)];
+  const team = people.slice(0, 14).map((p, i) => ({ c: p.id, r: i ? ("raider" as const) : ("leader" as const) }));
+  const base = { instance: "barrow-deeps" as const, characters: people, slots: [] as Slot[], busy: new Set<string>(), tanks: 2, healers: 2, team, declined: new Set<string>() };
+
+  test("membri validi: niente doppioni, gradi inventati o id rotti", () => {
+    assert.deepEqual(cleanTeam([team[0], team[0], { c: uid(2), r: "re" }, { c: "x", r: "raider" }, null, team[1]]), [team[0], team[1]]);
+    assert.deepEqual(cleanTeam("no"), []);
+    assert.equal(cleanTeam(Array.from({ length: 200 }, (_, i) => ({ c: uid(i), r: "raider" }))).length, 120);
+  });
+
+  test("tutto il team: dieci nei gruppi, gli altri in panchina, nessuno di fuori", () => {
+    const { slots, left } = placeTeam(base);
+    assert.equal(left, 0);
+    assert.equal(slots.filter((s) => s.g > 0).length, 10);
+    assert.deepEqual(slots.map((s) => s.c).sort(), team.map((m) => m.c));
+    for (const n of [1, 2, 3, 4]) assert.ok(slots.find((s) => s.c === uid(n))!.g > 0, "tank e guaritori nei gruppi");
+    for (const g of [1, 2]) assert.equal(slots.filter((s) => s.g === g).length, 5);
+  });
+
+  test("chi ha detto no resta fuori, chi è già messo non si sposta", () => {
+    const slots = [{ c: uid(15), g: 2 }, { c: uid(5), g: 0 }];
+    const r = placeTeam({ ...base, slots, declined: new Set([uid(1), uid(6)]) });
+    assert.ok(!r.slots.some((s) => s.c === uid(1) || s.c === uid(6)));
+    assert.deepEqual(r.slots.slice(0, 2), slots);
   });
 });

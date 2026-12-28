@@ -1,6 +1,6 @@
 import type { Locale } from "./i18n";
 import type { RaidError } from "./community/raidActions";
-import type { SpaceRole } from "./community/raids";
+import type { Signup, SpaceRole } from "./community/raids";
 import type { Archetype, ChoiceId } from "./community/raidBuffs";
 
 /**
@@ -19,7 +19,7 @@ const EN = {
   back: "All my guilds",
   mine: "My guilds",
   noneMine: "You are not in any guild space yet. Create one, or open the invite link an officer sent you.",
-  tabs: { home: "Home", raids: "Raids", roster: "Roster", members: "Members" },
+  tabs: { home: "Home", raids: "Raids", teams: "Teams", roster: "Roster", members: "Members" },
   spaceRoles: { officer: "Officer", leader: "Raid leader", member: "Member" } satisfies Record<SpaceRole, string>,
   saving: "Saving…",
   cancel: "Cancel",
@@ -106,7 +106,45 @@ const EN = {
     seats: "{n} of {size}",
     weekNote: "Weeks follow the raid reset of your region.",
   },
+  teams: {
+    intro: "A team is a list of characters to start a raid from, for example your 10-player and your 40-player group. The same character can be in more than one team. Ranks are only a label: they don't change what people can do on the site.",
+    name: "Team name",
+    nameHint: "For example: Hyjal team A",
+    create: "Create team",
+    empty: "No teams yet.",
+    noMembers: "Nobody in this team yet.",
+    add: "Add a character from the roster",
+    rank: "Rank",
+    ranks: { leader: "Raid leader", assist: "Assist", raider: "Raider" },
+    save: "Save team",
+    delete: "Delete team",
+    deleteAsk: "Delete this team? Raids already set up stay as they are.",
+    inactive: "Teams are not active yet.",
+  },
+  signup: {
+    title: "Who's coming",
+    mine: "Your answer",
+    character: "Your character",
+    hint: "You can change your answer until the raid starts.",
+    changed: "You changed the character: press your answer again to save it.",
+    unknown: "This character is not in the roster: pick one from the list, or leave the field empty.",
+    closed: "The raid has started: answers are closed.",
+    noCharacter: "no character chosen",
+    removeOf: "Remove the answer of {name}",
+    answers: { yes: "I'm in", maybe: "Maybe", no: "Can't come" },
+    lists: { yes: "Coming", maybe: "Maybe", no: "Not coming" },
+    line: "{yes} coming, {maybe} maybe",
+    you: "your answer: {answer}",
+    noAnswer: "you haven't answered yet",
+  },
   comp: {
+    from: "Choose from",
+    fromAll: "Everyone",
+    fromYes: "Who said yes",
+    fromMaybe: "Who said yes or maybe",
+    fromTeam: "Team: {name}",
+    addTeam: "Add the whole team",
+    teamLeft: "{n} characters left out: groups and bench are full.",
     readOnly: "You can look at this setup. Officers and the raid's own leader can change it.",
     help: "Drag a character into a group. On a phone: tap the character, then the group number at the bottom. Tap a second character to swap them.",
     available: "Available",
@@ -163,6 +201,8 @@ const EN = {
     rolesHelp: "Officers do everything. Raid leaders update the roster and change only the raids assigned to them. Members look.",
   },
   errors: {
+    raidStarted: "The raid has already started: answers are closed.",
+    characterTaken: "Someone else already answered with this character. Pick yours, or ask an officer to remove that answer.",
     disabled: "Accounts are switched off right now.",
     notLoggedIn: "Your session has expired: log in again.",
     invalid: "Something in the form is not valid. Check it and try again.",
@@ -193,7 +233,7 @@ const IT: RaidLabels = {
   back: "Tutte le mie gilde",
   mine: "Le mie gilde",
   noneMine: "Non sei ancora in nessuno Spazio Gilda. Creane uno, oppure apri il link d'invito che ti ha mandato un ufficiale.",
-  tabs: { home: "Home", raids: "Raid", roster: "Roster", members: "Membri" },
+  tabs: { home: "Home", raids: "Raid", teams: "Team", roster: "Roster", members: "Membri" },
   spaceRoles: { officer: "Ufficiale", leader: "Raid leader", member: "Membro" },
   saving: "Salvataggio…",
   cancel: "Annulla",
@@ -280,7 +320,45 @@ const IT: RaidLabels = {
     seats: "{n} su {size}",
     weekNote: "Le settimane seguono il reset delle incursioni della tua regione.",
   },
+  teams: {
+    intro: "Un team è un elenco di personaggi da cui partire per comporre un raid, per esempio il gruppo da 10 e quello da 40. Lo stesso personaggio può stare in più team. I gradi sono solo un'etichetta: non cambiano che cosa si può fare sul sito.",
+    name: "Nome del team",
+    nameHint: "Per esempio: Hyjal, team A",
+    create: "Crea il team",
+    empty: "Ancora nessun team.",
+    noMembers: "Ancora nessuno in questo team.",
+    add: "Aggiungi un personaggio del roster",
+    rank: "Grado",
+    ranks: { leader: "Raid leader", assist: "Assist", raider: "Raider" },
+    save: "Salva il team",
+    delete: "Elimina il team",
+    deleteAsk: "Eliminare questo team? I raid già composti restano come sono.",
+    inactive: "I team non sono ancora attivi.",
+  },
+  signup: {
+    title: "Chi c'è",
+    mine: "La tua risposta",
+    character: "Il tuo personaggio",
+    hint: "Puoi cambiare risposta fino all'inizio del raid.",
+    changed: "Hai cambiato personaggio: premi di nuovo la tua risposta per salvarlo.",
+    unknown: "Questo personaggio non è nel roster: scegline uno dall'elenco, o lascia vuoto il campo.",
+    closed: "Il raid è cominciato: non si risponde più.",
+    noCharacter: "personaggio non indicato",
+    removeOf: "Togli la risposta di {name}",
+    answers: { yes: "Ci sono", maybe: "Forse", no: "Non ci sono" },
+    lists: { yes: "Ci sono", maybe: "Forse", no: "Non ci sono" },
+    line: "{yes} ci sono, {maybe} forse",
+    you: "la tua risposta: {answer}",
+    noAnswer: "non hai ancora risposto",
+  },
   comp: {
+    from: "Scegli fra",
+    fromAll: "Tutti",
+    fromYes: "Chi ha detto ci sono",
+    fromMaybe: "Chi ha detto ci sono o forse",
+    fromTeam: "Team: {name}",
+    addTeam: "Metti tutto il team",
+    teamLeft: "{n} personaggi rimasti fuori: gruppi e panchina sono pieni.",
     readOnly: "Puoi guardare questa composizione. La modificano gli ufficiali e il raid leader di questo raid.",
     help: "Trascina un personaggio in un gruppo. Dal telefono: tocca il personaggio, poi il numero del gruppo in basso. Tocca un secondo personaggio per scambiarli.",
     available: "Disponibili",
@@ -337,6 +415,8 @@ const IT: RaidLabels = {
     rolesHelp: "Gli ufficiali fanno tutto. I raid leader aggiornano il roster e modificano solo i raid assegnati a loro. I membri guardano.",
   },
   errors: {
+    raidStarted: "Il raid è già cominciato: non si risponde più.",
+    characterTaken: "Un altro ha già risposto con questo personaggio. Scegli il tuo, o chiedi a un ufficiale di togliere quella risposta.",
     disabled: "In questo momento gli account sono spenti.",
     notLoggedIn: "La sessione è scaduta: accedi di nuovo.",
     invalid: "Qualcosa nel modulo non va. Controlla e riprova.",
@@ -367,7 +447,7 @@ const ES: RaidLabels = {
   back: "Todas mis hermandades",
   mine: "Mis hermandades",
   noneMine: "Todavía no estás en ningún espacio de hermandad. Crea uno o abre el enlace de invitación que te haya enviado un oficial.",
-  tabs: { home: "Inicio", raids: "Bandas", roster: "Personajes", members: "Miembros" },
+  tabs: { home: "Inicio", raids: "Bandas", teams: "Equipos", roster: "Personajes", members: "Miembros" },
   spaceRoles: { officer: "Oficial", leader: "Líder de banda", member: "Miembro" },
   saving: "Guardando…",
   cancel: "Cancelar",
@@ -454,7 +534,45 @@ const ES: RaidLabels = {
     seats: "{n} de {size}",
     weekNote: "Las semanas siguen el reinicio de las bandas de tu región.",
   },
+  teams: {
+    intro: "Un equipo es una lista de personajes desde la que empezar una banda, por ejemplo el grupo de 10 y el de 40. El mismo personaje puede estar en varios equipos. Los rangos son solo una etiqueta: no cambian lo que se puede hacer en la web.",
+    name: "Nombre del equipo",
+    nameHint: "Por ejemplo: Hyjal, equipo A",
+    create: "Crear equipo",
+    empty: "Todavía no hay equipos.",
+    noMembers: "Todavía no hay nadie en este equipo.",
+    add: "Añadir un personaje de la lista",
+    rank: "Rango",
+    ranks: { leader: "Líder de banda", assist: "Ayudante", raider: "Miembro de banda" },
+    save: "Guardar equipo",
+    delete: "Eliminar equipo",
+    deleteAsk: "¿Eliminar este equipo? Las bandas ya compuestas se quedan como están.",
+    inactive: "Los equipos todavía no están activos.",
+  },
+  signup: {
+    title: "Quién viene",
+    mine: "Tu respuesta",
+    character: "Tu personaje",
+    hint: "Puedes cambiar tu respuesta hasta que empiece la banda.",
+    changed: "Has cambiado de personaje: pulsa otra vez tu respuesta para guardarlo.",
+    unknown: "Este personaje no está en la lista: elige uno de los que aparecen o deja el campo vacío.",
+    closed: "La banda ha empezado: ya no se puede responder.",
+    noCharacter: "personaje sin indicar",
+    removeOf: "Quitar la respuesta de {name}",
+    answers: { yes: "Voy", maybe: "Quizá", no: "No voy" },
+    lists: { yes: "Van", maybe: "Quizá", no: "No van" },
+    line: "{yes} van, {maybe} quizá",
+    you: "tu respuesta: {answer}",
+    noAnswer: "todavía no has respondido",
+  },
   comp: {
+    from: "Elegir entre",
+    fromAll: "Todos",
+    fromYes: "Quienes van",
+    fromMaybe: "Quienes van o quizá",
+    fromTeam: "Equipo: {name}",
+    addTeam: "Poner todo el equipo",
+    teamLeft: "{n} personajes se han quedado fuera: los grupos y el banquillo están llenos.",
     readOnly: "Puedes ver esta composición. La modifican los oficiales y el líder de esta banda.",
     help: "Arrastra un personaje a un grupo. En el móvil: toca el personaje y luego el número del grupo, abajo. Toca un segundo personaje para intercambiarlos.",
     available: "Disponibles",
@@ -511,6 +629,8 @@ const ES: RaidLabels = {
     rolesHelp: "Los oficiales lo hacen todo. Los líderes de banda actualizan los personajes y modifican solo las bandas que tienen asignadas. Los miembros miran.",
   },
   errors: {
+    raidStarted: "La banda ya ha empezado: no se puede responder.",
+    characterTaken: "Otra persona ya ha respondido con este personaje. Elige el tuyo o pide a un oficial que quite esa respuesta.",
     disabled: "Las cuentas están desactivadas en este momento.",
     notLoggedIn: "La sesión ha caducado: vuelve a iniciarla.",
     invalid: "Algo en el formulario no es válido. Revísalo e inténtalo de nuevo.",
@@ -536,4 +656,12 @@ export const raidLabels: Record<Locale, RaidLabels> = { en: EN, it: IT, es: ES }
 /** Riempie i segnaposto `{nome}` di un testo. */
 export function fillText(text: string, vars: Record<string, string | number>): string {
   return text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
+}
+
+/** La riga delle risposte sulle schede dei raid: quanti ci sono, quanti forse, e la mia (chi non ha risposto lo legge solo finché si può, `open`). */
+export function signupLine(L: RaidLabels, signups: readonly Signup[], userId: string, open: boolean): string {
+  const count = (status: Signup["status"]) => signups.filter((s) => s.status === status).length;
+  const mine = signups.find((s) => s.user === userId);
+  const you = mine ? fillText(L.signup.you, { answer: L.signup.answers[mine.status] }) : open ? L.signup.noAnswer : "";
+  return [fillText(L.signup.line, { yes: count("yes"), maybe: count("maybe") }), you].filter(Boolean).join(" · ");
 }

@@ -3,11 +3,11 @@ import Link from "next/link";
 import { LocalTime } from "@/components/LocalTime";
 import { RaidForm } from "@/components/raids/RaidForm";
 import { SpaceClosed, SpaceFrame } from "@/components/raids/SpaceFrame";
-import { listRaids, openSpace } from "@/lib/community/raidQueries";
+import { listRaids, listSignups, openSpace } from "@/lib/community/raidQueries";
 import { RAID_INSTANCES, nextWeek, raidPath, raidTitle, raidWeek } from "@/lib/community/raids";
 import { href } from "@/lib/i18n";
 import { pageMeta, resolveLocale } from "@/lib/page";
-import { fillText, raidLabels } from "@/lib/raidLabels";
+import { fillText, raidLabels, signupLine } from "@/lib/raidLabels";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +28,7 @@ export default async function RaidsPage({ params }: { params: Params }) {
   const L = raidLabels[locale];
   const now = new Date().getTime();
   const raids = await listRaids(db, space.id, space.region, now);
+  const signups = await listSignups(db, space, raids.map((r) => r.id));
   const week = raidWeek(now, space.region);
   const next = nextWeek(week);
   const of = (from: number, to: number) => raids.filter((r) => Date.parse(r.startsAt) >= from && Date.parse(r.startsAt) < to);
@@ -57,6 +58,7 @@ export default async function RaidsPage({ params }: { params: Params }) {
                     <br />
                     {fillText(L.raids.seats, { n: r.slots.filter((x) => x.g > 0).length, size: RAID_INSTANCES[r.instance].size })}
                   </span>
+                  {signups ? <span className="guild-card-sub">{signupLine(L, signups.get(r.id) ?? [], space.userId, Date.parse(r.startsAt) > now)}</span> : null}
                 </Link>
               </li>
             ))}

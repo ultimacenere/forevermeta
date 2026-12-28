@@ -6,7 +6,7 @@ import { buffsOf, coverage, type Raider, type RaidBuff } from "@/lib/community/r
 import { encodeComp } from "@/lib/community/raidCode";
 import type { ClassLook } from "@/lib/community/raidLook";
 import { saveSlots, type RaidError } from "@/lib/community/raidActions";
-import { RAID_INSTANCES, autoCompose, countRoles, effectiveRole, groupsOf, moveCharacter, type Character, type RaidRow, type Slot } from "@/lib/community/raids";
+import { RAID_INSTANCES, autoCompose, countRoles, effectiveRole, groupsOf, moveCharacter, placeTeam, type Character, type RaidRow, type Signup, type Slot, type Team } from "@/lib/community/raids";
 import { fillText, type RaidLabels } from "@/lib/raidLabels";
 
 const shortBuff = (b: RaidBuff) => b.name.replace(/^(Prayer|Blessing|Curse) of (the )?/, "").replace(/ (Totem|Aura)$/, "");
@@ -17,7 +17,7 @@ const DRAG = "text/plain";
  * personaggio e poi il gruppo (telefono e tastiera), anche dalla barra fissa in basso con i numeri dei gruppi. Accanto, i buff che il raid ha già e quelli che mancano; sotto ogni
  * gruppo, i buff di gruppo. Si salva con il tasto: finché non si salva nessun altro vede le modifiche.
  */
-export function CompEditor({ labels: L, raid, characters, booked, raidNames, leader, canEdit, classes, roles }: { labels: RaidLabels; raid: RaidRow; characters: Omit<Character, "items">[]; booked: [string, string[]][]; raidNames: Record<string, string>; leader: string; canEdit: boolean; classes: Record<GuildClass, ClassLook>; roles: Record<GuildRole, string> }) {
+export function CompEditor({ labels: L, raid, characters, teams, signups, booked, raidNames, leader, canEdit, classes, roles }: { labels: RaidLabels; raid: RaidRow; characters: Omit<Character, "items">[]; teams: Team[]; signups: Signup[]; booked: [string, string[]][]; raidNames: Record<string, string>; leader: string; canEdit: boolean; classes: Record<GuildClass, ClassLook>; roles: Record<GuildRole, string> }) {
   const C = L.comp;
   const inst = RAID_INSTANCES[raid.instance];
   const byId = new Map(characters.map((c) => [c.id, c]));
@@ -32,6 +32,7 @@ export function CompEditor({ labels: L, raid, characters, booked, raidNames, lea
   const [all, setAll] = useState(false);
   const [query, setQuery] = useState("");
   const [cls, setCls] = useState("");
+  const [from, setFrom] = useState(""); // da chi scegliere: "" tutti, "yes" chi c'è, "maybe" anche i forse, o l'id di un team
   const [tanks, setTanks] = useState<number>(inst.tanks);
   const [healers, setHealers] = useState<number>(inst.healers);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
@@ -52,7 +53,11 @@ export function CompEditor({ labels: L, raid, characters, booked, raidNames, lea
   const main = slots.filter((s) => s.g > 0).map((s) => byId.get(s.c)!);
   const placed = new Set(slots.map((s) => s.c));
   const q = query.trim().toLowerCase();
-  const available = characters.filter((c) => !placed.has(c.id) && (all || c.level === 60) && (!cls || c.class === cls) && (!q || c.name.toLowerCase().includes(q)));
+  const answers = new Map(signups.flatMap((s) => (s.character ? [[s.character, s.status] as const] : [])));
+  const team = teams.find((t) => t.id === from);
+  const teamIds = new Set(team?.members.map((m) => m.c));
+  const inPool = (id: string) => (team ? teamIds.has(id) : from === "yes" ? answers.get(id) === "yes" : from === "maybe" ? ["yes", "maybe"].includes(answers.get(id) ?? "") : true);
+  const available = characters.filter((c) => !placed.has(c.id) && inPool(c.id) && (all || c.level === 60) && (!cls || c.class === cls) && (!q || c.name.toLowerCase().includes(q)));
   const counts = countRoles(main);
   const cov = coverage(main.map(raider), "raid");
   const bookedHere = main.filter((c) => busy.has(c.id)).length;
@@ -88,8 +93,19 @@ export function CompEditor({ labels: L, raid, characters, booked, raidNames, lea
     },
   });
 
+  const full = (list: typeof characters): Character[] => list.map((c) => ({ ...c, items: [] }));
+  /** Mette nel raid tutto il team scelto, tranne chi ha risposto no. */
+  const addTeam = () => {
+    const declined = new Set([...answers].filter(([, s]) => s === "no").map(([id]) => id));
+    const r = placeTeam({ instance: raid.instance, characters: full(characters), slots, busy: new Set(busy.keys()), tanks, healers, team: team!.members, declined });
+    apply(r.slots);
+    setSelected(null);
+    if (r.left) setNote({ ok: false, text: fillText(C.teamLeft, { n: r.left }) });
+  };
+
   const auto = () => {
-    const r = autoCompose({ instance: raid.instance, characters: characters.map((c) => ({ ...c, items: [] })), slots, busy: new Set(busy.keys()), tanks, healers });
+    const usable = characters.filter((c) => placed.has(c.id) || (inPool(c.id) && answers.get(c.id) !== "no"));
+    const r = autoCompose({ instance: raid.instance, characters: full(usable), slots, busy: new Set(busy.keys()), tanks, healers });
     apply(r.slots);
     setSelected(null);
     const missing = (["tank", "healer", "dps"] as const).filter((k) => r.missing[k] > 0).map((k) => `${roles[k]} −${r.missing[k]}`);
@@ -121,6 +137,7 @@ export function CompEditor({ labels: L, raid, characters, booked, raidNames, lea
   const chip = (c: Omit<Character, "items">, g: number | null) => {
     const role = effectiveRole(c);
     const others = busy.get(c.id);
+    const answer = answers.get(c.id);
     const brings = showBuffs ? buffsOf(c) : [];
     return (
       <button key={c.id} type="button" className="rd-chip" aria-pressed={canEdit ? selected === c.id : undefined} disabled={!canEdit} draggable={canEdit} onClick={() => tap(c.id)} onDragStart={(e) => { e.dataTransfer.setData(DRAG, c.id); e.dataTransfer.effectAllowed = "move"; }} {...(g === null ? {} : drop(g, c.id))}>
@@ -135,6 +152,11 @@ export function CompEditor({ labels: L, raid, characters, booked, raidNames, lea
           {c.spec ? ` ${classes[c.class].trees[c.spec - 1]}` : ""} · {role ? roles[role] : L.roster.noRole}
           {c.level < 60 ? ` · ${L.roster.level} ${c.level}` : ""}
         </span>
+        {answer ? (
+          <span className="rd-chip-answer" data-status={answer}>
+            {L.signup.answers[answer]}
+          </span>
+        ) : null}
         {others ? <span className="rd-chip-warn">⚠ {fillText(C.booked, { instance: inst.name, raids: others.map((r) => raidNames[r]).join(", ") })}</span> : null}
         {brings.length ? (
           <span className="rd-chip-buffs">
@@ -229,6 +251,26 @@ export function CompEditor({ labels: L, raid, characters, booked, raidNames, lea
               <input type="number" className="rd-select w-16" min={0} max={inst.size} value={value} onChange={(e) => set(Math.min(inst.size, Math.max(0, Math.trunc(Number(e.target.value)) || 0)))} />
             </label>
           ))}
+          {teams.length || signups.length ? (
+            <label className="flex items-center gap-2 text-sm text-pale">
+              {C.from}
+              <select className="rd-select" value={from} onChange={(e) => setFrom(e.target.value)}>
+                <option value="">{C.fromAll}</option>
+                <option value="yes">{C.fromYes}</option>
+                <option value="maybe">{C.fromMaybe}</option>
+                {teams.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {fillText(C.fromTeam, { name: t.name })}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          {team ? (
+            <button type="button" className="btn btn-primary" disabled={!team.members.length} onClick={addTeam}>
+              {C.addTeam}
+            </button>
+          ) : null}
           <button type="button" className="btn btn-gold" onClick={auto}>
             {C.auto}
           </button>

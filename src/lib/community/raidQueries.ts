@@ -4,7 +4,7 @@ import type { GuildClass, GuildRegion, GuildRole } from "./guilds";
 import { gearScore } from "./gearScore";
 import type { GearItem } from "./raidCode";
 import { cleanDebrief, type Debrief } from "./raidDebrief";
-import { cleanSlots, isInstance, isUuid, nextWeek, raidTablesMissing, raidWeek, type Character, type RaidInstance, type RaidRow, type SpaceRole } from "./raids";
+import { SIGNUP_STATUSES, cleanSlots, cleanTeam, isInstance, isUuid, nextWeek, raidTablesMissing, raidWeek, type Character, type RaidInstance, type RaidRow, type Signup, type SignupStatus, type SpaceRole, type Team } from "./raids";
 
 /**
  * Letture dello Spazio Gilda (23/12/2026), sempre con la sessione di chi guarda: che cosa vede lo decide RLS. Finché la
@@ -103,6 +103,43 @@ export async function getDebrief(db: Db, raid: string): Promise<{ active: boolea
   if (error?.code === "42703") return { active: false, debrief: null };
   check("debriefing", error);
   return { active: true, debrief: cleanDebrief(data?.debrief) };
+}
+
+/** I team dello spazio in ordine di nome; null finché la migrazione del 28/12/2026 non è applicata. */
+export async function listTeams(db: Db, space: string): Promise<Team[] | null> {
+  const { data, error } = await db.from("guild_teams").select("id, name, members, version").eq("space_id", space).order("name");
+  if (raidTablesMissing(error)) return null;
+  check("team", error);
+  return (data ?? []).map((t) => ({ id: t.id, name: t.name, members: cleanTeam(t.members), version: t.version }));
+}
+
+/** Le risposte ai raid dati, per raid, solo di chi è ancora nello spazio; null finché la migrazione non è applicata. */
+export async function listSignups(db: Db, space: Space, raids: readonly string[]): Promise<Map<string, Signup[]> | null> {
+  const out = new Map<string, Signup[]>();
+  const here = new Set(space.members.map((m) => m.id));
+  for (let i = 0; i < raids.length; i += 50) {
+    const ids = raids.slice(i, i + 50);
+    // PostgREST dà al massimo 1000 righe per volta
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await db.from("guild_raid_signups").select("raid_id, user_id, status, character_id").in("raid_id", ids).order("raid_id").order("user_id").range(from, from + 999);
+      if (raidTablesMissing(error)) return null;
+      check("iscrizioni", error);
+      for (const s of data ?? []) {
+        if (!here.has(s.user_id) || !SIGNUP_STATUSES.includes(s.status as SignupStatus)) continue;
+        out.set(s.raid_id, [...(out.get(s.raid_id) ?? []), { user: s.user_id, status: s.status as SignupStatus, character: s.character_id }]);
+      }
+      if ((data ?? []).length < 1000) break;
+    }
+  }
+  return out;
+}
+
+/** I personaggi delle mie ultime risposte, dal più recente: il primo che sta in questo roster si propone già scritto. */
+export async function myLastCharacters(db: Db, userId: string): Promise<string[]> {
+  const { data, error } = await db.from("guild_raid_signups").select("character_id").eq("user_id", userId).order("updated_at", { ascending: false }).limit(20);
+  if (raidTablesMissing(error)) return [];
+  check("mie iscrizioni", error);
+  return (data ?? []).flatMap((s) => (s.character_id ? [s.character_id] : []));
 }
 
 /** Il codice d'invito (solo gli officer lo ricevono). */

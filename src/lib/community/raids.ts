@@ -119,6 +119,49 @@ export function moveCharacter(slots: readonly Slot[], c: string, g: number | nul
   return [...rest, { c, g }];
 }
 
+export const TEAM_NAME = { min: 2, max: 40 } as const;
+export const TEAM_MAX = 120;
+/** Gradi di un team: dicono chi fa che cosa, non danno permessi sul sito. */
+export const TEAM_RANKS = ["leader", "assist", "raider"] as const;
+export type TeamRank = (typeof TEAM_RANKS)[number];
+export type TeamMember = { c: string; r: TeamRank };
+export type Team = { id: string; name: string; members: TeamMember[]; version: number };
+
+/** Membri validi di un team: personaggi una volta sola, gradi conosciuti, al massimo TEAM_MAX. */
+export function cleanTeam(raw: unknown): TeamMember[] {
+  if (!Array.isArray(raw)) return [];
+  const out = new Map<string, TeamMember>();
+  for (const m of raw as (TeamMember | null)[]) {
+    if (isUuid(m?.c) && TEAM_RANKS.includes(m.r) && !out.has(m.c) && out.size < TEAM_MAX) out.set(m.c, { c: m.c, r: m.r });
+  }
+  return [...out.values()];
+}
+
+export const SIGNUP_STATUSES = ["yes", "maybe", "no"] as const;
+export type SignupStatus = (typeof SIGNUP_STATUSES)[number];
+/** La risposta di un iscritto a un raid, con il personaggio che porterebbe (null = non l'ha detto). */
+export type Signup = { user: string; status: SignupStatus; character: string | null };
+
+/**
+ * Parte da un team: prima la composizione automatica con i suoi personaggi, poi gli altri nei posti liberi e, finiti
+ * quelli, in panchina. Chi ha risposto "no" resta fuori, chi è già messo non si sposta. `left` = chi non ci sta.
+ */
+export function placeTeam(input: Parameters<typeof autoCompose>[0] & { team: readonly TeamMember[]; declined: ReadonlySet<string> }): { slots: Slot[]; left: number } {
+  const wanted = new Set(input.team.filter((m) => !input.declined.has(m.c)).map((m) => m.c));
+  const placed = new Set(input.slots.map((s) => s.c));
+  let slots = autoCompose({ ...input, characters: input.characters.filter((c) => wanted.has(c.id) || placed.has(c.id)) }).slots;
+  let left = 0;
+  const rank = new Map(input.team.map((m) => [m.c, TEAM_RANKS.indexOf(m.r)]));
+  const rest = input.characters.filter((c) => wanted.has(c.id) && !slots.some((s) => s.c === c.id)).sort((a, b) => rank.get(a.id)! - rank.get(b.id)! || b.score - a.score);
+  for (const c of rest) {
+    const count = (g: number) => slots.filter((s) => s.g === g).length;
+    const g = Array.from({ length: groupsOf(input.instance) }, (_, i) => i + 1).find((n) => count(n) < 5) ?? 0;
+    if (g === 0 && count(0) >= BENCH_MAX) left++;
+    else slots = [...slots, { c: c.id, g }];
+  }
+  return { slots, left };
+}
+
 export type AutoResult = { slots: Slot[]; missing: { tank: number; healer: number; dps: number }; noRole: number };
 
 /**
@@ -222,7 +265,7 @@ export function monthDays(year: number, month: number): Date[] {
   return Array.from({ length: weeks * 7 }, (_, i) => new Date(year, month, 1 - lead + i));
 }
 
-export const spacePath = (id: string, tab: "" | "/raids" | "/roster" | "/members" = "") => `/guilds/space/${id}${tab}`;
+export const spacePath = (id: string, tab: "" | "/raids" | "/teams" | "/roster" | "/members" = "") => `/guilds/space/${id}${tab}`;
 /** Il nome del raid è nella colonna `note` (dal 24/12/2026: prima era una nota); senza, vale quello dell'incursione. */
 export const raidTitle = (r: Pick<RaidRow, "note" | "instance">) => r.note || RAID_INSTANCES[r.instance].name;
 export const raidPath = (space: string, raid: string) => `/guilds/space/${space}/raid/${raid}`;

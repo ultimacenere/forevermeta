@@ -4,9 +4,10 @@ import { LocalTime } from "@/components/LocalTime";
 import { CompEditor } from "@/components/raids/CompEditor";
 import { DebriefView } from "@/components/raids/DebriefView";
 import { RaidForm } from "@/components/raids/RaidForm";
+import { SignupPanel } from "@/components/raids/SignupPanel";
 import { SpaceClosed, SpaceFrame } from "@/components/raids/SpaceFrame";
 import { classLooks } from "@/lib/community/raidLook";
-import { getDebrief, getRaid, listCharacters, openSpace } from "@/lib/community/raidQueries";
+import { getDebrief, getRaid, listCharacters, listSignups, listTeams, myLastCharacters, openSpace } from "@/lib/community/raidQueries";
 import { RAID_INSTANCES, doubleBookings, raidTitle } from "@/lib/community/raids";
 import { guildLabels } from "@/lib/guildLabels";
 import { pageMeta, resolveLocale } from "@/lib/page";
@@ -31,9 +32,12 @@ export default async function RaidPage({ params }: { params: Params }) {
   const { db, space } = access;
   const [found, characters] = await Promise.all([getRaid(db, space.id, raidId, space.region), listCharacters(db, space.id)]);
   if (!found) notFound();
-  const { active, debrief } = await getDebrief(db, found.raid.id);
+  const [{ active, debrief }, teams, signups, last] = await Promise.all([getDebrief(db, found.raid.id), listTeams(db, space.id), listSignups(db, space, [found.raid.id]), myLastCharacters(db, space.userId)]);
   const { raid, week } = found;
   const L = raidLabels[locale];
+  const answers = signups?.get(raid.id) ?? [];
+  const roster = new Set(characters.map((c) => c.id));
+  const now = new Date().getTime();
   const officer = space.role === "officer";
   const canEdit = officer || (space.role === "leader" && raid.leaderId === space.userId);
   const names = new Map(space.members.map((m) => [m.id, m.name]));
@@ -52,11 +56,27 @@ export default async function RaidPage({ params }: { params: Params }) {
           <RaidForm locale={locale} labels={L} spaceId={space.id} members={space.members} raid={raid} officer={officer} />
         </div>
       ) : null}
+      {signups ? (
+        <SignupPanel
+          labels={L}
+          raidId={raid.id}
+          userId={space.userId}
+          open={Date.parse(raid.startsAt) > now}
+          canEdit={canEdit}
+          signups={answers}
+          names={Object.fromEntries(names)}
+          people={characters.map((c) => ({ id: c.id, name: c.name, class: c.class })).sort((a, b) => a.name.localeCompare(b.name))}
+          lastCharacter={last.find((id) => roster.has(id)) ?? null}
+          classes={classLooks(locale)}
+        />
+      ) : null}
       <div className="mt-6">
         <CompEditor
           labels={L}
           raid={raid}
           characters={characters.map((c) => ({ id: c.id, name: c.name, class: c.class, level: c.level, spec: c.spec, role: c.role, score: c.score, seenAt: c.seenAt }))}
+          teams={teams ?? []}
+          signups={answers}
           booked={[...doubleBookings(raid, week, space.region)]}
           raidNames={raidNames}
           leader={leader}

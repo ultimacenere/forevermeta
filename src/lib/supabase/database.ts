@@ -81,6 +81,10 @@ type GuildSpaceMemberRow = { space_id: string; user_id: string; role: string; cr
 type GuildCharacterRow = { id: string; space_id: string; name: string; name_key: string; class: string; level: number; spec: number; role: string | null; items: unknown; seen_at: string; created_at: string };
 type GuildRaidRow = { id: string; space_id: string; instance: string; starts_at: string; leader_id: string | null; note: string; slots: unknown; debrief: unknown; version: number; created_at: string };
 
+/** Team e iscrizioni ai raid (28/12/2026). */
+type GuildTeamRow = { id: string; space_id: string; name: string; members: unknown; version: number; created_at: string };
+type GuildRaidSignupRow = { raid_id: string; user_id: string; status: string; character_id: string | null; updated_at: string };
+
 type GuildReportRow = {
   id: number;
   guild_id: string;
@@ -172,6 +176,8 @@ export type Database = {
         Update: Partial<Pick<GuildRaidRow, "starts_at" | "leader_id" | "note" | "slots" | "debrief">>;
         Relationships: [];
       };
+      guild_teams: { Row: GuildTeamRow; Insert: Pick<GuildTeamRow, "space_id" | "name">; Update: Partial<Pick<GuildTeamRow, "name" | "members">>; Relationships: [] };
+      guild_raid_signups: { Row: GuildRaidSignupRow; Insert: never; Update: never; Relationships: [] };
       community_interfaces: {
         Row: InterfaceRow;
         Insert: Partial<InterfaceRow> & Pick<InterfaceRow, "slug" | "owner" | "name" | "layout" | "shots" | "description">;
@@ -205,6 +211,7 @@ export type Database = {
       create_guild_space: { Args: { p_name: string; p_region: string }; Returns: string };
       join_guild_space: { Args: { p_token: string }; Returns: string | null };
       reset_guild_invite: { Args: { p_space: string }; Returns: undefined };
+      answer_guild_raid: { Args: { p_raid: string; p_status: string; p_character: string | null }; Returns: undefined };
       import_guild_characters: { Args: { p_space: string; p_rows: unknown }; Returns: number };
     };
     Enums: Record<string, never>;
