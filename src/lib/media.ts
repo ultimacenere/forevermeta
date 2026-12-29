@@ -790,6 +790,15 @@ export const media = {
       "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
     ),
   ),
+  /** news sul nuovo associate game director: immagine ufficiale di Blizzard News 24303862 (29/12/2026) */
+  newsAssociateGameDirector: cover(
+    "/media/news-associate-game-director.webp",
+    n(
+      "Official World of Warcraft: Forever image: a paved road winds through a green valley past a ruined house, towards a line of violet mountains",
+      "Immagine ufficiale di World of Warcraft: Forever: una strada lastricata serpeggia in una valle verde, accanto a una casa in rovina, verso una fila di montagne viola",
+      "Imagen oficial de World of Warcraft: Forever: un camino empedrado serpentea por un valle verde, junto a una casa en ruinas, hacia una hilera de montañas violetas",
+    ),
+  ),
   /** news sulla popolazione e il sorpasso dell'Alleanza: immagine ufficiale di Blizzard News 24307308 (27/12/2026) */
   newsPopulation: cover(
     "/media/news-population-alliance-horde.webp",
