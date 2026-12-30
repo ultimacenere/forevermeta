@@ -160,6 +160,9 @@ const jobs = [
   //   news-population-alliance-horde.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/RG38F8CTEXDG1790890631374.png
   // 29/12/2026, dall'articolo di Blizzard News 24303862, 1920x1080 ridotta a 1600x900, webp qualità 78:
   //   news-associate-game-director.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/J4R9I8WZ7LGO1789247716880.png
+  // 30/12/2026, webp qualità 78: dall'articolo di Blizzard News 24303862 (1920x1080) e dal 24303009 (1280x720 portata a 1600x900):
+  //   news-wuber-addon.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/X50U9W72N3NY1789247721299.png
+  //   news-raid-dps-week-3.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/AU3HQ3DRCZ2F1792099113103.png
   // 18/12/2026, ritaglio stretto del fuoco e della tenda (l'immagine intera è la copertina della guida agli accampamenti)
   [`${S}/WoW_Forever_SCENIC_Announce_Camping_Players_063.jpg`, "news-professions-campfire-video.webp", 1600, 900, { left: 0, top: 400, width: 2400, height: 1350 }],
   // copertina della guida al livello 60 (3/12/2026)

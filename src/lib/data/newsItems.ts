@@ -89,6 +89,8 @@ import hotfixesDec22 from "./newsTexts/dragonbreath-chili-oils-nerf-arcanum-of-r
 import winterVeilPresents from "./newsTexts/wow-forever-winter-veil-presents-december-25-tree-contents-by-level";
 import populationAlliance from "./newsTexts/wow-forever-population-alliance-overtakes-horde-human-most-played-race";
 import associateGameDirector from "./newsTexts/johnny-cash-associate-game-director-wow-forever-classic";
+import raidDpsWeek3 from "./newsTexts/wow-forever-raid-dps-rankings-week-3-subtlety-rogue-arcane-mage";
+import wuberAddon from "./newsTexts/wuber-addon-warlock-summons-3-0-vig-priority-removed-blizzard";
 
 const n = (en: string, it: string, es: string) => ({ en, it, es });
 
@@ -357,4 +359,6 @@ Los niveles de City of Dalaran y si las correcciones que Blizzard anunció antes
   winterVeilPresents,
   populationAlliance,
   associateGameDirector,
+  raidDpsWeek3,
+  wuberAddon,
 ];

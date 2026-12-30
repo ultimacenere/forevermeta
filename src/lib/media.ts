@@ -790,6 +790,24 @@ export const media = {
       "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
     ),
   ),
+  /** news sull'addon Wuber: immagine ufficiale di Blizzard News 24303862 (30/12/2026) */
+  newsWuber: cover(
+    "/media/news-wuber-addon.webp",
+    n(
+      "Official World of Warcraft: Forever image: an adventurer in red and gold armour runs along a paved road among giant mushrooms, under a murky sky",
+      "Immagine ufficiale di World of Warcraft: Forever: un personaggio in armatura rossa e oro corre su una strada lastricata tra funghi giganti, sotto un cielo torbido",
+      "Imagen oficial de World of Warcraft: Forever: un personaje con armadura roja y dorada corre por un camino empedrado entre setas gigantes, bajo un cielo turbio",
+    ),
+  ),
+  /** news sui danni nelle incursioni, terza settimana: immagine ufficiale di Blizzard News 24303009 (30/12/2026) */
+  newsRaidDpsWeek3: cover(
+    "/media/news-raid-dps-week-3.webp",
+    n(
+      "Official World of Warcraft: Forever image: a dark cave covered in giant spider webs, with glowing mushrooms and pale eggs along the wall",
+      "Immagine ufficiale di World of Warcraft: Forever: una grotta buia coperta di ragnatele giganti, con funghi luminosi e uova chiare lungo la parete",
+      "Imagen oficial de World of Warcraft: Forever: una cueva oscura cubierta de telarañas gigantes, con setas luminosas y huevos pálidos junto a la pared",
+    ),
+  ),
   /** news sul nuovo associate game director: immagine ufficiale di Blizzard News 24303862 (29/12/2026) */
   newsAssociateGameDirector: cover(
     "/media/news-associate-game-director.webp",
