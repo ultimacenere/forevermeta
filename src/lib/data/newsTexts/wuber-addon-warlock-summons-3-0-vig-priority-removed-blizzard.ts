@@ -29,6 +29,7 @@ const FAQ = "https://wuber.io/faq";
 const item: NewsItem = {
   slug: "wuber-addon-warlock-summons-3-0-vig-priority-removed-blizzard",
   date: "2026-12-30",
+  updated: "2026-12-31",
   source: "site",
   topic: "news",
   image: media.newsWuber.src,
@@ -75,7 +76,9 @@ const item: NewsItem = {
     ],
   },
   body: n(
-    `## What Wuber is and how it works {#what-it-is}
+    `**Update of 31 December 2026.** Wuber's author has [ended its development](/en/news/wuber-addon-final-version-4-2-0-development-ends-wyft-fork) with version 4.2.0. The addon still works but will not be updated. The text below describes the situation on 30 December.
+
+## What Wuber is and how it works {#what-it-is}
 
 Meeting stones do not summon anyone in WoW Forever. To skip a long trip you need a Warlock with Ritual of Summoning and two more players to click the portal. Until now that meant asking in chat.
 
@@ -120,7 +123,9 @@ Wuber is free and its code is public. Whether the old VIG status broke the first
 - Remember that Blizzard could limit it at any time, so do not plan your gold around it.
 
 Our [guide to addons and the interface](/en/guides/wow-forever-addons-interface) explains what the game already offers without installing anything.`,
-    `## Che cos'è Wuber e come funziona {#che-cose}
+    `**Aggiornamento del 31 dicembre 2026.** L'autore di Wuber ha [chiuso lo sviluppo](/it/news/wuber-addon-final-version-4-2-0-development-ends-wyft-fork) con la versione 4.2.0. L'addon funziona ancora ma non sarà più aggiornato. Il testo qui sotto descrive la situazione del 30 dicembre.
+
+## Che cos'è Wuber e come funziona {#che-cose}
 
 In WoW Forever le pietre d'incontro (meeting stone) non evocano nessuno. Per saltare un viaggio lungo servono un Warlock con Ritual of Summoning e altri due giocatori che cliccano sul portale. Finora si chiedeva in chat.
 
@@ -165,7 +170,9 @@ Wuber è gratuito e il suo codice è pubblico. Se il vecchio VIG violasse la pri
 - Blizzard potrebbe limitarlo in qualsiasi momento: non costruiteci sopra i vostri piani per l'oro.
 
 Nella nostra [guida ad addon e interfaccia](/it/guides/wow-forever-addons-interface) trovate che cosa offre già il gioco senza installare niente.`,
-    `## Qué es Wuber y cómo funciona {#que-es}
+    `**Actualización del 31 de diciembre de 2026.** El autor de Wuber ha [cerrado su desarrollo](/es/news/wuber-addon-final-version-4-2-0-development-ends-wyft-fork) con la versión 4.2.0. El addon sigue funcionando, pero no se actualizará más. El texto de abajo describe la situación del 30 de diciembre.
+
+## Qué es Wuber y cómo funciona {#que-es}
 
 En WoW Forever las piedras de encuentro (meeting stones) no invocan a nadie. Para ahorraros un viaje largo hacen falta un Warlock con Ritual of Summoning y otros dos jugadores que hagan clic en el portal. Hasta ahora se pedía por el chat.
 

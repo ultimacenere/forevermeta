@@ -790,6 +790,24 @@ export const media = {
       "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
     ),
   ),
+  /** news sui premi di fine anno: immagine ufficiale di Blizzard News 24303862 (31/12/2026) */
+  newsAwards2026: cover(
+    "/media/news-awards-2026.webp",
+    n(
+      "Official World of Warcraft: Forever image: a fortress of spiked towers and stone walkways among rounded mountains, under a clear sky",
+      "Immagine ufficiale di World of Warcraft: Forever: una fortezza di torri appuntite e passerelle di pietra tra monti arrotondati, sotto un cielo limpido",
+      "Imagen oficial de World of Warcraft: Forever: una fortaleza de torres puntiagudas y pasarelas de piedra entre montañas redondeadas, bajo un cielo despejado",
+    ),
+  ),
+  /** news sulla fine dello sviluppo di Wuber: immagine ufficiale di Blizzard News 24303862 (31/12/2026) */
+  newsWuberFinal: cover(
+    "/media/news-wuber-final.webp",
+    n(
+      "Official World of Warcraft: Forever image: a forest of huge trees in blue mist, with patches of light on the grass",
+      "Immagine ufficiale di World of Warcraft: Forever: una foresta di alberi enormi nella nebbia blu, con chiazze di luce sull'erba",
+      "Imagen oficial de World of Warcraft: Forever: un bosque de árboles enormes entre niebla azul, con manchas de luz sobre la hierba",
+    ),
+  ),
   /** news sull'addon Wuber: immagine ufficiale di Blizzard News 24303862 (30/12/2026) */
   newsWuber: cover(
     "/media/news-wuber-addon.webp",
