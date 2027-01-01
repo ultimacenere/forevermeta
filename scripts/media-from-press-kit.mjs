@@ -160,6 +160,8 @@ const jobs = [
   //   news-population-alliance-horde.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/RG38F8CTEXDG1790890631374.png
   // 29/12/2026, dall'articolo di Blizzard News 24303862, 1920x1080 ridotta a 1600x900, webp qualità 78:
   //   news-associate-game-director.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/J4R9I8WZ7LGO1789247716880.png
+  // 1/1/2027, webp qualità 78: dall'articolo di Blizzard News 24302071 (1920x1080)
+  //   news-economy-hold.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/E6VGFXW46J6R1790055108210.png
   // 31/12/2026, webp qualità 78: dall'articolo di Blizzard News 24303862 (1920x1080)
   //   news-awards-2026.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/FKR0Q5VJWV9U1789247709326.png
   //   news-wuber-final.webp <- https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/CB9ZES4LYT851789247719066.png

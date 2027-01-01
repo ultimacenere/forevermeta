@@ -790,6 +790,15 @@ export const media = {
       "Captura de World of Warcraft: Forever: tres aventureros alrededor de una hoguera rodeada de piedras, ante una gran tienda bajo los árboles",
     ),
   ),
+  /** news sul Temporary Economy Hold: immagine ufficiale di Blizzard News 24302071 (1/1/2027) */
+  newsEconomyHold: cover(
+    "/media/news-economy-hold.webp",
+    n(
+      "Official World of Warcraft: Forever image: a Skyborne character in green and brown clothes next to a wooden crate and a wicker basket, under blue wooden roofs",
+      "Immagine ufficiale di World of Warcraft: Forever: un personaggio Skyborne in abiti verdi e marroni accanto a una cassa di legno e a una cesta di vimini, sotto tetti di legno azzurri",
+      "Imagen oficial de World of Warcraft: Forever: un personaje Skyborne con ropa verde y marrón junto a una caja de madera y una cesta de mimbre, bajo tejados de madera azules",
+    ),
+  ),
   /** news sui premi di fine anno: immagine ufficiale di Blizzard News 24303862 (31/12/2026) */
   newsAwards2026: cover(
     "/media/news-awards-2026.webp",
